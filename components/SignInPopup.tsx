@@ -3,13 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import Link from "next/link";
-import GoogleLoginButton from "./GoogleLoginButton";
 import TelegramLoginButton from "./TelegramLoginButton";
 import { useTelegramBotUsername } from "@/lib/useTelegramBotUsername";
 import { LOGIN_REQUIRED_EVENT } from "@/lib/loginGate";
 
-// Telegram-first sign-in buttons. The Telegram widget is the primary action
-// (when a bot token is configured); Google is a small fallback beneath it.
+// Telegram-only sign-in buttons. The Telegram widget is the only action
+// (shown when a bot token is configured); otherwise a link to /login.
 function SignInNextButtons({ next }: { next: string }) {
   const botUsername = useTelegramBotUsername();
   if (!botUsername) {
@@ -18,14 +17,12 @@ function SignInNextButtons({ next }: { next: string }) {
         <Link href="/login" className="btn-primary text-sm px-5 py-2.5">
           Sign in
         </Link>
-        <GoogleLoginButton next={next} size="small" label="Use Google instead" />
       </div>
     );
   }
   return (
     <div className="flex flex-col items-end gap-2">
       <TelegramLoginButton botUsername={botUsername} next={next} size="medium" />
-      <GoogleLoginButton next={next} size="small" label="Use Google instead" />
     </div>
   );
 }

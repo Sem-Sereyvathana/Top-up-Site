@@ -77,9 +77,6 @@ export default async function AccountsPage() {
           kind="accounts"
           allowQuantity={false}
           detailsBaseHref="/accounts"
-          emptyStateTitle="នឹងមកដល់ឆាប់ៗនេះ"
-          emptyStateBody="We're verifying accounts for sale. Check back shortly for listings across your favorite games."
-          soldOutLabel="អស់ហើយ"
         />
       </main>
       <Footer />

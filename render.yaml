@@ -20,6 +20,17 @@ services:
     region: singapore        # closest Render region to Cambodia/SEA
     branch: main             # change to upgrade/next-15 if deploying that branch
     buildCommand: npm ci && npm run build
+    # Apply committed Prisma migrations before the new deploy receives traffic.
+    # This is non-destructive; do not replace it with `prisma db push`.
+    # Until the repository has its first migration, leave the schema setup to
+    # the explicit one-time baseline procedure documented in README.md.
+    preDeployCommand: >-
+      sh -eu -c '
+      if [ -d prisma/migrations ] && find prisma/migrations -mindepth 1 -maxdepth 1 -type d | grep -q .; then
+        npm run db:migrate:deploy;
+      else
+        echo "No Prisma migrations committed; skipping deploy migration.";
+      fi'
     startCommand: npm run start
     healthCheckPath: /
     autoDeploy: true
@@ -40,7 +51,7 @@ services:
 
       # ---- Database (Supabase Postgres) ----
       # DATABASE_URL = pooled connection (port 6543, ?pgbouncer=true)
-      # DIRECT_URL   = direct connection (port 5432), used by prisma db push
+      # DIRECT_URL   = direct connection (port 5432), used by Prisma migrations
       - key: DATABASE_URL
         sync: false
       - key: DIRECT_URL
@@ -62,6 +73,11 @@ services:
       - key: KHPAY_API_KEY
         sync: false
       - key: KHPAY_WEBHOOK_SECRET
+        sync: false
+
+      # ---- Telegram bot administration ----
+      # Comma-separated numeric Telegram user IDs allowed to run /setup_topics.
+      - key: TELEGRAM_ADMIN_IDS
         sync: false
 
       # ---- Image storage (Cloudinary) ----
@@ -94,31 +110,25 @@ services:
       - key: DEMO_MODE
         value: "false"
 
-# ---- Price watcher cron ----
-# Pings the web service every minute so the FazerCards price guard runs
-# continuously while the site is up (same job the Telegram bot's loop does).
-# The web service is always-on on the paid plan, so the site is reachable
-# whenever the cron fires. Survives a future Vercel migration: just update
-# the URL below from your Render domain to your Vercel domain.
+# ---- Scheduled operations ----
+# One Render cron job invokes both idempotent maintenance endpoints. Keep the
+# secret identical to the web service; Render does not copy env vars between
+# services automatically. The job fails if either request returns an error.
 jobs:
   - type: cron
-    name: fazer-price-watch
+    name: store-maintenance
     runtime: node
     schedule: "* * * * *" # every minute (Render minimum)
     region: singapore
-    # curl is preinstalled on Render's node image; it exits non-zero on HTTP
-    # errors so a failed run is visible in the dashboard.
     command: >-
-      curl -fsS --max-time 55
-      -H "Authorization: Bearer $WATCHER_SECRET"
-      "$WEB_SERVICE_URL/api/cron/fazer-watch"
+      sh -eu -c '
+      curl -fsS --max-time 25 -H "Authorization: Bearer $WATCHER_SECRET" "$WEB_SERVICE_URL/api/cron/fazer-watch";
+      curl -fsS --max-time 25 -H "Authorization: Bearer $WATCHER_SECRET" "$WEB_SERVICE_URL/api/cron/order-recovery"'
     envVars:
-      # Same secret as the web service — set it identically in both places.
+      # Set this to the same 32+ character value as the web service.
       - key: WATCHER_SECRET
         sync: false
-      # Set this to your web service base URL after the first deploy
-      # (e.g. https://sharustore.onrender.com — no trailing slash).
-      # Later, change it to your Vercel domain.
+      # Set this to your web service base URL after the first deploy.
       - key: WEB_SERVICE_URL
         sync: false
 

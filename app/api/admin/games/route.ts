@@ -1,7 +1,7 @@
 ﻿import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdminApi } from "@/lib/auth";
 
@@ -17,7 +17,6 @@ const imagePath = z
 const gameSchema = z.object({
   slug: z.string().min(2).regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
-  groupId: z.string().optional().or(z.literal("")),
   publisher: z.string().optional().or(z.literal("")),
   description: z.string().optional(),
   imageUrl: imagePath,
@@ -28,6 +27,13 @@ const gameSchema = z.object({
   featured: z.boolean().default(false),
   active: z.boolean().default(true),
   sortOrder: z.number().int().default(0),
+  manualPaused: z.boolean().optional(),
+  manualPauseReason: z.string().max(300).nullable().optional(),
+  manualReopenAt: z.string().datetime().nullable().optional(),
+  manualReminderSent: z.boolean().optional(),
+  // FazerCards category used for automatic top-up fulfillment. Keep this
+  // explicit in admin so supplier-linked products cannot be misconfigured.
+  supplierSlug: z.string().trim().min(1).nullable().optional(),
   // Only read by the Accounts marketplace (see app/accounts and
   // app/api/game-account-orders) — irrelevant to Top-up.
   deliveryMode: z.enum(["DIRECT", "MANUAL"]).default("DIRECT"),
@@ -44,26 +50,11 @@ export async function GET() {
   return NextResponse.json(games);
 }
 
-export async function POST(req: NextRequest) {
+export async function POST() {
   const gate = await requireAdminApi();
   if (!gate.ok) return gate.response;
-
-  const body = await req.json().catch(() => ({}));
-  const parsed = gameSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json(
-      { error: "Invalid data", details: parsed.error.flatten() },
-      { status: 400 }
-    );
-  }
-
-  try {
-    const game = await prisma.game.create({ data: { ...parsed.data, groupId: parsed.data.groupId || null } });
-    return NextResponse.json(game);
-  } catch (err: any) {
-    if (err.code === "P2002") {
-      return NextResponse.json({ error: "Slug already exists" }, { status: 409 });
-    }
-    throw err;
-  }
+  return NextResponse.json(
+    { error: "New games must be added through the configured catalog workflow." },
+    { status: 405 },
+  );
 }

@@ -4,23 +4,21 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { useCurrentUser } from "@/lib/useCurrentUser";
-import GoogleLoginButton from "@/components/GoogleLoginButton";
 import TelegramLoginButton from "@/components/TelegramLoginButton";
-import { useTelegramBotUsername } from "@/lib/useTelegramBotUsername";
+import { useTelegramBotUsername, useDemoMode } from "@/lib/useTelegramBotUsername";
 import { User, Coins, LogOut, ChevronDown, Wallet } from "lucide-react";
 
 // Shown in the Header. Guests see "Continue with Telegram" directly (the
-// sign-in is Telegram-first — it gives us their Telegram id/username for
-// order handover) with a small Google fallback. Logged-in users see a
-// dropdown with their points balance and account/logout.
+// sign-in is Telegram-only — it gives us their Telegram id/username for
+// order handover). Logged-in users see a dropdown with their points balance
+// and account/logout.
 //
 // `inline`: used for the mobile hamburger panel. That panel animates open
 // via `max-h-* overflow-hidden` (see Header.tsx), which clips any popover
 // that tries to render below its trigger — so the normal floating dropdown
 // below is invisible there, making "My account"/"Sign out" unreachable on
 // mobile. When `inline` is set, a logged-in user gets those two links laid
-// out directly in the flow instead of behind a popover, and a guest gets a
-// slightly larger Google button sized for the panel.
+// out directly in the flow instead of behind a popover.
 export default function AccountMenu({
   className = "",
   inline = false,
@@ -33,6 +31,7 @@ export default function AccountMenu({
   const router = useRouter();
   const { user, loading, refresh } = useCurrentUser();
   const botUsername = useTelegramBotUsername();
+  const demoMode = useDemoMode();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -60,31 +59,34 @@ export default function AccountMenu({
   if (!user) {
     // Telegram-first sign-in. The official Telegram login widget is the
     // button here; if Telegram login isn't configured yet (no bot token),
-    // fall back to the /login page, which explains the options. Google is
-    // only offered inside the mobile panel, as a small fallback link.
+    // fall back to the /login page, which explains the situation.
+    //
+    // In demo mode the widget would render as a BLANK iframe (the local
+    // domain isn't registered with BotFather), so show a plain Sign in link
+    // instead — /login has the demo sign-in box and the real widget.
     //
     // NB: the header bar is tight on phones (logo + nav), so the /login link
     // uses a short mobile label and grows to the full one from `sm` up.
-    return (
-      <div className={`flex flex-col items-end gap-1.5 ${className}`}>
-        {botUsername ? (
-          <TelegramLoginButton
-            botUsername={botUsername}
-            size={inline ? "medium" : "small"}
-            label="Sign in with Telegram"
-          />
-        ) : (
+    if (demoMode || !botUsername) {
+      return (
+        <div className={`flex flex-col items-end gap-1.5 ${className}`}>
           <Link
             href="/login"
             className="btn-primary whitespace-nowrap px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm"
           >
             <span className="sm:hidden">Sign in</span>
-            <span className="hidden sm:inline">Sign in with Telegram</span>
+        <span className="hidden sm:inline">Sign in with Telegram</span>
           </Link>
-        )}
-        {inline && (
-          <GoogleLoginButton size="small" label="Use Google instead" />
-        )}
+        </div>
+      );
+    }
+    return (
+      <div className={`flex flex-col items-end gap-1.5 ${className}`}>
+        <TelegramLoginButton
+          botUsername={botUsername}
+          size={inline ? "medium" : "small"}
+          label="Sign in with Telegram"
+        />
       </div>
     );
   }
@@ -97,7 +99,7 @@ export default function AccountMenu({
           onClick={onNavigate}
           className="rounded-lg px-4 py-3 text-sm font-medium text-fox-text/90 hover:bg-fox-card hover:text-fox-primary transition-colors"
         >
-          ករណីរបស់ខ្ញុំ
+            My account
         </Link>
         <Link
           href="/account/wallet"

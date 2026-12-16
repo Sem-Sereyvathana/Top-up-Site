@@ -121,9 +121,54 @@ const RULES: Record<string, RegionRule> = {
   // ML_OWN_REGIONS). Cambodia is served by Global (verified with a real
   // account), and so are Vietnam, Thailand, Laos, Myanmar and every other
   // region without a dedicated pack.
+  "mobile-legends-global": {
+    blockedRegions: ML_OWN_REGIONS,
+    label: "Mobile Legends (Global)",
+  },
   "mobile-legends-kh": {
     blockedRegions: ML_OWN_REGIONS,
     label: "Mobile Legends (Global)",
+  },
+
+  // Free Fire (MY/SG) is the Cambodia catch-all category.
+  "free-fire-my-sg": {
+    blockedRegions: FF_OWN_REGIONS,
+    label: "Free Fire (MY/SG)",
+  },
+  "free-fire-kh": {
+    blockedRegions: FF_OWN_REGIONS,
+    label: "Free Fire (MY/SG)",
+  },
+
+  "free-fire-level-up-pass": {
+    blockedRegions: FF_OWN_REGIONS,
+    label: "Free Fire Level Up Pass",
+  },
+
+  "wild-rift-kh": {
+    blockedRegions: ["Indonesia", "ID", "Philippines", "PH", "Singapore", "SG", "Malaysia", "MY", "Vietnam", "VN", "Thailand", "TH"],
+    label: "Wild Rift (KH)",
+  },
+
+  "league-of-legends-kh": {
+    blockedRegions: ["Indonesia", "ID", "Philippines", "PH", "Singapore", "SG", "Malaysia", "MY", "Vietnam", "VN", "Thailand", "TH"],
+    label: "League of Legends (KH)",
+  },
+
+  "full-ticket": {
+    blockedRegions: ML_OWN_REGIONS,
+    label: "Mobile Legends (Global)",
+  },
+
+  // Dedicated regional Mobile Legends packs — only the matching account
+  // region may use each one. Existing Global policy above is unchanged.
+  "mobile-legends-indonesia": {
+    allowedRegions: ["Indonesia", "ID"],
+    label: "Mobile Legends (Indonesia)",
+  },
+  "mobile-legends-philippines": {
+    allowedRegions: ["Philippines", "PH"],
+    label: "Mobile Legends (Philippines)",
   },
 
   // Free Fire (MY/SG) — this store sells FazerCards' MY/SG pack, which also
@@ -131,9 +176,17 @@ const RULES: Record<string, RegionRule> = {
   // regions with their own dedicated FF pack (VN, TH, ID, PH, BR, BD, TW,
   // SG, CIS, MENA, LATAM, EU) must buy that pack instead. Everything left
   // over — Cambodia above all — is served here.
-  "free-fire-kh": {
-    blockedRegions: FF_OWN_REGIONS,
-    label: "Free Fire (MY/SG)",
+  "free-fire-indonesia": {
+    allowedRegions: ["Indonesia", "ID"],
+    label: "Free Fire (Indonesia)",
+  },
+  "free-fire-philippines": {
+    allowedRegions: ["Philippines", "PH"],
+    label: "Free Fire (Philippines)",
+  },
+  "free-fire-vietnam": {
+    allowedRegions: ["Vietnam", "VN"],
+    label: "Free Fire (Vietnam)",
   },
 
   // Valorant / EA FC: no public account check exists, so there is nothing

@@ -1,0 +1,11 @@
+import { PrismaClient } from "@prisma/client";
+import ladders from "./kiragama-ladders.json";
+const prisma = new PrismaClient();
+type L = { units:number; label:string; price:number };
+const map = ladders as Record<string,L[]>;
+const special=/pass|membership|bundle|pack|subscription|monthly|weekly|premium|elite|prime|season|battle|lucky|special|gift|first|level|card|chest|ticket|material|cash|scratch|coda|operations|warfare/i;
+const robux=/roblox|robux/i;
+function units(name:string, amount:number, bonus:number){const m=name.match(/([0-9][0-9,]*)(?:\s*\+\s*([0-9][0-9,]*))?/);return m?Number(m[1].replace(/,/g,""))+(m[2]?Number(m[2].replace(/,/g,"")):0):amount+bonus}
+function label(name:string){return name.replace(/^[^A-Za-z]*(?:[0-9][0-9,]*)(?:\s*\+\s*[0-9][0-9,]*)?\s*/i,"").trim().toLowerCase()}
+function kira(slug:string,name:string,amount:number,bonus:number){const ls=(map[slug]||[]).filter(x=>{const a=label(name),b=x.label;return b===a||b.includes(a)||a.includes(b)});if(!ls.length)return null;const u=units(name,amount,bonus), ex=ls.find(x=>x.units===u);if(ex)return ex.price;const lo=ls.filter(x=>x.units<u).at(-1), hi=ls.find(x=>x.units>u);if(lo&&hi){const t=(u-lo.units)/(hi.units-lo.units);return lo.price+t*(hi.price-lo.price)};const n=ls.reduce((a,b)=>Math.abs(a.units-u)<Math.abs(b.units-u)?a:b);return n.price*u/n.units}
+(async()=>{const ps=await prisma.product.findMany({where:{active:true,OR:[{stock:null},{stock:{gt:0}}],game:{active:true}},select:{name:true,amount:true,bonus:true,priceUsd:true,stock:true,game:{select:{slug:true,name:true,currencyName:true}}}});let checked=0, cheaper=0, not=0, skipped=0;for(const p of ps){if(robux.test(`${p.game.slug} ${p.game.name} ${p.game.currencyName}`)||p.amount<=0||special.test(p.name)) {skipped++;continue}const k=kira(p.game.slug,p.name,p.amount,p.bonus);if(k===null){skipped++;continue}checked++;const target=Math.round((k-.01)*100)/100;const ok=p.priceUsd<k; if(ok)cheaper++;else{not++;console.log(`NOT CHEAPER | ${p.game.slug} | ${p.name} | yours $${p.priceUsd.toFixed(2)} | Kira $${k.toFixed(2)} | target $${target.toFixed(2)}`)}}console.log(`SUMMARY checked=${checked} cheaper=${cheaper} notCheaper=${not} skipped=${skipped}`);await prisma.$disconnect()})().catch(e=>{console.error(e);process.exit(1)})

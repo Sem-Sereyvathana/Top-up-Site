@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GameItemAddToCart from "@/components/GameItemAddToCart";
+import ProductImage from "@/components/ProductImage";
 import type { ShopCartCard } from "@/components/ShopCartBrowser";
 import { ArrowLeft } from "lucide-react";
 
@@ -75,10 +76,13 @@ export default async function GameItemDetailsPage({ params }: { params: Promise<
             {item.imageUrl && (
               // Main image for this detail page — loads eagerly since it's
               // the primary visible content, not an off-screen list item.
-              <img
+              <ProductImage
                 src={item.imageUrl}
                 alt={item.name}
-                decoding="async"
+                width={720}
+                height={720}
+                sizes="(max-width: 640px) 100vw, 50vw"
+                priority
                 className="h-full w-full object-cover"
               />
             )}

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { getTelegramBotUsername } from "@/lib/telegramLogin";
+import { isDemoMode } from "@/lib/simMode";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +21,11 @@ export async function GET() {
     supportTelegram: settings?.supportTelegram ?? null,
     supportChannel: settings?.supportChannel ?? null,
     // Bot @username (no @) for telegram-widget.js. Null = Telegram sign-in
-    // isn't configured yet; the client then falls back to Google only.
+    // isn't configured yet.
     telegramBotUsername,
+    // When true, demo/simulated mode is active — the client can offer a demo
+    // sign-in for local testing (gated server-side too; never on in production).
+    demoMode: isDemoMode(),
     // "How to redeem your gift-card code" clip (Admin → Settings).
     redeemVideoUrl: settings?.redeemVideoUrl ?? null,
   });

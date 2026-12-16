@@ -2,7 +2,7 @@
 export const dynamic = "force-dynamic";
 
 import { verifyWebhook, PaymentMethod } from "@/lib/payment";
-import { notifyTelegram, escapeHtml } from "@/lib/telegram";
+import { notifyTelegram, notifyTelegramTopic, escapeHtml } from "@/lib/telegram";
 import { awardPointsForOrder, refundRedeemedPointsForOrder } from "@/lib/loyalty";
 import { decrementStockForOrder, restoreStockForOrder } from "@/lib/stock";
 import { finalizeOrderAfterPayment } from "@/lib/fulfillment";
@@ -10,7 +10,6 @@ import { handleGameItemOrderWebhook } from "@/lib/gameItemFulfillment";
 import { handleGameAccountOrderWebhook } from "@/lib/gameAccountFulfillment";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { creditForPaidTopUp, refundOrderToWallet } from "@/lib/wallet";
-import { queueTopupReceipt } from "@/lib/receipt";
 import { finalizePaymentGroup } from "@/lib/paymentGroup";
 import { NextRequest, NextResponse } from "next/server";
 import { getClientIp } from "@/lib/clientIp";
@@ -51,7 +50,8 @@ async function handleWalletTopUpWebhook(
         where: { id: topUp.id },
         data: { status: "FAILED" },
       }).catch(() => {});
-      await notifyTelegram(
+      await notifyTelegramTopic(
+        "reports",
         `🚨 <b>Wallet top-up mismatch ${escapeHtml(topUp.orderNumber)}</b>\n${escapeHtml(reason)}`
       ).catch(() => {});
       return NextResponse.json({ error: "Payment mismatch" }, { status: 400 });
@@ -60,7 +60,8 @@ async function handleWalletTopUpWebhook(
     const result = await creditForPaidTopUp(topUp.id);
     if (!result.ok) {
       // Something went wrong crediting — leave it retryable and alert.
-      await notifyTelegram(
+      await notifyTelegramTopic(
+        "reports",
         `🚨 <b>Wallet top-up credit failed ${escapeHtml(topUp.orderNumber)}</b>\n${escapeHtml(result.error ?? "unknown")}`
       ).catch(() => {});
       return NextResponse.json({ error: "Credit failed" }, { status: 500 });
@@ -122,7 +123,8 @@ async function handlePaymentGroupWebhook(
         where: { id: group.id },
         data: { status: "FAILED" },
       }).catch(() => {});
-      await notifyTelegram(
+      await notifyTelegramTopic(
+        "payment-review",
         `🚨 <b>Payment mismatch on combined order ${escapeHtml(group.orderNumber)}</b>\n${escapeHtml(reason)}`
       ).catch(() => {});
       return NextResponse.json({ error: "Payment mismatch" }, { status: 400 });
@@ -277,7 +279,8 @@ export async function POST(
       });
 
       // Immediate Telegram alert so the operator can investigate.
-      await notifyTelegram(
+      await notifyTelegramTopic(
+        "payment-review",
         `🚨 <b>Payment mismatch on order ${escapeHtml(order.orderNumber)}</b>\n` +
           `${escapeHtml(reason)}\n` +
           `Order NOT marked paid. Manual review required.`
@@ -319,7 +322,8 @@ export async function POST(
           deliveryNote: `PAID but stock problem: ${stockProblem}. Deliver manually or refund.`,
         },
       });
-      await notifyTelegram(
+      await notifyTelegramTopic(
+        "reports",
         `🚨 <b>Stock short on PAID order ${escapeHtml(order.orderNumber)}</b>\n` +
           `${escapeHtml(stockProblem)}\n` +
           `Customer has PAID. Deliver manually or refund.`
@@ -327,10 +331,10 @@ export async function POST(
       console.error(`[webhook] stock problem for ${order.orderNumber}: ${stockProblem}`);
     }
 
-    // Public proof-channel receipt — queued in the ReceiptLog outbox and
-    // sent by the recovery sweep (also attempted immediately by the
-    // checkout page's polling). Never blocks or fails this webhook.
-    await queueTopupReceipt(order.id);
+    // NOTE: the proof-channel receipt is NOT queued here. It posts when the
+    // order is actually COMPLETED (see lib/fulfillment.ts dispatchToFazer and
+    // the admin "Mark Delivered" route) — a Robux Send order sits at PAID
+    // until the admin delivers it, and must not post public proof before that.
 
     // Fire-and-forget Telegram notification to the operator.
     const fullOrder = await prisma.order.findUnique({
@@ -338,22 +342,22 @@ export async function POST(
       include: { game: true, product: true, items: true },
     });
     if (fullOrder) {
-      const baseUrl = process.env.PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || "";
-      const link = baseUrl ? `\n<a href="${baseUrl}/admin/orders/${fullOrder.orderNumber}">Open in admin</a>` : "";
-      // Multi-package cart orders (Roblox) get a combined total instead of
-      // just the first package, so the operator sees the real amount to
-      // deliver — every other order keeps showing the plain product name.
-      const packageLine =
-        fullOrder.items.length > 0
-          ? `${fullOrder.items.reduce((sum, it) => sum + Math.max(0, it.amount) * it.quantity, 0).toLocaleString()} Robux (${fullOrder.items.length} packages)`
-          : fullOrder.product.name;
-      await notifyTelegram(
-        `💰 <b>${fullOrder.status === "DELIVERED" ? "Order delivered" : "New paid order"}</b>\n` +
+      const manualTopic = fullOrder.game.slug === "robux-send" || fullOrder.game.slug === "robux-quick-login"
+        ? "orders" as const
+        : null;
+      if (manualTopic) {
+        const packageLine =
+          fullOrder.items.length > 0
+            ? `${fullOrder.items.reduce((sum, it) => sum + Math.max(0, it.amount) * it.quantity, 0).toLocaleString()} Robux (${fullOrder.items.length} packages)`
+            : fullOrder.product.name;
+        const message =
+          `💰 <b>New manual order</b>\n` +
           `<b>#${escapeHtml(fullOrder.orderNumber)}</b>\n` +
           `${escapeHtml(fullOrder.game.name)} — ${escapeHtml(packageLine)}\n` +
           `UID: <code>${escapeHtml(fullOrder.playerUid)}</code>\n` +
-          `Amount: $${fullOrder.amountUsd.toFixed(2)}${link}`
-      );
+          `Amount: $${fullOrder.amountUsd.toFixed(2)}`;
+        await notifyTelegramTopic(manualTopic, message);
+      }
     }
     // TODO: enqueue fulfillment job (call game distributor API) here.
   } else if (event === "payment.expired" || event === "payment.failed") {

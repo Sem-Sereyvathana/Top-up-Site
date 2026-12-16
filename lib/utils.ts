@@ -60,6 +60,25 @@ export function isValidUid(uid: string): boolean {
   return /^[a-zA-Z0-9_]{3,20}$/.test(uid.trim());
 }
 
+// Telegram usernames are 5–32 characters and are entered without the @
+// marker internally. The marker is presentation-only and is never trusted as
+// part of the identifier sent through the order API.
+export function normalizeTelegramUsername(value: string): string {
+  return value.trim().replace(/^@+/, "");
+}
+
+export function isValidTelegramUsername(value: string): boolean {
+  return /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(normalizeTelegramUsername(value));
+}
+
+export function isValidRiotId(value: string): boolean {
+  const trimmed = value.trim();
+  const hash = trimmed.indexOf("#");
+  if (hash < 1 || hash === trimmed.length - 1 || trimmed.indexOf("#", hash + 1) !== -1) return false;
+  const name = trimmed.slice(0, hash);
+  const tag = trimmed.slice(hash + 1);
+  return /^[a-zA-Z0-9 _.-]{3,16}$/.test(name) && /^[a-zA-Z0-9]{2,5}$/.test(tag);
+}
 // Validate server zone id
 export function isValidServerId(sid: string): boolean {
   return /^\d{1,5}$/.test(sid.trim());
@@ -83,10 +102,11 @@ export function isRobuxGame(game: { slug: string; currencyName: string }): boole
 
 // "Robux Giftcard (Via Code)": pick a pack, pay, receive a code. No account
 // ID, no username check, no live stock. Delivered via FazerCards.
+export const GIFTCARD_SLUGS = new Set(["robux-giftcard", "minecraft-giftcard"]);
 export const GIFTCARD_SLUG = "robux-giftcard";
 
 export function isGiftcardGame(game: { slug: string }): boolean {
-  return game.slug === GIFTCARD_SLUG;
+  return GIFTCARD_SLUGS.has(game.slug);
 }
 
 // "Robux Quick Login" is its own game page (admin-managed packages/prices)
@@ -96,6 +116,10 @@ export const QUICK_LOGIN_SLUG = "robux-quick-login";
 
 export function isQuickLoginGame(game: { slug: string }): boolean {
   return game.slug === QUICK_LOGIN_SLUG;
+}
+
+export function isManualTopupGame(game: { slug: string }): boolean {
+  return game.slug === "robux-send" || isQuickLoginGame(game);
 }
 
 // Quick Login orders are handled by hand over Telegram, so they never draw

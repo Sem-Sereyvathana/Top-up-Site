@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import PriceTag from "@/components/PriceTag";
+import ProductImage from "@/components/ProductImage";
+import { useLocalizedText } from "@/components/LanguageProvider";
 
 export interface GameItemForBrowser {
   id: string;
@@ -33,6 +35,7 @@ export default function GameItemsBrowser({
 }: {
   items: GameItemForBrowser[];
 }) {
+  const text = useLocalizedText();
   const [selected, setSelected] = useState<string>(ALL_KEY);
 
   const groups = useMemo(() => {
@@ -70,7 +73,7 @@ export default function GameItemsBrowser({
       <div className="mb-8 flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <CategoryPill
           active={selected === ALL_KEY}
-          label="Tất cả sản phẩm"
+          label={text("All products", "ផលិតផលទាំងអស់")}
           onClick={() => setSelected(ALL_KEY)}
           icon={
             <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0">
@@ -92,11 +95,12 @@ export default function GameItemsBrowser({
             icon={
               g.imageUrl ? (
                 <span className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 overflow-hidden rounded">
-                  <img
+                  <ProductImage
                     src={g.imageUrl}
                     alt=""
-                    loading="lazy"
-                    decoding="async"
+                    width={32}
+                    height={32}
+                    sizes="32px"
                     className="h-full w-full object-cover"
                   />
                 </span>
@@ -107,7 +111,7 @@ export default function GameItemsBrowser({
       </div>
 
       {visibleGroups.length === 0 ? (
-        <EmptyState />
+        <EmptyState text={text} />
       ) : (
         <div className="space-y-10">
           {visibleGroups.map((group) => (
@@ -115,11 +119,12 @@ export default function GameItemsBrowser({
               <div className="mb-3 flex items-center gap-2.5 px-1">
                 {group.imageUrl && (
                   <span className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 overflow-hidden rounded-lg">
-                    <img
+                    <ProductImage
                       src={group.imageUrl}
                       alt=""
-                      loading="lazy"
-                      decoding="async"
+                      width={32}
+                      height={32}
+                      sizes="32px"
                       className="h-full w-full object-cover"
                     />
                   </span>
@@ -137,11 +142,12 @@ export default function GameItemsBrowser({
                   >
                     <div className="mb-3 aspect-square overflow-hidden rounded-xl bg-fox-bg/60">
                       {item.imageUrl && (
-                        <img
+                        <ProductImage
                           src={item.imageUrl}
                           alt={item.name}
-                          loading="lazy"
-                          decoding="async"
+                          width={480}
+                          height={480}
+                          sizes="(max-width: 640px) 45vw, 240px"
                           className="h-full w-full object-cover"
                         />
                       )}
@@ -200,7 +206,7 @@ function CategoryPill({
   );
 }
 
-function EmptyState() {
+function EmptyState({ text }: { text: (english: string, khmer: string) => string }) {
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl border border-fox-border/70 bg-fox-card/40 px-6 py-16 text-center backdrop-blur-md">
       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-fox-primary to-fox-accent shadow-lg shadow-fox-primary/30">
@@ -215,7 +221,7 @@ function EmptyState() {
         </svg>
       </div>
       <h2 className="text-lg font-semibold text-fox-text">
-        នឹងមកដល់ឆាប់ៗនេះ
+        {text("Coming Soon", "នឹងមកដល់ឆាប់ៗនេះ")}
       </h2>
       <p className="text-sm text-fox-muted">
         We&apos;re stocking the shelves. Check back shortly for skins,

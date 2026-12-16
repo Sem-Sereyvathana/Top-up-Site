@@ -6,9 +6,30 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/userAuth";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/clientIp";
-import { generateOrderNumber, calcKhr } from "@/lib/utils";
+import { generateOrderNumber } from "@/lib/utils";
 import { resolveDeliveryMode } from "@/lib/deliveryMode";
 import { initiatePayment } from "@/lib/payment";
+import { reserveGameItemStock, reserveAccountStock } from "@/lib/marketplaceStock";
+
+const ROBLOX_USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
+
+async function verifyRobloxUsername(username: string) {
+  const name = username.trim();
+  if (!ROBLOX_USERNAME_RE.test(name)) return false;
+  try {
+    const response = await fetch("https://users.roblox.com/v1/usernames/users", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usernames: [name], excludeBannedUsers: false }),
+      cache: "no-store",
+    });
+    if (!response.ok) return false;
+    const data = await response.json();
+    return !!data?.data?.[0]?.id;
+  } catch {
+    return false;
+  }
+}
 import { finalizePaymentGroup, GROUP_PREFIX } from "@/lib/paymentGroup";
 
 // Combined multi-store checkout: ONE payment for a basket of Game Items
@@ -65,6 +86,12 @@ export async function POST(req: NextRequest) {
     }
     const data = parsed.data;
 
+    if (data.items?.length) {
+      if (!data.buyerUsername || !(await verifyRobloxUsername(data.buyerUsername))) {
+        return NextResponse.json({ error: "Enter a valid Roblox username and verify the account before paying." }, { status: 400 });
+      }
+    }
+
     if (!(data.items && data.items.length) && !(data.accounts && data.accounts.length)) {
       return NextResponse.json({ error: "Nothing to check out." }, { status: 400 });
     }
@@ -79,7 +106,6 @@ export async function POST(req: NextRequest) {
 
     const ipAddress = getClientIp(req);
     const userAgent = req.headers.get("user-agent") ?? "unknown";
-    const exchangeRate = settings?.exchangeRate ?? 4100;
 
     // The buyer never types a contact anywhere in the combined checkout —
     // their Telegram username (captured at sign-in) is attached to every
@@ -88,7 +114,7 @@ export async function POST(req: NextRequest) {
     // (nobody sends it today) then to nothing.
     const buyerRecord = await prisma.user.findUnique({
       where: { id: currentUser.userId },
-      select: { telegramUsername: true },
+      select: { telegramUsername: true, walletCents: true, active: true },
     });
     const autoContact =
       buyerRecord?.telegramUsername
@@ -104,7 +130,7 @@ export async function POST(req: NextRequest) {
       const byId = new Map(found.map((i) => [i.id, i]));
       for (const line of data.items) {
         const gi = byId.get(line.gameItemId);
-        if (!gi || !gi.active) {
+        if (!gi || !gi.active || gi.soldOut) {
           return NextResponse.json({ error: "One of the selected items is no longer available" }, { status: 404 });
         }
         itemPlans.push({ gameItem: gi, quantity: line.quantity });
@@ -146,8 +172,7 @@ export async function POST(req: NextRequest) {
     let walletDebitCents = 0;
     if (payWithWallet) {
       walletDebitCents = Math.round(total * 100);
-      const user = await prisma.user.findUnique({ where: { id: currentUser.userId }, select: { walletCents: true, active: true } });
-      if (!user || !user.active || user.walletCents < walletDebitCents) {
+      if (!buyerRecord || !buyerRecord.active || buyerRecord.walletCents < walletDebitCents) {
         return NextResponse.json({ error: "Wallet balance is not enough for this order." }, { status: 400 });
       }
     }
@@ -158,9 +183,10 @@ export async function POST(req: NextRequest) {
         data: {
           orderNumber: groupNumber,
           amountUsd: total,
-          amountKhr: calcKhr(total, exchangeRate),
           paymentMethod: payWithWallet ? "WALLET" : data.paymentMethod,
-          status: payWithWallet ? "PAID" : "PENDING",
+          // Keep the group PENDING until finalizePaymentGroup atomically
+          // claims it below. PAID is the post-claim state, not the trigger.
+          status: "PENDING",
           userId: currentUser.userId,
           ...(payWithWallet ? { paidAt: new Date() } : {}),
         },
@@ -187,16 +213,24 @@ export async function POST(req: NextRequest) {
       }
 
       if (itemPlans.length > 0) {
+        await reserveGameItemStock(tx, itemPlans.map((l) => ({ id: l.gameItem.id, quantity: l.quantity })));
+      }
+      if (accountPlans.length > 0) {
+        await reserveAccountStock(tx, accountPlans.map((l) => ({ id: l.account.id, quantity: l.quantity })));
+      }
+
+      if (itemPlans.length > 0) {
         await tx.gameItemOrder.create({
           data: {
             orderNumber: generateOrderNumber("GI"),
             buyerUsername: (data.buyerUsername || currentUser.name || currentUser.email || "customer").slice(0, 60),
             customerContact: autoContact,
             amountUsd: itemsTotal,
-            amountKhr: calcKhr(itemsTotal, exchangeRate),
             paymentMethod: payWithWallet ? "WALLET" : data.paymentMethod,
             deliveryMode: resolveDeliveryMode(itemPlans.map((l) => l.gameItem.deliveryMode)),
-            status: payWithWallet ? "PAID" : "PENDING",
+            // Keep children PENDING until the shared marketplace handlers
+            // atomically claim them during finalizePaymentGroup.
+            status: "PENDING",
             ipAddress,
             userAgent,
             userId: currentUser.userId,
@@ -207,6 +241,7 @@ export async function POST(req: NextRequest) {
                 gameItemId: l.gameItem.id,
                 name: l.gameItem.name,
                 quantity: l.quantity,
+                reservedQuantity: l.gameItem.stockMode === "LIMITED" ? l.quantity : 0,
                 unitPriceUsd: l.gameItem.priceUsd,
               })),
             },
@@ -220,10 +255,11 @@ export async function POST(req: NextRequest) {
             orderNumber: generateOrderNumber("AC"),
             customerContact: autoContact,
             amountUsd: accountsTotal,
-            amountKhr: calcKhr(accountsTotal, exchangeRate),
             paymentMethod: payWithWallet ? "WALLET" : data.paymentMethod,
             deliveryMode: resolveDeliveryMode(accountPlans.map((l) => l.account.deliveryMode)),
-            status: payWithWallet ? "PAID" : "PENDING",
+            // Keep children PENDING until the shared marketplace handlers
+            // atomically claim them during finalizePaymentGroup.
+            status: "PENDING",
             ipAddress,
             userAgent,
             userId: currentUser.userId,
@@ -234,6 +270,7 @@ export async function POST(req: NextRequest) {
                 gameAccountId: l.account.id,
                 title: l.account.title,
                 quantity: l.quantity,
+                reservedQuantity: l.quantity,
                 unitPriceUsd: l.account.priceUsd,
               })),
             },

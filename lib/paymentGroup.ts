@@ -4,8 +4,7 @@ import { handleGameItemOrderWebhook } from "./gameItemFulfillment";
 import { handleGameAccountOrderWebhook } from "./gameAccountFulfillment";
 import { awardPointsForOrder } from "./loyalty";
 import { decrementStockForOrder } from "./stock";
-import { queueGroupReceipt } from "./receipt";
-
+import { queueGroupReceiptIfComplete } from "./groupReceipt";
 // Combined multi-store checkout — the payment side.
 //
 // A PaymentGroup is ONE payment covering a Top-up order, a Game Items order
@@ -83,8 +82,13 @@ export async function finalizePaymentGroup(
     await handleGameAccountOrderWebhook(o.orderNumber, "payment.paid", { amount: o.amountUsd }, opts.paymentRef);
   }
 
-  // ONE receipt for the whole group.
-  await queueGroupReceipt(groupId);
+  // Receipt: NOT queued here. A combined basket earns ONE public receipt,
+  // but only once every child is COMPLETE — a Robux Send child stays at PAID
+  // until the admin delivers it, and the group must not post public proof of
+  // an unfinished order. queueGroupReceiptIfComplete() (lib/groupReceipt.ts)
+  // is called by the delivery paths instead (and is safe to call from
+  // anywhere).
+  await queueGroupReceiptIfComplete(groupId);
 
   return { ok: true, status: "PAID" };
 }

@@ -29,7 +29,6 @@ interface MarketplaceOrder {
   orderNumber: string;
   status: string;
   amountUsd: number;
-  amountKhr: number | null;
   paymentMethod: string;
   paymentRef: string | null;
   paymentUrl: string | null;
@@ -301,6 +300,9 @@ export default function MarketplaceCheckout({
                 <div className="grid md:grid-cols-[auto_1fr] gap-6 items-start">
                   <div className="mx-auto rounded-2xl border-2 border-fox-primary/30 bg-white p-4 shadow-xl shadow-fox-primary/20">
                     {order.qrString ? (
+                      // External provider-generated QR must stay native; Next Image
+                      // cannot optimize this dynamic URL safely.
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={`https://api.qrserver.com/v1/create-qr-code/?size=280x280&ecc=M&margin=2&data=${encodeURIComponent(order.qrString)}`}
                         alt="KHQR code"
@@ -342,11 +344,6 @@ export default function MarketplaceCheckout({
                     <div className="rounded-xl border border-fox-border bg-fox-card p-4">
                       <div className="text-[10px] uppercase tracking-widest text-fox-muted mb-1">Amount due</div>
                       <div className="font-display text-3xl font-bold text-fox-primary">{format(order.amountUsd)}</div>
-                      {order.amountKhr && (
-                        <div className="text-sm text-fox-muted mt-0.5">
-                          ≈ {order.amountKhr.toLocaleString()} ៛
-                        </div>
-                      )}
                     </div>
 
                     {remainingMs !== null && (

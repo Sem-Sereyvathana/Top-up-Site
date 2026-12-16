@@ -20,7 +20,7 @@ export async function GET() {
       email: user.email,
       phone: user.phone,
       name: user.name,
-      points: user.points,
+      points: Number(user.points),
       pointsValueUsd: await pointsToUsd(user.points),
       minRedeemPoints,
       isReseller: user.isReseller,

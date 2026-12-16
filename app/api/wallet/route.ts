@@ -82,8 +82,8 @@ export async function POST(req: NextRequest) {
       orderNumber: topUp.orderNumber,
       amountUsd: amountCents / 100,
       method: "KHPAY",
-      returnUrl: `${publicUrl}/account/wallet?topup=${topUp.orderNumber}`,
-      cancelUrl: `${publicUrl}/account/wallet`,
+      returnUrl: `${publicUrl}/account?topup=${topUp.orderNumber}`,
+      cancelUrl: `${publicUrl}/account`,
       callbackUrl: `${publicUrl}/api/payment/webhook/khpay`,
       note: `SHARUSTORE wallet top-up ${topUp.orderNumber}`,
       metadata: { order_number: topUp.orderNumber, kind: "wallet_topup" },
@@ -103,6 +103,7 @@ export async function POST(req: NextRequest) {
       orderNumber: topUp.orderNumber,
       paymentUrl: init.redirectUrl,
       qrString: init.qrString ?? null,
+      paymentExpiresAt: init.expiresAt ?? null,
     });
   } catch (err) {
     console.error("[wallet] top-up payment init failed:", err);

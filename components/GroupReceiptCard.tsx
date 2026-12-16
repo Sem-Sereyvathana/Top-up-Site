@@ -40,10 +40,11 @@ const STATUS_META: Record<string, { label: string; color: string; desc: string }
     color: "text-yellow-400 border-yellow-400/40 bg-yellow-400/10",
     desc: "Waiting for your payment",
   },
+  // PAID is retained internally, but is presented as Processing to the buyer.
   PAID: {
-    label: "Payment Received",
+    label: "Processing",
     color: "text-blue-400 border-blue-400/40 bg-blue-400/10",
-    desc: "Paid — being prepared",
+    desc: "Being prepared",
   },
   PROCESSING: {
     label: "Processing",

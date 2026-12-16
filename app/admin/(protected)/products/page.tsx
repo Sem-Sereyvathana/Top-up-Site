@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Image as ImageIcon, X } from "lucide-react";
 
@@ -78,6 +78,13 @@ export default function AdminProductsPage() {
     await loadAll();
   }
 
+  // Alphabetical, numeric-aware: all variants of the same game land together
+  // (Free Fire KH/MY/SG → PH → VN, Mobile Legends INDO → KH → PH → SG)
+  // instead of following the storefront's scattered sortOrder.
+  const sortedGames = [...games].sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
+  );
+
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-6">
@@ -96,7 +103,7 @@ export default function AdminProductsPage() {
           onChange={(e) => setSelectedGame(e.target.value)}
         >
           <option value="">All games</option>
-          {games.map((g) => (
+          {sortedGames.map((g) => (
             <option key={g.id} value={g.id}>{g.name}</option>
           ))}
         </select>
@@ -209,10 +216,22 @@ function ProductForm({ games, defaultGameId, initial, onCancel, onSaved }: any) 
     active: initial?.active ?? true,
     stock: initial?.stock === null || initial?.stock === undefined ? "" : String(initial.stock),
     sortOrder: initial?.sortOrder ?? 0,
+    fixedQuantity: initial?.supplierOfferId?.match(/^(\d+)x/)?.[1] || "1",
+    sourceProductId: "",
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [sourceProducts, setSourceProducts] = useState<any[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const game = games.find((g: any) => g.id === form.gameId);
+    if (game?.slug !== "full-ticket" || initial) return;
+    const source = games.find((g: any) => g.slug === "mobile-legends-global");
+    if (!source) return;
+    fetch(`/api/admin/products?gameId=${source.id}`).then((r) => r.json()).then(setSourceProducts).catch(() => setSourceProducts([]));
+  }, [form.gameId, games, initial]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onCancel(); };
@@ -223,30 +242,54 @@ function ProductForm({ games, defaultGameId, initial, onCancel, onSaved }: any) 
 
   async function uploadImage(file: File) {
     setUploading(true);
+    setError(null);
     const fd = new FormData();
     fd.append("file", file);
-    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-    if (res.ok) {
-      const data = await res.json();
-      setForm((f: typeof form) => ({ ...f, imageUrl: data.url }));
+    try {
+      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.url) {
+        setError(`Upload failed${data?.error ? `: ${data.error}` : ` (${res.status})`}`);
+      } else {
+        setForm((f: typeof form) => ({ ...f, imageUrl: data.url }));
+      }
+    } catch (err: any) {
+      setError(`Upload failed: ${err?.message || "network error"}`);
+    } finally {
+      setUploading(false);
+      // Reset so picking the SAME file again still fires onChange.
+      if (fileInputRef.current) fileInputRef.current.value = "";
     }
-    setUploading(false);
   }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
     setError(null);
-    const payload = {
-      ...form,
-      amount: Number(form.amount),
-      bonus: Number(form.bonus),
-      priceUsd: Number(form.priceUsd),
-      sortOrder: Number(form.sortOrder),
-      badge: form.badge || null,
-      imageUrl: form.imageUrl || null,
-      stock: form.stock.trim() === "" ? null : Number(form.stock),
-    };
+    const payload = initial
+      ? {
+          name: form.name,
+          amount: Number(form.amount),
+          bonus: Number(form.bonus),
+          priceUsd: Number(form.priceUsd),
+          badge: form.badge || null,
+          imageUrl: form.imageUrl || null,
+          active: form.active,
+          stock: form.stock.trim() === "" ? null : Number(form.stock),
+          sortOrder: Number(form.sortOrder),
+        }
+      : {
+          ...form,
+          amount: Number(form.amount),
+          bonus: Number(form.bonus),
+          priceUsd: Number(form.priceUsd),
+          sortOrder: Number(form.sortOrder),
+          badge: form.badge || null,
+          imageUrl: form.imageUrl || null,
+          stock: form.stock.trim() === "" ? null : Number(form.stock),
+          sourceProductId: form.sourceProductId || undefined,
+          fixedQuantity: Number(form.fixedQuantity),
+        };
     const url = initial ? `/api/admin/products/${initial.id}` : "/api/admin/products";
     const method = initial ? "PATCH" : "POST";
     const res = await fetch(url, {
@@ -256,7 +299,13 @@ function ProductForm({ games, defaultGameId, initial, onCancel, onSaved }: any) 
     });
     if (!res.ok) {
       const data = await res.json();
-      setError(data.error || "Failed");
+      const fieldErrors = data?.details?.fieldErrors;
+      const detail = fieldErrors
+        ? Object.entries(fieldErrors)
+            .flatMap(([field, messages]) => `${field}: ${(messages as string[]).join(", ")}`)
+            .join("; ")
+        : "";
+      setError([data.error, detail].filter(Boolean).join(" — ") || "Failed");
       setSaving(false);
       return;
     }
@@ -302,14 +351,18 @@ function ProductForm({ games, defaultGameId, initial, onCancel, onSaved }: any) 
             ) : (
               <div className="h-12 w-12 rounded-lg border border-dashed border-fox-border bg-fox-bg" />
             )}
-            <label className="btn-ghost cursor-pointer">
+            <label className={`btn-ghost cursor-pointer ${uploading ? "opacity-60 pointer-events-none" : ""}`}>
               <ImageIcon className="h-4 w-4" />
               {uploading ? "Uploading..." : "Upload"}
               <input
+                ref={fileInputRef}
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0])}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) uploadImage(file);
+                }}
               />
             </label>
             <input
@@ -325,9 +378,24 @@ function ProductForm({ games, defaultGameId, initial, onCancel, onSaved }: any) 
             )}
           </div>
         </div>
+        <div className="md:col-span-3">
+          {games.find((g: any) => g.id === form.gameId)?.slug === "full-ticket" && !initial && (
+            <>
+              <label className="label">MLBB Global / KH source package</label>
+              <select className="input" value={form.sourceProductId} onChange={(e) => { const p = sourceProducts.find((x: any) => x.id === e.target.value); setForm({ ...form, sourceProductId: e.target.value, name: p ? `1x ${p.name}` : form.name, amount: p?.amount ?? form.amount, bonus: p?.bonus ?? form.bonus, priceUsd: p?.priceUsd ?? form.priceUsd, imageUrl: p?.imageUrl || form.imageUrl }); }} required>
+                <option value="">— select MLBB Global package —</option>
+                {sourceProducts.map((p: any) => <option key={p.id} value={p.id}>{p.name} — ${p.priceUsd.toFixed(2)}</option>)}
+              </select>
+            </>
+          )}
+        </div>
         <div>
           <label className="label">Amount (0 for passes)</label>
           <input className="input" type="number" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
+        </div>
+        <div>
+          <label className="label">Fixed event quantity</label>
+          <input className="input" type="number" min={1} max={10} value={form.fixedQuantity} onChange={(e) => setForm({ ...form, fixedQuantity: e.target.value })} disabled={!!initial && games.find((g: any) => g.id === form.gameId)?.slug !== "full-ticket"} />
         </div>
         <div>
           <label className="label">Bonus</label>

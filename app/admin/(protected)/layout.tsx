@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCurrentAdmin } from "@/lib/auth";
+import { getCurrentActiveAdmin } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import LogoutButton from "@/components/LogoutButton";
 
@@ -8,7 +8,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const admin = await getCurrentAdmin();
+  const admin = await getCurrentActiveAdmin();
 
   // This layout only wraps pages under app/admin/(protected)/ — the login
   // page lives at app/admin/login/ (a sibling, outside this route group),
@@ -67,7 +67,6 @@ export default async function AdminLayout({
                 { href: "/admin/robux-orders", label: "Robux Send", icon: "🪙" },
                 { href: "/admin/quick-login-orders", label: "Quick Login Orders", icon: "⚡" },
                 { href: "/admin/game-item-orders", label: "Item Orders", icon: "📮" },
-                { href: "/admin/account-orders", label: "Account Orders", icon: "🔑" },
               ],
             },
             {
@@ -100,6 +99,7 @@ export default async function AdminLayout({
             {
               title: "System",
               items: [
+                { href: "/admin/users", label: "Resellers", icon: "👤" },
                 { href: "/admin/customers", label: "Customers", icon: "👥" },
                 { href: "/admin/banlist", label: "Banlist", icon: "🚫" },
                 { href: "/admin/signin-popup", label: "Sign-in Popup", icon: "🔐" },

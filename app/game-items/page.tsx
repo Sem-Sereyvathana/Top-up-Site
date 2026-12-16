@@ -46,9 +46,6 @@ export default async function GameItemsPage() {
           kind="items"
           allowQuantity
           detailsBaseHref="/game-items"
-          emptyStateTitle="នឹងមកដល់ឆាប់ៗនេះ"
-          emptyStateBody="We're stocking the shelves. Check back shortly for skins, bundles, and rare in-game items."
-          soldOutLabel="អស់ហើយ"
         />
       </main>
       <Footer />

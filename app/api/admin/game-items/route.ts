@@ -15,6 +15,8 @@ const gameItemSchema = z.object({
   badge: z.string().optional().nullable(),
   active: z.boolean().default(true),
   soldOut: z.boolean().default(false),
+  stockMode: z.enum(["LIMITED", "UNLIMITED"]).default("UNLIMITED"),
+  stock: z.number().int().min(0).default(0),
   sortOrder: z.number().int().default(0),
   deliveryMode: z.enum(["DIRECT", "MANUAL"]).default("DIRECT"),
 });

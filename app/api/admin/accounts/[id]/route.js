@@ -15,12 +15,12 @@ const updateSchema = z.object({
   imageUrl: z.string().nullable().optional(),
   priceUsd: z.number().positive().optional(),
   sold: z.boolean().optional(),
-  stockMode: z.enum(["UNIQUE", "MULTI"]).optional(),
+  stockMode: z.literal("MULTI").optional(),
   stock: z.number().int().min(0).optional(),
   active: z.boolean().optional(),
   sortOrder: z.number().int().optional(),
   // Manual delivery no longer exists — DIRECT is the only mode.
-  deliveryMode: z.enum(["DIRECT"]).optional(),
+  deliveryMode: z.literal("DIRECT").optional(),
   credentials: z.string().optional().nullable(),
 });
 

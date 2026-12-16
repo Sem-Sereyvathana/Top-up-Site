@@ -1,0 +1,9 @@
+import { PrismaClient } from "@prisma/client";
+import { readOffers, partsFor } from "../../lib/fazercards";
+const p=new PrismaClient();
+const ladder=[
+[55,.85],[86,1.39],[165,2.75],[275,4.30],[343,5.30],[429,6.69],[516,7.85],[565,8.50],[706,10.19],[792,11.65],[878,12.99],[963,14.50],[1050,15.80],[1135,16.80],[1479,22.50],[1776,27.50],[2195,32.50],[2539,37],[3054,45],[3688,53],[4204,59],[5532,78],[6048,85],[9288,131],
+];
+const specials=/pass|membership|bundle|pack|subscription|monthly|weekly|premium|elite|prime|season|battle|lucky|special|gift|first|top-up/i;
+function estimate(u:number){const exact=ladder.find(x=>x[0]===u);if(exact)return exact[1];const lo=ladder.filter(x=>x[0]<u).at(-1),hi=ladder.find(x=>x[0]>u);if(lo&&hi){const t=(u-lo[0])/(hi[0]-lo[0]);return lo[1]+t*(hi[1]-lo[1])}const n=ladder.reduce((a,b)=>Math.abs(a[0]-u)<Math.abs(b[0]-u)?a:b);return n[1]*u/n[0]}
+(async()=>{const g=await p.game.findUnique({where:{slug:"magic-chess-go-go-global"},select:{id:true,supplierSlug:true}});if(!g?.supplierSlug)throw Error("missing game");const ps=await p.product.findMany({where:{gameId:g.id},select:{name:true,amount:true,bonus:true,priceUsd:true,active:true,supplierOfferId:true}});const os=await readOffers(g.supplierSlug,"topup");for(const x of ps){if(specials.test(x.name))continue;const u=x.amount+x.bonus;if(ladder.some(y=>y[0]===u))continue;let c=0,ok=true;for(const part of partsFor(g.supplierSlug,x.supplierOfferId||"")){if(part.kind!=="topup")continue;const o=os.get(part.offerId);if(!o){ok=false;break}c+=o.cost}const k=estimate(u),target=Math.round((k-.01)*100)/100;console.log(JSON.stringify({package:x.name,units:u,current:x.priceUsd,active:x.active,moonEstimate:Number(k.toFixed(2)),proposed:target,cost:ok?Number(c.toFixed(2)):null,profit:ok?Number((target-c).toFixed(2)):null}))}await p.$disconnect()})().catch(e=>{console.error(e);process.exit(1)})

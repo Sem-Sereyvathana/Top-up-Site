@@ -129,11 +129,26 @@ For Windows PowerShell, generate `JWT_SECRET` with:
 
 ### 3. Set up the database
 
+For local development, `db:push` is convenient:
+
 ```bash
 npx prisma generate
-npx prisma db push
+npm run db:push
 npm run db:seed
 ```
+
+Production deployments must use committed Prisma migrations, never `db push`:
+
+```bash
+npm run db:migrate:deploy
+npm run db:seed
+```
+
+`db:migrate:deploy` is safe to rerun and only applies migrations that are not
+already recorded. Render runs it automatically in `preDeployCommand` when a
+`prisma/migrations` directory exists. A fresh production database still needs
+a one-time baseline migration created and reviewed locally before enabling this
+workflow; do not generate migrations against a live database during deploy.
 
 The seed creates your first admin account using `ADMIN_EMAIL` + `ADMIN_PASSWORD`, plus a few demo games.
 
@@ -172,9 +187,19 @@ npm install
 3. Initialize database:
 
 ```bash
-npx prisma db push
+# Local development only
+npm run db:push
 npm run db:seed
 ```
+
+For production, apply reviewed migrations instead:
+
+```bash
+npm run db:migrate:deploy
+npm run db:seed
+```
+
+Never put `prisma db push` in a production build or deploy command.
 
 4. Start app:
 
@@ -193,13 +218,14 @@ npm run dev
     - `PAYMENT_SIMULATION_MODE=false`
     - `KHPAY_API_KEY` is set
     - `NEXT_PUBLIC_BASE_URL` and `PUBLIC_APP_URL` are your live domain
-3. From your laptop, run schema + seed against production DB:
+3. From your local machine, apply reviewed production migrations (with the production `DATABASE_URL`/`DIRECT_URL` configured):
 
 ```bash
-# set DATABASE_URL to your production postgres url first
-npx prisma db push
+npm run db:migrate:deploy
 npm run db:seed
 ```
+
+Do not use `prisma db push` against production; it can make schema changes outside the migration history.
 
 4. Redeploy Vercel without cache.
 5. Create a real test order and verify:
@@ -365,8 +391,9 @@ middleware.ts              /admin/* + /api/admin/* auth gate
 | `npm run build` | `prisma generate && next build` |
 | `npm start` | Run the production build |
 | `npm run lint` | ESLint |
-| `npm run db:push` | Apply Prisma schema to database |
-| `npm run db:seed` | Seed admin user + demo games |
+| `npm run db:push` | Apply Prisma schema directly (local development only) |
+| `npm run db:migrate:deploy` | Apply committed production migrations safely |
+| `npm run db:migrate:status` | Check migration state without changing the database |
 | `npm run db:studio` | Open Prisma Studio GUI |
 
 ---

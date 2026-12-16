@@ -22,14 +22,21 @@ export async function GET(
   const key = slug;
   const game = await prisma.game.findFirst({
     where: { OR: [{ id: key }, { slug: key }], active: true },
-    select: { id: true },
+    select: { id: true, slug: true },
   });
   if (!game) {
     return NextResponse.json({ products: [] });
   }
 
   const products = await prisma.product.findMany({
-    where: { gameId: game.id, active: true },
+    where: {
+      gameId: game.id,
+      active: true,
+      // PUBG is intentionally UC-only on public storefront endpoints.
+      ...(game.slug === "pubg-mobile"
+        ? { name: { contains: "UC", mode: "insensitive" as const } }
+        : {}),
+    },
     orderBy: [{ priceUsd: "asc" }, { sortOrder: "asc" }],
     select: { id: true, name: true, amount: true, priceUsd: true, stock: true },
   });

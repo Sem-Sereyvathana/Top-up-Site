@@ -49,7 +49,8 @@ const STATUS_ORDER: Record<string, number> = {
 
 const STATUS_META: Record<string, { label: string; color: string; desc: string }> = {
   PENDING: { label: "Awaiting Payment", color: "text-yellow-400 border-yellow-400/40 bg-yellow-400/10", desc: "Waiting for your payment" },
-  PAID: { label: "Payment Received", color: "text-blue-400 border-blue-400/40 bg-blue-400/10", desc: "Queued for delivery" },
+  // PAID is retained internally, but is presented as Processing to the buyer.
+  PAID: { label: "Processing", color: "text-blue-400 border-blue-400/40 bg-blue-400/10", desc: "Queued for delivery" },
   DELIVERED: { label: "Delivered", color: "text-green-400 border-green-400/40 bg-green-400/10", desc: "All set!" },
   FAILED: { label: "Failed", color: "text-red-400 border-red-400/40 bg-red-400/10", desc: "Something went wrong — contact support" },
   REFUNDED: { label: "Refunded", color: "text-fox-muted border-fox-border bg-fox-card", desc: "Order refunded" },

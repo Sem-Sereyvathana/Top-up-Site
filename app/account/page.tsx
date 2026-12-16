@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useCurrentUser } from "@/lib/useCurrentUser";
@@ -13,9 +14,11 @@ import {
   History as HistoryIcon,
   LogOut,
   LogIn,
-  Wallet,
-  ChevronRight,
 } from "lucide-react";
+import WalletTopUpCard from "@/components/WalletTopUpCard";
+import TelegramConnectButton from "@/components/TelegramConnectButton";
+import { useTelegramBotUsername } from "@/lib/useTelegramBotUsername";
+import { useLocalizedText } from "@/components/LanguageProvider";
 
 // The real "My account" page for signed-in customers — linked from the
 // AccountMenu dropdown in the Header ("My account"). Shows who they're
@@ -26,6 +29,8 @@ import {
 export default function AccountPage() {
   const router = useRouter();
   const { user, loading, refresh } = useCurrentUser();
+  const botUsername = useTelegramBotUsername();
+  const text = useLocalizedText();
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -38,7 +43,7 @@ export default function AccountPage() {
     <>
       <Header />
       <main className="mx-auto max-w-2xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
-        <h1 className="font-display text-2xl sm:text-3xl font-bold mb-6">My account</h1>
+        <h1 className="font-display text-2xl sm:text-3xl font-bold mb-6">{text("My account", "គណនីរបស់ខ្ញុំ")}</h1>
 
         {loading ? (
           <div className="space-y-2.5">
@@ -51,12 +56,12 @@ export default function AccountPage() {
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-fox-border bg-fox-card text-fox-primary">
               <LogIn className="h-5 w-5" strokeWidth={2} />
             </div>
-            <h2 className="font-semibold text-lg mb-1">Sign in with Telegram to view your account</h2>
+            <h2 className="font-semibold text-lg mb-1">{text("Sign in with Telegram to view your account", "ចូលជាមួយ Telegram ដើម្បីមើលគណនីរបស់អ្នក")}</h2>
             <p className="text-sm text-fox-muted mb-5">
-              Sign in with Telegram to see your profile, wallet, points balance, and order history.
+              {text("Sign in with Telegram to see your profile, wallet, points balance, and order history.", "ចូលជាមួយ Telegram ដើម្បីមើលប្រវត្តិរូប កាបូបលុយ ពិន្ទុ និងប្រវត្តិការបញ្ជាទិញរបស់អ្នក។")}
             </p>
             <div className="flex items-center justify-center">
-              <Link href="/login" className="btn-primary">Sign in with Telegram</Link>
+              <Link href="/login" className="btn-primary">{text("Sign in with Telegram", "ចូលជាមួយ Telegram")}</Link>
             </div>
           </div>
         ) : (
@@ -69,7 +74,7 @@ export default function AccountPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="font-semibold truncate">{user.name || "Unnamed account"}</p>
-                  <p className="text-xs text-fox-muted">Signed in</p>
+                  <p className="text-xs text-fox-muted">{text("Signed in", "បានចូលប្រើ")}</p>
                 </div>
               </div>
 
@@ -89,6 +94,25 @@ export default function AccountPage() {
               </div>
             </div>
 
+            {/* Wallet balance */}
+            <Link
+              href="/account/wallet"
+              className="card flex items-center justify-between gap-4 p-5 transition-all hover:border-fox-primary/60 sm:p-6"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-fox-border bg-fox-card text-green-400">
+                  <span className="text-lg font-bold">$</span>
+                </div>
+                <div className="min-w-0">
+                  <p className="font-semibold">{text("Wallet balance", "សមតុល្យកាបូបលុយ")}</p>
+                  <p className="text-xs text-fox-muted">{text("Available for checkout", "អាចប្រើសម្រាប់ការទូទាត់")}</p>
+                </div>
+              </div>
+              <span className="shrink-0 font-display text-xl font-bold text-green-400">
+                ${user.walletUsd.toFixed(2)}
+              </span>
+            </Link>
+
             {/* Points balance */}
             <div className="card p-5 sm:p-6 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
@@ -96,35 +120,18 @@ export default function AccountPage() {
                   <Coins className="h-5 w-5" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-semibold">{user.points.toLocaleString()} points</p>
+                  <p className="font-semibold">{user.points.toLocaleString()} {text("points", "ពិន្ទុ")}</p>
                   <p className="text-xs text-fox-muted">
-                    ≈ ${user.pointsValueUsd.toFixed(2)} · redeemable at checkout once you have{" "}
-                    {user.minRedeemPoints.toLocaleString()}+
+                    ≈ ${user.pointsValueUsd.toFixed(2)} · {text("redeemable at checkout once you have", "អាចប្រើពេលទូទាត់នៅពេលមាន")} {user.minRedeemPoints.toLocaleString()}+
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Wallet balance — links to the full wallet page (top-up +
-                transactions). This is the only wallet entry point on mobile,
-                where the desktop AccountMenu dropdown is hidden. */}
-            <Link
-              href="/account/wallet"
-              className="card p-5 sm:p-6 flex items-center justify-between gap-4 transition-all hover:border-fox-primary/60"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-fox-border bg-fox-card text-green-400">
-                  <Wallet className="h-5 w-5" strokeWidth={2} />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-semibold">{user.walletUsd.toFixed(2)} USD wallet</p>
-                  <p className="text-xs text-fox-muted">
-                    Top up your balance and pay for orders instantly
-                  </p>
-                </div>
-              </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-fox-muted" strokeWidth={2} />
-            </Link>
+            <Suspense fallback={<div className="card h-96 animate-pulse" />}>
+              <WalletTopUpCard />
+            </Suspense>
+            {botUsername && <TelegramConnectButton botUsername={botUsername} />}
 
             {/* Actions */}
             <div className="card p-5 sm:p-6 space-y-2">
@@ -134,7 +141,7 @@ export default function AccountPage() {
               >
                 <span className="flex items-center gap-2.5">
                   <HistoryIcon className="h-4 w-4" strokeWidth={2} />
-                  Order history
+                  {text("Order history", "ប្រវត្តិការបញ្ជាទិញ")}
                 </span>
               </Link>
               <button
@@ -143,7 +150,7 @@ export default function AccountPage() {
                 className="w-full flex items-center gap-2.5 rounded-lg border border-fox-border bg-fox-card/60 px-4 py-3 text-sm font-medium text-red-400 hover:border-red-400/60 transition-all"
               >
                 <LogOut className="h-4 w-4" strokeWidth={2} />
-                Sign out
+                {text("Sign out", "ចាកចេញ")}
               </button>
             </div>
           </div>

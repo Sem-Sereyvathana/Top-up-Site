@@ -12,10 +12,10 @@ export interface TelegramAuthPayload {
   hash: string;
 }
 
-// How old an auth payload is allowed to be before we reject it. This keeps
-// someone from replaying a captured payload indefinitely — 1 day is
-// generous enough for clock drift/slow networks but not much else.
-const MAX_AUTH_AGE_SECONDS = 60 * 60 * 24;
+// Telegram login payloads are bearer assertions. Keep this window short so a
+// captured, signed payload has little value even if replay storage is unavailable.
+// The route also consumes each verified hash once using the DB-backed limiter.
+const MAX_AUTH_AGE_SECONDS = 5 * 60;
 
 /**
  * Verifies that a Telegram Login Widget payload was genuinely signed by

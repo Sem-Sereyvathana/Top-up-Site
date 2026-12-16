@@ -36,3 +36,38 @@ yarn-error.log*
 # User-uploaded images (admin panel)
 /public/uploads/*
 !/public/uploads/.gitkeep
+
+# Local Claude Code / agent tooling — never deploy these
+.claude/
+.agents/
+skills-lock.json
+
+# Local scratch downloads, diagnostics, screenshots, and generated helpers
+/rust-anything-download/
+/image for claude diagnose/
+/fazercards-catalog.json
+/verify-delivery-catalog.ts
+
+# Test and coverage output
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Local databases and runtime data
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+/prisma/dev.db
+
+# OS/editor metadata
+Thumbs.db
+*.swp
+*.swo
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

@@ -1,9 +1,10 @@
 import { SignJWT, jwtVerify } from "jose";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { authenticator } from "otplib";
 import { prisma } from "./prisma";
+import { notifyTelegramTopic, escapeHtml } from "@/lib/telegram";
 
 const SESSION_COOKIE = "sharustore_admin";
 const SESSION_TTL = 60 * 60 * 24 * 7; // 7 days
@@ -80,8 +81,26 @@ export async function getCurrentAdmin(): Promise<AdminSession | null> {
   return await verifySession(token);
 }
 
-export async function requireAdmin(): Promise<AdminSession> {
+// Use this for routes that mix customer and admin authorization. Unlike
+// getCurrentAdmin(), it also re-checks the database so deactivated admins lose
+// access immediately instead of retaining it until the JWT expires.
+export async function getCurrentActiveAdmin(): Promise<AdminSession | null> {
   const admin = await getCurrentAdmin();
+  if (!admin) return null;
+
+  const dbAdmin = await prisma.admin.findUnique({
+    where: { id: admin.adminId },
+    select: { active: true, email: true, role: true },
+  });
+  if (!dbAdmin?.active) return null;
+
+  // Keep authorization metadata server-controlled. This also makes role
+  // changes take effect immediately instead of waiting for the JWT to expire.
+  return { ...admin, email: dbAdmin.email, role: dbAdmin.role };
+}
+
+export async function requireAdmin(): Promise<AdminSession> {
+  const admin = await getCurrentActiveAdmin();
   if (!admin) throw new Error("UNAUTHORIZED");
   return admin;
 }
@@ -112,7 +131,7 @@ export async function requireAdminApi(): Promise<
   }
   const dbAdmin = await prisma.admin.findUnique({
     where: { id: session.adminId },
-    select: { active: true },
+    select: { active: true, email: true, role: true },
   });
   if (!dbAdmin?.active) {
     return {
@@ -120,7 +139,10 @@ export async function requireAdminApi(): Promise<
       response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
     };
   }
-  return { ok: true, admin: session };
+  return {
+    ok: true,
+    admin: { ...session, email: dbAdmin.email, role: dbAdmin.role },
+  };
 }
 
 // ---- Lockout helpers ----------------------------------------------------
@@ -164,6 +186,47 @@ function lockMessage(ms: number) {
   return `Too many failed attempts. Try again in ${mins} minute${mins === 1 ? "" : "s"}.`;
 }
 
+// ---- Admin-login alert (Telegram notification only) ---------------------
+//
+// Sends a notification OUT to the admin's chat when someone signs into the
+// admin panel. Telegram is NOT part of the login itself — it can't grant
+// access, only report that a session was created. The bot token + chat id
+// come from Admin → Settings; if they aren't configured, this is a no-op.
+//
+// Best-effort and awaited before the session is handed back, so a slow or
+// failing Telegram call can never block or break the login.
+async function alertAdminLogin(admin: { email: string; role: string }, via: "password" | "2fa") {
+  try {
+    const h = await headers();
+    const ip =
+      h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      h.get("x-real-ip")?.trim() ||
+      "unknown";
+    const ua = h.get("user-agent")?.slice(0, 160) || "unknown";
+
+    const how =
+      via === "2fa"
+        ? "email + password + 2FA code"
+        : "email + password";
+
+    const text = [
+      "🔐 <b>Admin signed in</b>",
+      "",
+      `<b>Account:</b> ${escapeHtml(admin.email)} (${escapeHtml(admin.role)})`,
+      `<b>Method:</b> ${how}`,
+      `<b>IP:</b> ${escapeHtml(ip)}`,
+      `<b>Device:</b> ${escapeHtml(ua)}`,
+      "",
+      "If this wasn't you, sign out and change the admin password immediately.",
+    ].join("\n");
+
+    await notifyTelegramTopic("reports", text);
+  } catch (err) {
+    // Never let an alert failure affect the login.
+    console.warn("[admin-login-alert] failed:", err);
+  }
+}
+
 // ---- Login step 1: email + password -------------------------------------
 
 export type LoginResult =
@@ -199,6 +262,7 @@ export async function attemptAdminLogin(email: string, password: string): Promis
 
   await resetFailedAttempts(admin.id);
   const token = await createSession({ adminId: admin.id, email: admin.email, role: admin.role });
+  await alertAdminLogin(admin, "password");
   return { ok: true, requiresTotp: false, token, email: admin.email };
 }
 
@@ -255,6 +319,7 @@ export async function completeTotpLogin(pendingToken: string, code: string): Pro
   await prisma.admin.update({ where: { id: admin.id }, data });
 
   const token = await createSession({ adminId: admin.id, email: admin.email, role: admin.role });
+  await alertAdminLogin(admin, "2fa");
   return { ok: true, token, email: admin.email };
 }
 

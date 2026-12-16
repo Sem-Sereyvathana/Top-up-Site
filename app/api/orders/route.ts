@@ -1,9 +1,9 @@
 import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
-import { generateOrderNumber, isValidUid, calcKhr, isRobuxGame, isGiftcardGame, usesRobuxStock } from "@/lib/utils";
+import { generateOrderNumber, isValidUid, isValidRiotId, isRobuxGame, isGiftcardGame, usesRobuxStock, normalizeTelegramUsername, isValidTelegramUsername, isFirstTopUpOffer } from "@/lib/utils";
 import { initiatePayment } from "@/lib/payment";
-import { getCurrentUser } from "@/lib/userAuth";
+import { getCurrentUser, clearUserSessionCookie } from "@/lib/userAuth";
 import { getPointsSettings } from "@/lib/loyalty";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
@@ -13,20 +13,19 @@ import { promoAppliesToProductIds, promoDiscountBaseUsd } from "@/lib/promo";
 import { buyerIsReseller, buyerPriceTotalWithRates, normalPriceTotal, unitPriceForBuyerWithRates, productPricingKind } from "@/lib/reseller";
 import { getResellerRates, derivedCostUsd } from "@/lib/resellerRates";
 import { toCents } from "@/lib/wallet";
-import { queueTopupReceipt } from "@/lib/receipt";
+
 import { finalizeOrderAfterPayment } from "@/lib/fulfillment";
 import { awardPointsForOrder } from "@/lib/loyalty";
 import { decrementStockForOrder } from "@/lib/stock";
-import { notifyTelegram, escapeHtml } from "@/lib/telegram";
+import { notifyTelegramTopic, escapeHtml } from "@/lib/telegram";
 import { lookupGameId } from "@/lib/uidLookup";
 import { regionRuleFor, regionAllowed, regionScopeDescription } from "@/lib/regionRules";
 
-// A single line in a multi-package cart order. Cart orders are currently
-// only allowed for Roblox (enforced below, not here) — every other game
-// keeps using the plain `productId` field exactly as before.
+// A single line in a quantity cart order. The client sends one selected
+// package only; quantity is capped at 10 for every supplier-backed game.
 const cartItemSchema = z.object({
   productId: z.string().min(1),
-  quantity: z.number().int().min(1).max(50),
+  quantity: z.number().int().min(1).max(10),
 });
 
 const createOrderSchema = z
@@ -36,7 +35,7 @@ const createOrderSchema = z
     productId: z.string().min(1).optional(),
     // New multi-package cart flow (Roblox only).
     items: z.array(cartItemSchema).min(1).max(10).optional(),
-    playerUid: z.string().min(3).max(20),
+    playerUid: z.string().min(3).max(40).optional(),
     serverId: z.string().optional(),
     customerEmail: z.string().email().optional(),
     customerPhone: z.string().optional(),
@@ -61,6 +60,21 @@ export async function POST(req: NextRequest) {
     if (!currentUser) {
       return NextResponse.json(
         { error: "Please sign in to continue.", code: "LOGIN_REQUIRED" },
+        { status: 401 }
+      );
+    }
+
+    // A signed JWT can outlive the database user it references (for example
+    // after a database restore). Verify the FK target before doing any order
+    // work, and clear the stale cookie instead of allowing a P2003 500 later.
+    const liveUser = await prisma.user.findUnique({
+      where: { id: currentUser.userId },
+      select: { id: true, active: true },
+    });
+    if (!liveUser || !liveUser.active) {
+      await clearUserSessionCookie();
+      return NextResponse.json(
+        { error: "Your session expired. Please sign in again.", code: "LOGIN_REQUIRED" },
         { status: 401 }
       );
     }
@@ -91,15 +105,44 @@ export async function POST(req: NextRequest) {
     }
     const data = parsed.data;
 
-    if (!isValidUid(data.playerUid)) {
+    const requestedGame = await prisma.game.findUnique({
+      where: { id: data.gameId },
+      select: { slug: true },
+    });
+    const isTelegramOrder = requestedGame?.slug === "telegram" || requestedGame?.slug === "telegram-premium" || requestedGame?.slug === "telegram-stars";
+    const isGiftcardOrder = requestedGame ? isGiftcardGame(requestedGame) : false;
+    const isManualOrder = requestedGame?.slug === "robux-send" || requestedGame?.slug === "robux-quick-login";
+
+    if (isManualOrder) {
+      const manualGame = await prisma.game.findUnique({ where: { id: data.gameId }, select: { manualPaused: true } });
+      if (manualGame?.manualPaused) {
+        return NextResponse.json({ error: "Ordering this product is temporarily paused. We'll reopen it soon.", code: "PRODUCT_PAUSED" }, { status: 423 });
+      }
+    }
+
+    if (!isGiftcardOrder && !data.playerUid) {
+      return NextResponse.json({ error: "Player ID or username is required" }, { status: 400 });
+    }
+
+    if (!isGiftcardOrder && !isTelegramOrder && !(requestedGame?.slug === "league-of-legends-kh" || requestedGame?.slug.startsWith("valorant-" ) ? isValidRiotId(data.playerUid!) : isValidUid(data.playerUid!))) {
       return NextResponse.json({ error: "Invalid UID format" }, { status: 400 });
     }
 
+    if (isTelegramOrder) {
+      const normalized = normalizeTelegramUsername(data.playerUid!);
+      if (!isValidTelegramUsername(normalized)) {
+        return NextResponse.json({ error: "Enter a valid Telegram username, for example @Sharu_Game." }, { status: 400 });
+      }
+      data.playerUid = normalized;
+    } else if (isGiftcardOrder) {
+      data.playerUid = "";
+    }
+
     // Maintenance mode blocks new orders site-wide.
-    const maintSettings = await prisma.settings.findUnique({ where: { id: 1 } });
-    if (maintSettings?.maintenanceMode) {
+    const settings = await prisma.settings.findUnique({ where: { id: 1 } });
+    if (settings?.maintenanceMode) {
       return NextResponse.json(
-        { error: maintSettings.maintenanceMessage || "Ordering is temporarily disabled for maintenance." },
+        { error: settings.maintenanceMessage || "Ordering is temporarily disabled for maintenance." },
         { status: 503 }
       );
     }
@@ -110,7 +153,7 @@ export async function POST(req: NextRequest) {
       { type: "email", value: data.customerEmail?.toLowerCase() },
       { type: "phone", value: data.customerPhone?.toLowerCase() },
       { type: "ip", value: ipAddress.toLowerCase() },
-      { type: "uid", value: data.playerUid.toLowerCase() },
+      { type: "uid", value: data.playerUid?.toLowerCase() },
     ].filter((c): c is { type: string; value: string } => !!c.value);
 
     if (banCandidates.length > 0) {
@@ -138,41 +181,56 @@ export async function POST(req: NextRequest) {
 
     let game: Awaited<ReturnType<typeof prisma.game.findUnique>>;
     let product: Awaited<ReturnType<typeof prisma.product.findUnique>>;
-    let settings: Awaited<ReturnType<typeof prisma.settings.findUnique>>;
     let lineItems: { product: NonNullable<typeof product>; quantity: number }[] = [];
     let subtotalUsd = 0;
 
     if (isCartOrder) {
-      [game, settings] = await Promise.all([
-        prisma.game.findUnique({ where: { id: data.gameId } }),
-        prisma.settings.findUnique({ where: { id: 1 } }),
-      ]);
+      game = await prisma.game.findUnique({ where: { id: data.gameId } });
 
       if (!game || !game.active) {
         return NextResponse.json({ error: "Game not found" }, { status: 404 });
       }
-      // Multi-package cart checkout is wired up for the Robux games AND the
-      // Robux Giftcard page (you can buy several gift-card packs in one
-      // order). Uses the same isRobuxGame()/isGiftcardGame() checks as the
-      // client (TopUpForm) so the two never drift apart.
-      if (!isRobuxGame(game) && !isGiftcardGame(game)) {
+      // Every cart-enabled game may contain multiple package lines. The game
+      // and product-game checks below keep a cart scoped to one game.
+      if (
+        (!game.supplierSlug && !isRobuxGame(game) && !isGiftcardGame(game))
+      ) {
         return NextResponse.json(
-          { error: "Selecting multiple packages isn't supported for this game." },
+          { error: "Select one package and choose its quantity." },
           { status: 400 }
         );
       }
 
-      const ids = data.items!.map((i) => i.productId);
-      const found = await prisma.product.findMany({ where: { id: { in: ids } } });
+      const mergedItems = [...data.items!.reduce((map, item) => {
+        const previous = map.get(item.productId);
+        map.set(item.productId, {
+          productId: item.productId,
+          quantity: Math.min(10, (previous?.quantity ?? 0) + item.quantity),
+        });
+        return map;
+      }, new Map<string, { productId: string; quantity: number }>()).values()];
+      const ids = mergedItems.map((i) => i.productId);
+      const found = await prisma.product.findMany({ include: { game: true }, where: { id: { in: ids } } });
       const byId = new Map(found.map((p) => [p.id, p]));
 
-      for (const it of data.items!) {
+      const telegramCategories = found.filter((p) => ["telegram-stars", "telegram-premium"].includes(p.game.slug)).map((p) => p.game.slug);
+      if (new Set(telegramCategories).size > 1) {
+        return NextResponse.json({ error: "Telegram Stars and Premium must be purchased separately." }, { status: 400 });
+      }
+
+      for (const it of mergedItems) {
         const p = byId.get(it.productId);
+        // Cart mode is used by every supplier-backed game (including MLBB
+        // Global), not only Telegram. The old Telegram-only check made every
+        // active MLBB cart product look unavailable at checkout.
         if (!p || !p.active || p.gameId !== game.id) {
           return NextResponse.json({ error: "One of the selected packages is no longer available" }, { status: 404 });
         }
         if (p.stock !== null && p.stock < it.quantity) {
-          return NextResponse.json({ error: `"${p.name}" អស់ហើយ` }, { status: 409 });
+          return NextResponse.json({ error: `"${p.name}" is sold out`, code: "SOLD_OUT", productName: p.name }, { status: 409 });
+        }
+        if (isFirstTopUpOffer(p.supplierOfferId) && it.quantity !== 1) {
+          return NextResponse.json({ error: "First Top-Up Bonus packages can only be purchased once per account." }, { status: 400 });
         }
         lineItems.push({ product: p, quantity: it.quantity });
       }
@@ -191,29 +249,36 @@ export async function POST(req: NextRequest) {
           0
         );
         if (requiredRobux > 0 && robuxStock.totalRobux < requiredRobux) {
-          return NextResponse.json({ error: "Stock is not enough" }, { status: 409 });
+          return NextResponse.json({ error: "Stock is not enough", code: "STOCK_NOT_ENOUGH" }, { status: 409 });
         }
       }
 
+      const selectedTelegramGame = await prisma.game.findUnique({ where: { id: lineItems[0].product.gameId } });
+      if (!selectedTelegramGame) {
+        return NextResponse.json({ error: "Package game is no longer available" }, { status: 404 });
+      }
+      game = selectedTelegramGame;
       product = lineItems[0].product;
       subtotalUsd = Math.round(
         lineItems.reduce((sum, li) => sum + li.product.priceUsd * li.quantity, 0) * 100
       ) / 100;
     } else {
-      [game, product, settings] = await Promise.all([
+      [game, product] = await Promise.all([
         prisma.game.findUnique({ where: { id: data.gameId } }),
         prisma.product.findUnique({ where: { id: data.productId! } }),
-        prisma.settings.findUnique({ where: { id: 1 } }),
       ]);
 
       if (!game || !game.active) {
         return NextResponse.json({ error: "Game not found" }, { status: 404 });
       }
+      if (game.slug === "genshin-impact-global" && data.serverId !== "asia") {
+        return NextResponse.json({ error: "This Genshin listing is for the Asia server only." }, { status: 400 });
+      }
       if (!product || !product.active || product.gameId !== game.id) {
         return NextResponse.json({ error: "Product not found" }, { status: 404 });
       }
       if (product.stock !== null && product.stock <= 0) {
-        return NextResponse.json({ error: "អស់ហើយ" }, { status: 409 });
+        return NextResponse.json({ error: "Sold out", code: "SOLD_OUT" }, { status: 409 });
       }
 
       // Roblox uses the admin-managed Robux stock as inventory. Check it again
@@ -227,12 +292,16 @@ export async function POST(req: NextRequest) {
         });
         const requiredRobux = Math.max(0, product.amount);
         if (product.amount > 0 && robuxStock.totalRobux < requiredRobux) {
-          return NextResponse.json({ error: "Stock is not enough" }, { status: 409 });
+          return NextResponse.json({ error: "Stock is not enough", code: "STOCK_NOT_ENOUGH" }, { status: 409 });
         }
       }
 
       subtotalUsd = product.priceUsd;
       lineItems = [{ product, quantity: 1 }];
+    }
+
+    if (!game || !product) {
+      return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
 
     // ── Region gate (server-side) ──
@@ -247,7 +316,7 @@ export async function POST(req: NextRequest) {
     // stop people buying. It fails CLOSED only on a definite mismatch.
     const regionRule = regionRuleFor(game.slug);
     if (regionRule) {
-      const lookup = await lookupGameId(game.slug, data.playerUid, data.serverId);
+      const lookup = await lookupGameId(game.slug, data.playerUid!, data.serverId);
       const allowed = regionAllowed(regionRule, lookup.status === "verified" ? lookup.region : null);
       if (allowed === false) {
         return NextResponse.json(
@@ -269,11 +338,10 @@ export async function POST(req: NextRequest) {
     // Create the order
     const orderNumber = generateOrderNumber();
     const userAgent = req.headers.get("user-agent") ?? "unknown";
-    const exchangeRate = settings?.exchangeRate ?? 4100;
 
     // Guest checkout stays fully supported — a session only exists if the
     // shopper is logged in, and only logged-in users can redeem points.
-    const session = await getCurrentUser();
+    const session = currentUser;
 
     // ── Reseller pricing ───────────────────────────────────────────
     // A reseller pays a rate-DERIVED price on Robux Send / Quick Log-In
@@ -448,25 +516,63 @@ export async function POST(req: NextRequest) {
         }
       }
 
+      // Reserve Robux before creating the pending order. The row lock makes
+      // concurrent checkouts compete for the same available pool, so a
+      // customer cannot pay for stock already reserved by another order.
+      let robuxReserved = 0;
+      if (usesRobuxStock(game)) {
+        robuxReserved = lineItems.reduce(
+          (sum, li) => sum + Math.max(0, li.product.amount) * li.quantity,
+          0
+        );
+        if (robuxReserved > 0) {
+          // Ensure the singleton exists in this same transaction before taking
+          // the row lock. This also makes restored databases safe when the
+          // RobuxStock row was missing.
+          await tx.robuxStock.upsert({
+            where: { id: 1 },
+            update: {},
+            create: { id: 1 },
+          });
+          const stockRows = await tx.$queryRaw<{ totalRobux: number; reservedRobux: number }[]>`
+            SELECT "totalRobux", "reservedRobux"
+            FROM "RobuxStock"
+            WHERE id = 1
+            FOR UPDATE
+          `;
+          const stock = stockRows[0];
+          if (!stock || stock.totalRobux - stock.reservedRobux < robuxReserved) {
+            throw new Error("ROBUX_STOCK_INSUFFICIENT");
+          }
+          await tx.robuxStock.update({
+            where: { id: 1 },
+            data: { reservedRobux: { increment: robuxReserved } },
+          });
+        }
+      }
+
       const created = await tx.order.create({
         data: {
           orderNumber,
           gameId: game.id,
           productId: product.id,
-          playerUid: data.playerUid,
+          playerUid: data.playerUid!,
           serverId: data.serverId,
           playerNickname: data.playerNickname,
           customerEmail: data.customerEmail,
           customerPhone: data.customerPhone,
           amountUsd: finalPrice,
-          amountKhr: calcKhr(finalPrice, exchangeRate),
           paymentMethod: payWithWallet ? "WALLET" : data.paymentMethod,
-          status: payWithWallet ? "PAID" : "PENDING",
+          // Keep wallet-paid orders PENDING until the shared post-payment
+          // finalizer atomically claims them. Marking them PAID here makes
+          // finalizeOrderAfterPayment treat the payment as already handled.
+          status: "PENDING",
           ipAddress,
           userAgent,
           promoCodeId,
           discountUsd,
           userId: session?.userId,
+          robuxReserved,
           pointsRedeemed,
           pointsDiscountUsd,
           // ── Reseller + cost snapshots ──────────────────────────
@@ -495,10 +601,10 @@ export async function POST(req: NextRequest) {
                   : {};
               })()),
           ...(payWithWallet ? { paidAt: new Date() } : {}),
-          // Only multi-package cart orders (Roblox) get a line-item
-          // breakdown — every other order leaves this empty, exactly as
-          // before.
-          ...(isCartOrder
+      // Line items are stored for every cart-enabled game so the order detail
+      // and history pages show separate products while duplicate IDs remain a
+      // single quantity line.
+      ...(isCartOrder
             ? {
                 items: {
                   create: lineItems.map((li) => ({
@@ -569,18 +675,21 @@ export async function POST(req: NextRequest) {
           where: { id: order.id },
           data: { deliveryNote: `PAID but stock problem: ${stockProblem}. Deliver manually or refund.` },
         });
-        await notifyTelegram(
-          `🚨 <b>Stock short on wallet-paid order ${escapeHtml(order.orderNumber)}</b>\n` +
+        await notifyTelegramTopic(
+          "reports",
+          `🚨 <b>Stock short on wallet-paid order ${escapeHtml(order.orderNumber)}</b>\n` + +
             `${escapeHtml(stockProblem)}\nCustomer has PAID (wallet). Deliver manually or refund.`
         ).catch(() => {});
       }
-      // Proof-channel receipt (outbox; never blocks).
-      await queueTopupReceipt(order.id);
+      // NOTE: the proof-channel receipt is deliberately NOT queued here.
+      // It posts only when the order is COMPLETED (lib/fulfillment.ts's
+      // dispatchToFazer, or the admin "Mark Delivered" route), so a paid but
+      // undelivered order never appears in the public channel.
       void finalStatus;
 
       return NextResponse.json({
         orderNumber: order.orderNumber,
-        redirectUrl: `${baseUrl}/order?number=${order.orderNumber}`,
+        redirectUrl: isCartOrder && lineItems.length > 1 ? `${baseUrl}/history` : `${baseUrl}/order?number=${order.orderNumber}`,
       });
     }
 
@@ -598,7 +707,7 @@ export async function POST(req: NextRequest) {
         orderNumber: order.orderNumber,
         amountUsd: order.amountUsd,
         method: data.paymentMethod,
-        returnUrl: `${publicUrl}/order?number=${order.orderNumber}`,
+        returnUrl: `${publicUrl}/${isCartOrder && lineItems.length > 1 ? "history" : `order?number=${order.orderNumber}`}`,
         cancelUrl: `${publicUrl}/games/${game.slug}`,
         callbackUrl: `${publicUrl}/api/payment/webhook/khpay`,
         note: `SHARUSTORE · ${game.name} · ${packageDescription}`,
@@ -606,7 +715,7 @@ export async function POST(req: NextRequest) {
         metadata: {
           game_slug: game.slug,
           product_name: packageDescription,
-          player_uid: data.playerUid,
+          player_uid: data.playerUid!,
         },
       });
 
@@ -640,21 +749,24 @@ export async function POST(req: NextRequest) {
     // Race guards from the order transaction — the requested points or the
     // promo's last use were taken by a parallel request. Nothing was created
     // (the transaction rolled back), so this is a clean "please retry".
+    if (err instanceof Error && err.message === "ROBUX_STOCK_INSUFFICIENT") {
+      return NextResponse.json({ error: "Robux stock is reserved or not enough. Please choose a smaller package." }, { status: 409 });
+    }
     if (err instanceof Error && err.message === "PROMO_EXHAUSTED") {
       return NextResponse.json(
-        { error: "That promo code just reached its usage limit. Please continue without it." },
+        { error: "That promo code just reached its usage limit. Please continue without it.", code: "PROMO_LIMIT_REACHED" },
         { status: 409 }
       );
     }
     if (err instanceof Error && err.message === "POINTS_INSUFFICIENT") {
       return NextResponse.json(
-        { error: "Your points balance changed. Please refresh and try again." },
+        { error: "Your points balance changed. Please refresh and try again.", code: "POINTS_CHANGED" },
         { status: 409 }
       );
     }
     if (err instanceof Error && err.message === "WALLET_INSUFFICIENT") {
       return NextResponse.json(
-        { error: "Your wallet balance is not enough. Please top up or pay with QR." },
+        { error: "Your wallet balance is not enough. Please top up or pay with QR.", code: "WALLET_INSUFFICIENT" },
         { status: 402 }
       );
     }
@@ -667,6 +779,13 @@ export async function POST(req: NextRequest) {
     // Never leak internal error text (Prisma messages can include query
     // fragments and column names) to the browser — log it server-side only.
     console.error("Order create error:", err);
-    return NextResponse.json({ error: "Could not create the order. Please try again." }, { status: 500 });
+    const errorCode = err instanceof Error && [
+      "ROBUX_STOCK_INSUFFICIENT",
+      "PROMO_EXHAUSTED",
+      "POINTS_INSUFFICIENT",
+      "WALLET_INSUFFICIENT",
+      "WALLET_BAD_AMOUNT",
+    ].includes(err.message) ? err.message : "ORDER_CREATE_FAILED";
+    return NextResponse.json({ error: "Could not create the order. Please try again.", code: errorCode }, { status: 500 });
   }
 }

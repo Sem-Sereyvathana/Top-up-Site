@@ -21,11 +21,11 @@ interface GameAccount {
   imageUrl: string | null;
   priceUsd: number;
   sold: boolean;
-  stockMode: "UNIQUE" | "MULTI";
+  stockMode: "MULTI";
   stock: number;
   active: boolean;
   sortOrder: number;
-  deliveryMode: "DIRECT" | "MANUAL";
+  deliveryMode: "DIRECT";
   credentials: string | null;
   Game?: { name: string; slug: string } | null;
   Category?: { name: string; slug: string } | null;
@@ -48,11 +48,11 @@ const empty = {
   imageUrl: "",
   priceUsd: 0,
   sold: false,
-  stockMode: "MULTI" as "UNIQUE" | "MULTI",
+  stockMode: "MULTI" as const,
   stock: 0,
   active: true,
   sortOrder: 0,
-  deliveryMode: "DIRECT" as "DIRECT" | "MANUAL",
+  deliveryMode: "DIRECT" as const,
   credUsername: "",
   credPassword: "",
   credNotes: "",
@@ -155,8 +155,8 @@ export default function AccountsAdminPage() {
     loadAll();
   }, []);
 
-  function isPooled(f: { stockMode: string; deliveryMode: string }) {
-    return f.stockMode === "MULTI" && f.deliveryMode === "DIRECT";
+  function isPooled(_f: { stockMode: string; deliveryMode: string }) {
+    return true;
   }
 
   function openNew() {
@@ -362,18 +362,12 @@ export default function AccountsAdminPage() {
       imageUrl: form.imageUrl || null,
       priceUsd: Number(form.priceUsd),
       sold: form.sold,
-      stockMode: form.stockMode,
-      // MULTI (= Direct delivery) accounts start empty until real stock is
-      // added via Auto Top Up; UNIQUE (= Manual delivery) accounts always
-      // report 1 (they use `sold` instead of a count).
-      stock: form.stockMode === "MULTI" ? (editing ? Math.max(0, Number(form.stock)) : 0) : 1,
+      stockMode: "MULTI",
+      stock: editing ? Math.max(0, Number(form.stock)) : 0,
       active: form.active,
       sortOrder: Number(form.sortOrder),
-      deliveryMode: form.deliveryMode,
-      // UNIQUE accounts still carry their single login on `credentials`;
-      // MULTI + DIRECT accounts are stocked entirely through the Auto Top
-      // Up pool instead, so there's nothing meaningful to save here.
-      credentials: form.stockMode === "UNIQUE" ? buildCredentials(form) : null,
+      deliveryMode: "DIRECT",
+      credentials: null,
     };
     const url = editing ? `/api/admin/accounts/${editing.id}` : "/api/admin/accounts";
     const method = editing ? "PATCH" : "POST";
@@ -423,8 +417,8 @@ export default function AccountsAdminPage() {
   }
 
   const showForm = creating || editing;
-  const soldAccounts = accounts.filter((a) => a.stockMode === "UNIQUE" && a.sold);
-  const liveAccounts = accounts.filter((a) => !(a.stockMode === "UNIQUE" && a.sold));
+  const soldAccounts: GameAccount[] = [];
+  const liveAccounts = accounts;
 
   return (
     <div className="p-4 sm:p-8">
@@ -761,7 +755,7 @@ export default function AccountsAdminPage() {
                 />
                 <span className="text-sm">Active</span>
               </label>
-              {form.stockMode === "UNIQUE" && (
+              {form.stockMode === "MULTI" && (
                 <label className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -831,17 +825,8 @@ export default function AccountsAdminPage() {
                     <td className="px-5 py-3 text-xs">{acc.rank || "—"}</td>
                     <td className="px-5 py-3 text-right font-mono text-fox-primary">${acc.priceUsd.toFixed(2)}</td>
                     <td className="px-5 py-3 text-center">
-                      {acc.stockMode === "MULTI" ? (
-                        <span className={`text-xs font-semibold ${acc.stock <= 0 ? "text-red-400" : "text-fox-text"}`}>
-                          {acc.stock <= 0 ? "Out of stock" : `${acc.stock} left`}
-                        </span>
-                      ) : (
-                        <button onClick={() => toggleSold(acc)}>
-                          <span className={`inline-block h-5 w-9 rounded-full relative transition-colors ${acc.sold ? "bg-red-500" : "bg-fox-border"}`}>
-                            <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${acc.sold ? "translate-x-4" : "translate-x-0.5"}`} />
-                          </span>
-                        </button>
-                      )}
+              {acc.stock <= 0 ? "Out of stock" : `${acc.stock} left`}
+
                     </td>
                     <td className="px-5 py-3 text-center">
                       <button onClick={() => toggleActive(acc)}>

@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import PDFDocument from "pdfkit";
 import { getCurrentUserRecord } from "@/lib/userAuth";
-import { getCurrentAdmin } from "@/lib/auth";
+import { getCurrentActiveAdmin } from "@/lib/auth";
 
 // pdfkit needs the Node runtime (fs, Buffer); it will not work on edge.
 export const runtime = "nodejs";
@@ -232,12 +232,15 @@ function renderPdf(order: {
         .fontSize(11)
         .text(row.name, col.desc, y + 12, { width: contentW - 230 });
       const bonusText = row.bonus > 0 ? ` (+${row.bonus} bonus)` : "";
+      const packageLabel = row.amount > 0
+        ? `${row.amount}${bonusText} ${order.game.currencyName}`
+        : `${order.game.currencyName} package`;
       doc
         .fillColor(BRAND.muted)
         .font("Helvetica")
         .fontSize(9)
         .text(
-          `${order.game.name} — ${row.amount}${bonusText} ${order.game.currencyName}`,
+          `${order.game.name} — ${packageLabel}`,
           col.desc,
           y + 28,
           { width: contentW - 230 }
@@ -399,7 +402,7 @@ export async function GET(
   // full access (the admin panel links to this route). Everyone else gets
   // the same 404 as a non-existent order.
   const user = await getCurrentUserRecord();
-  const admin = await getCurrentAdmin();
+  const admin = await getCurrentActiveAdmin();
   const isBuyer = user && order.userId && user.id === order.userId;
   if (!isBuyer && !admin) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });

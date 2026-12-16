@@ -6,20 +6,21 @@ import { useEffect, useState } from "react";
 import AccountMenu from "./AccountMenu";
 import HeaderSearch from "./HeaderSearch";
 import CombinedCartButton from "./CombinedCartButton";
-import { DEFAULT_SITE_NAME, splitBrandName } from "@/lib/siteBrand";
+import { splitBrandName } from "@/lib/siteBrand";
+import { usePublicSettings } from "./PublicSettingsProvider";
+import { LanguageToggle } from "./LanguageProvider";
 
-const NAV = [
-  { href: "/game-items", label: "Game" },
-  { href: "/accounts", label: "Account" },
-  { href: "/history", label: "History" },
-];
 
 export default function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const [mounted, setMounted] = useState(false);
+  const isHome = mounted && pathname === "/";
   const [scrolled, setScrolled] = useState(false);
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [siteName, setSiteName] = useState<string>(DEFAULT_SITE_NAME);
+  const { logoUrl, siteName } = usePublicSettings();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -28,20 +29,16 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Admin-configured logo and site name (Settings) — fall back to the default
-  // icon below when nothing has been uploaded yet.
-  useEffect(() => {
-    fetch("/api/settings")
-      .then((r) => r.json())
-      .then((data) => {
-        setLogoUrl(data?.logoUrl || null);
-        if (data?.siteName) setSiteName(data.siteName);
-      })
-      .catch(() => {});
-  }, []);
+  // Branding is loaded once by the server-rendered root layout and shared via
+  // PublicSettingsProvider, so the header never waits for /api/settings after hydration.
 
   // First nav item toggles label based on route, but always links home
   const homeItem = { href: "/", label: isHome ? "Home" : "Top up" };
+  const NAV = [
+    { href: "/game-items", label: "Game" },
+    { href: "/accounts", label: "Account" },
+    { href: "/history", label: "History" },
+  ];
   const fullNav = [homeItem, ...NAV];
 
   const [brandMain, brandAccent] = splitBrandName(siteName);
@@ -64,12 +61,12 @@ export default function Header() {
             <img
               src={logoUrl}
               alt={siteName}
-              className="h-10 w-10 rounded-xl object-contain transition-transform duration-300 group-hover:scale-110"
+              className="h-16 w-16 shrink-0 rounded-2xl object-contain transition-transform duration-300 group-hover:scale-110"
             />
           ) : (
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-fox-primary to-fox-accent shadow-lg shadow-fox-primary/30 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-fox-primary/60">
+            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-fox-primary to-fox-accent shadow-lg shadow-fox-primary/30 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-fox-primary/60">
               <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-fox-primary to-fox-accent opacity-60 blur-lg transition-opacity duration-300 group-hover:opacity-90 -z-10" />
-              <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-black">
+              <svg viewBox="0 0 24 24" fill="none" className="h-9 w-9 text-black">
                 <path
                   d="M12 2L3 7v6c0 5 3.5 9 9 10 5.5-1 9-5 9-10V7l-9-5z"
                   stroke="currentColor"
@@ -100,11 +97,11 @@ export default function Header() {
 
         <nav className="hidden md:flex items-center gap-1 rounded-full border border-fox-border/70 bg-fox-card/50 px-2 py-1.5 backdrop-blur-md">
           {fullNav.map((item) => {
-            const active =
+            const active = mounted && (
               item.href === "/"
                 ? pathname === "/"
-                : pathname?.startsWith(item.href);
-            return (
+                : pathname?.startsWith(item.href)
+            );            return (
               <Link
                 key={item.href}
                 href={item.href}
@@ -133,6 +130,9 @@ export default function Header() {
           {(pathname?.startsWith("/game-items") || pathname?.startsWith("/accounts")) && (
             <CombinedCartButton />
           )}
+          <span className="hidden md:inline-flex">
+            <LanguageToggle compact />
+          </span>
           <AccountMenu />
         </div>
       </div>

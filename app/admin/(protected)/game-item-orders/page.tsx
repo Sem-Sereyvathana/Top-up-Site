@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import AdminCopyButton from "@/components/admin/AdminCopyButton";
 import OrderTelegramButton from "@/components/admin/OrderTelegramButton";
 
-const STATUSES = ["ALL", "PENDING", "PAID", "DELIVERED", "FAILED", "REFUNDED", "CANCELLED"];
+const DELIVERY_FILTERS = [
+  { value: "ALL", label: "ALL PROCESSING" },
+  { value: "DIRECT", label: "DIRECT" },
+  { value: "MANUAL", label: "MANUAL" },
+];
 
 const PILL_COLORS: Record<string, string> = {
   PENDING: "bg-yellow-400/10 text-yellow-400 border-yellow-400/30",
@@ -30,20 +34,25 @@ interface OrderRow {
 // Everything the admin needs to hand over a MANUAL item in one paste-able
 // block: order, what was bought, who to send it to, and how much was paid.
 function orderInfoText(o: OrderRow): string {
-  const lines = o.items.map((it) => `${it.name}${it.quantity > 1 ? ` x${it.quantity}` : ""}`).join(", ");
+  const lines = o.items
+    .map((it) => `• ${it.name}${it.quantity > 1 ? ` x${it.quantity}` : ""}`)
+    .join("\n");
   return [
-    `Order #${o.orderNumber}`,
-    `Items: ${lines}`,
-    `In-game username: ${o.buyerUsername}`,
-    `Amount: $${o.amountUsd.toFixed(2)}`,
-    `Delivery: ${o.deliveryMode}`,
+    "SHARU STORE",
+    "────────────────────",
+    "សួស្តី! ខ្ញុំនឹងបំពេញការបញ្ជាទិញរបស់អ្នកឥឡូវនេះ៖",
+    `• ភ្ញៀវ : ${o.customerContact || "—"}`,
+    `• In-game Username : ${o.buyerUsername}`,
+    lines,
+    `• តម្លៃ : $${o.amountUsd.toFixed(2)}`,
+    "────────────────────",
+    "សូមជួយធ្វើការសហការជាមួយខ្ញុំ។",
   ].join("\n");
 }
 
 export default function AdminGameItemOrdersPage() {
   const [orders, setOrders] = useState<OrderRow[]>([]);
-  const [status, setStatus] = useState("ALL");
-  const [q, setQ] = useState("");
+  const [deliveryFilter, setDeliveryFilter] = useState("ALL");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -52,8 +61,7 @@ export default function AdminGameItemOrdersPage() {
 
   async function load() {
     setLoading(true);
-    const params = new URLSearchParams({ status, page: String(page) });
-    if (q) params.set("q", q);
+    const params = new URLSearchParams({ status: "PROCESSING", delivery: deliveryFilter, page: String(page) });
     const res = await fetch(`/api/admin/game-item-orders?${params}`);
     const data = await res.json();
     setOrders(data.orders);
@@ -61,7 +69,7 @@ export default function AdminGameItemOrdersPage() {
     setLoading(false);
 
     try {
-      const countRes = await fetch(`/api/admin/game-item-orders?status=PAID&page=1`);
+      const countRes = await fetch(`/api/admin/game-item-orders?status=PROCESSING&delivery=${deliveryFilter}&page=1`);
       const countData = await countRes.json();
       setPendingCount(countData.total ?? 0);
     } catch {
@@ -72,7 +80,7 @@ export default function AdminGameItemOrdersPage() {
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status, page]);
+  }, [deliveryFilter, page]);
 
   async function markDelivered(order: OrderRow) {
     setUpdatingId(order.id);
@@ -85,17 +93,29 @@ export default function AdminGameItemOrdersPage() {
     await load();
   }
 
+  async function refundOrder(order: OrderRow) {
+    if (!window.confirm(`Refund ${order.orderNumber}? Reserved stock will be released.`)) return;
+    setUpdatingId(order.id);
+    await fetch(`/api/admin/game-item-orders/${order.orderNumber}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "REFUNDED" }),
+    });
+    setUpdatingId(null);
+    await load();
+  }
+
   return (
     <div className="p-8">
       <h1 className="font-display text-3xl font-bold mb-2">Game Item Orders</h1>
       <p className="text-fox-muted mb-6">
-        Orders from the Game Items storefront. Independent from Top-up orders and Account orders.
+        Paid game-item orders waiting for manual delivery. Completed and refunded items are kept in Orders.
       </p>
 
-      {pendingCount > 0 && status !== "PAID" && (
+      {pendingCount > 0 && (
         <button
           onClick={() => {
-            setStatus("PAID");
+            setDeliveryFilter("ALL");
             setPage(1);
           }}
           className="mb-6 flex w-full items-center justify-between rounded-2xl border border-fox-primary/50 bg-fox-primary/10 px-5 py-4 text-left transition-colors hover:bg-fox-primary/20"
@@ -109,50 +129,30 @@ export default function AdminGameItemOrdersPage() {
               <div className="font-display text-base font-bold text-fox-text">
                 {pendingCount} order{pendingCount === 1 ? "" : "s"} waiting for delivery
               </div>
-              <div className="text-xs text-fox-muted">Click to filter by PAID status.</div>
+              <div className="text-xs text-fox-muted">Item Orders only shows paid orders waiting for manual delivery.</div>
             </div>
           </div>
           <span className="text-fox-primary">→</span>
         </button>
       )}
 
-      <div className="card p-4 mb-6 flex flex-wrap gap-3">
+      <div className="card p-4 mb-6 flex gap-3">
         <div className="flex gap-1 flex-wrap">
-          {STATUSES.map((s) => (
+          {DELIVERY_FILTERS.map((filter) => (
             <button
-              key={s}
+              key={filter.value}
               onClick={() => {
-                setStatus(s);
+                setDeliveryFilter(filter.value);
                 setPage(1);
               }}
               className={`px-3 py-1.5 text-xs rounded-lg font-semibold transition-colors ${
-                status === s ? "bg-fox-primary text-black" : "bg-fox-surface text-fox-muted hover:text-fox-text"
+                deliveryFilter === filter.value ? "bg-fox-primary text-black" : "bg-fox-surface text-fox-muted hover:text-fox-text"
               }`}
             >
-              {s}
+              {filter.label}
             </button>
           ))}
         </div>
-
-        <form
-          className="flex gap-2 flex-1 min-w-[300px]"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setPage(1);
-            load();
-          }}
-        >
-          <input
-            type="text"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search order #, username, or contact"
-            className="input text-sm flex-1"
-          />
-          <button type="submit" className="btn-ghost text-sm px-4 py-2">
-            Search
-          </button>
-        </form>
       </div>
 
       <div className="card overflow-hidden">
@@ -211,7 +211,7 @@ export default function AdminGameItemOrdersPage() {
                     <td className="px-5 py-3 text-right font-mono">${o.amountUsd.toFixed(2)}</td>
                     <td className="px-5 py-3">
                       <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${PILL_COLORS[o.status]}`}>
-                        {o.status}
+                        {o.status === "PAID" ? "PROCESSING" : o.status}
                       </span>
                     </td>
                     <td className="px-5 py-3 text-fox-muted text-xs">{new Date(o.createdAt).toLocaleString()}</td>
@@ -229,13 +229,22 @@ export default function AdminGameItemOrdersPage() {
                               title="Copy the buyer's in-game username"
                             />
                             {o.status === "PAID" && (
-                              <button
-                                onClick={() => markDelivered(o)}
-                                disabled={updatingId === o.id}
-                                className="rounded-lg border border-green-500/40 bg-green-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-green-300 transition-colors hover:bg-green-500/20 disabled:opacity-50"
-                              >
-                                {updatingId === o.id ? "Saving…" : "Mark Delivered"}
-                              </button>
+                              <div className="flex gap-1.5">
+                                <button
+                                  onClick={() => refundOrder(o)}
+                                  disabled={updatingId === o.id}
+                                  className="rounded-lg border border-red-500/40 bg-red-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-red-300 transition-colors hover:bg-red-500/20 disabled:opacity-50"
+                                >
+                                  Refund
+                                </button>
+                                <button
+                                  onClick={() => markDelivered(o)}
+                                  disabled={updatingId === o.id}
+                                  className="rounded-lg border border-green-500/40 bg-green-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-green-300 transition-colors hover:bg-green-500/20 disabled:opacity-50"
+                                >
+                                  {updatingId === o.id ? "Saving…" : "Mark Delivered"}
+                                </button>
+                              </div>
                             )}
                           </>
                         ) : (
@@ -249,17 +258,29 @@ export default function AdminGameItemOrdersPage() {
                             />
                             <AdminCopyButton
                               value={orderInfoText(o)}
-                              label="Copy order"
-                              title="Copy the order details for the Telegram chat"
+                              label="Copy info"
+                              title="Copy the Telegram-ready order information"
                             />
+                            <span className="w-full text-right text-[10px] text-fox-muted">
+                              1. Copy info · 2. Contact buyer · 3. Confirm every item · 4. Mark delivered
+                            </span>
                             {o.status === "PAID" && (
-                              <button
-                                onClick={() => markDelivered(o)}
-                                disabled={updatingId === o.id}
-                                className="rounded-lg border border-green-500/40 bg-green-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-green-300 transition-colors hover:bg-green-500/20 disabled:opacity-50"
-                              >
-                                {updatingId === o.id ? "Saving…" : "Mark Delivered"}
-                              </button>
+                              <div className="flex gap-1.5">
+                                <button
+                                  onClick={() => refundOrder(o)}
+                                  disabled={updatingId === o.id}
+                                  className="rounded-lg border border-red-500/40 bg-red-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-red-300 transition-colors hover:bg-red-500/20 disabled:opacity-50"
+                                >
+                                  Refund
+                                </button>
+                                <button
+                                  onClick={() => markDelivered(o)}
+                                  disabled={updatingId === o.id}
+                                  className="rounded-lg border border-green-500/40 bg-green-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-green-300 transition-colors hover:bg-green-500/20 disabled:opacity-50"
+                                >
+                                  {updatingId === o.id ? "Saving…" : "Mark Delivered"}
+                                </button>
+                              </div>
                             )}
                           </>
                         )}

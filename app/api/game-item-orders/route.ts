@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
-import { generateOrderNumber, calcKhr } from "@/lib/utils";
+import { generateOrderNumber } from "@/lib/utils";
 import { initiatePayment } from "@/lib/payment";
 import { resolveDeliveryMode } from "@/lib/deliveryMode";
 import { getCurrentUser } from "@/lib/userAuth";
@@ -9,6 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/clientIp";
+import { reserveGameItemStock } from "@/lib/marketplaceStock";
 
 // Game Items marketplace checkout. Mirrors the shape of /api/orders (Top-up)
 // but writes to its own GameItemOrder/GameItemOrderItem tables — see
@@ -21,7 +22,7 @@ const cartItemSchema = z.object({
 
 const createSchema = z.object({
   items: z.array(cartItemSchema).min(1).max(20),
-  buyerUsername: z.string().min(1).max(60),
+  buyerUsername: z.string().trim().regex(/^[A-Za-z0-9_]{3,20}$/, "Enter a valid Roblox username"),
   customerContact: z.string().max(120).optional(),
   paymentMethod: z.enum(["KHPAY"]),
 });
@@ -92,7 +93,7 @@ export async function POST(req: NextRequest) {
     const lineItems: { gameItem: (typeof found)[number]; quantity: number }[] = [];
     for (const it of data.items) {
       const gi = byId.get(it.gameItemId);
-      if (!gi || !gi.active) {
+      if (!gi || !gi.active || gi.soldOut) {
         return NextResponse.json({ error: "One of the selected items is no longer available" }, { status: 404 });
       }
       lineItems.push({ gameItem: gi, quantity: it.quantity });
@@ -107,8 +108,6 @@ export async function POST(req: NextRequest) {
         lineItems.reduce((sum, li) => sum + li.gameItem.priceUsd * li.quantity, 0) * 100
       ) / 100;
 
-    const settings = await prisma.settings.findUnique({ where: { id: 1 } });
-    const exchangeRate = settings?.exchangeRate ?? 4100;
     const orderNumber = generateOrderNumber("GI");
     const userAgent = req.headers.get("user-agent") ?? "unknown";
 
@@ -131,13 +130,14 @@ export async function POST(req: NextRequest) {
       ? `@${buyerRecord.telegramUsername.replace(/^@+/, "")}`
       : undefined;
 
-    const order = await prisma.gameItemOrder.create({
+    const order = await prisma.$transaction(async (tx) => {
+      await reserveGameItemStock(tx, lineItems.map((li) => ({ id: li.gameItem.id, quantity: li.quantity })));
+      return tx.gameItemOrder.create({
       data: {
         orderNumber,
         buyerUsername: data.buyerUsername.trim(),
         customerContact: verifiedContact || data.customerContact?.trim() || undefined,
         amountUsd: subtotalUsd,
-        amountKhr: calcKhr(subtotalUsd, exchangeRate),
         paymentMethod: data.paymentMethod,
         deliveryMode,
         status: "PENDING",
@@ -149,10 +149,12 @@ export async function POST(req: NextRequest) {
             gameItemId: li.gameItem.id,
             name: li.gameItem.name,
             quantity: li.quantity,
+            reservedQuantity: li.gameItem.stockMode === "LIMITED" ? li.quantity : 0,
             unitPriceUsd: li.gameItem.priceUsd,
           })),
         },
       },
+      });
     });
 
     const requestOrigin = req.nextUrl.origin;

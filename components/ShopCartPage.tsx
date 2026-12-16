@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 import { useCurrency } from "@/lib/currency";
 import { useShopCart, ShopKind } from "@/lib/shopCart";
 import { ArrowLeft, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import ProductImage from "./ProductImage";
+import { useLocalizedText } from "./LanguageProvider";
 
 // Dedicated cart page — replaces the old header dropdown, which had no room
 // to breathe on mobile (long item names got clipped, and the panel could
@@ -28,6 +30,7 @@ export default function ShopCartPage({
   allowQuantity: boolean;
 }) {
   const router = useRouter();
+  const text = useLocalizedText();
   const { format } = useCurrency();
   const { linesFor, changeQty, removeLine } = useShopCart();
 
@@ -52,7 +55,7 @@ export default function ShopCartPage({
           <button
             type="button"
             onClick={goBack}
-            aria-label="Back"
+            aria-label={text("Back", "ត្រឡប់ក្រោយ")}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-fox-border bg-fox-card/80 text-fox-text transition-colors hover:border-fox-primary/60 hover:text-fox-primary"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -65,10 +68,10 @@ export default function ShopCartPage({
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-fox-primary to-fox-accent shadow-lg shadow-fox-primary/30">
               <ShoppingCart className="h-6 w-6 text-black" />
             </div>
-            <h2 className="text-lg font-semibold text-fox-text">Your cart is empty</h2>
-            <p className="text-sm text-fox-muted">Pick something out first, then come back here to check out.</p>
+            <h2 className="text-lg font-semibold text-fox-text">{text("Your cart is empty", "កន្ត្រករបស់អ្នកទទេ")}</h2>
+            <p className="text-sm text-fox-muted">{text("Pick something out first, then come back here to check out.", "សូមជ្រើសរើសទំនិញជាមុន បន្ទាប់មកត្រឡប់មកទីនេះដើម្បីទូទាត់។")}</p>
             <Link href={backHref} className="btn-primary mt-2">
-              Continue shopping
+              {text("Continue shopping", "បន្តទិញទំនិញ")}
             </Link>
           </div>
         ) : (
@@ -78,11 +81,12 @@ export default function ShopCartPage({
                 <div key={l.card.id} className="flex items-center gap-4 p-4 sm:p-5">
                   <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-fox-bg/60">
                     {l.card.imageUrl && (
-                      <img
+                      <ProductImage
                         src={l.card.imageUrl}
                         alt={l.card.name}
-                        loading="lazy"
-                        decoding="async"
+                        width={64}
+                        height={64}
+                        sizes="64px"
                         className="h-full w-full object-cover"
                       />
                     )}
@@ -102,7 +106,7 @@ export default function ShopCartPage({
                           type="button"
                           onClick={() => changeQty(kind, l.card.id, -1, l.card.maxQty)}
                           className="flex h-6 w-6 items-center justify-center rounded-md text-fox-text hover:bg-fox-card"
-                          aria-label="Decrease quantity"
+                          aria-label={text("Decrease quantity", "បន្ថយចំនួន")}
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -112,13 +116,13 @@ export default function ShopCartPage({
                           disabled={!!l.card.maxQty && l.quantity >= l.card.maxQty}
                           onClick={() => changeQty(kind, l.card.id, 1, l.card.maxQty)}
                           className="flex h-6 w-6 items-center justify-center rounded-md text-fox-text hover:bg-fox-card disabled:opacity-30 disabled:hover:bg-transparent"
-                          aria-label="Increase quantity"
+                          aria-label={text("Increase quantity", "បង្កើនចំនួន")}
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     ) : (
-                      <span className="text-sm text-fox-muted">Qty {l.quantity}</span>
+                      <span className="text-sm text-fox-muted">{text("Qty", "ចំនួន")} {l.quantity}</span>
                     )}
                     <button
                       type="button"
@@ -126,7 +130,7 @@ export default function ShopCartPage({
                       className="flex items-center gap-1 text-xs text-red-400 hover:underline"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
-                      Remove
+                      {text("Remove", "លុបចេញ")}
                     </button>
                   </div>
                 </div>
@@ -134,7 +138,7 @@ export default function ShopCartPage({
             </div>
 
             <div className="card flex items-center justify-between p-5 sm:p-6">
-              <span className="text-sm text-fox-muted">តម្លៃសរុប</span>
+              <span className="text-sm text-fox-muted">{text("Total", "តម្លៃសរុប")}</span>
               <span className="font-display text-xl font-bold text-fox-primary">{format(subtotal)}</span>
             </div>
 
@@ -145,7 +149,7 @@ export default function ShopCartPage({
               onClick={() => router.push("/cart/checkout")}
               className="btn-primary w-full"
             >
-              ទិញឥឡូវនេះ
+              {text("Buy now", "ទិញឥឡូវនេះ")}
               <ShoppingCart className="h-5 w-5" />
             </button>
           </div>

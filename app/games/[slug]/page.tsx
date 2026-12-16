@@ -3,13 +3,16 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TopUpForm from "@/components/TopUpForm";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Zap } from "lucide-react";
-import { isQuickLoginGame, usesRobuxStock, isFirstTopUpOffer } from "@/lib/utils";
+import { isQuickLoginGame, usesRobuxStock, isFirstTopUpOffer, isManualTopupGame } from "@/lib/utils";
 import { getCurrentUser } from "@/lib/userAuth";
 import { buyerIsReseller } from "@/lib/reseller";
 import { getResellerRates } from "@/lib/resellerRates";
 import { unitPriceForBuyerWithRates } from "@/lib/reseller";
+import ProductImage from "@/components/ProductImage";
+import ManualPauseNotice from "@/components/ManualPauseNotice";
+import DeliveryBadgeText from "@/components/DeliveryBadgeText";
 
 // Small local helper: resolves the reseller flag from a session (null-safe).
 async function buyerIsResellerSession(
@@ -22,12 +25,23 @@ export const dynamic = "force-dynamic";
 
 export default async function GamePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === "telegram-premium" || slug === "telegram-stars") redirect("/games/telegram");
   const [game, session] = await Promise.all([
     prisma.game.findUnique({
       where: { slug },
       include: {
         products: {
-          where: { active: true },
+          // PUBG's storefront is UC-only. Keep other PUBG packages available
+          // to admins, but do not expose them on the public game page.
+          where: {
+            active: true,
+            // Hide explicit stock exhaustion from the public storefront.
+            // null means unlimited or unknown stock and remains visible.
+            OR: [{ stock: null }, { stock: { gt: 0 } }],
+            ...(slug === "pubg-mobile"
+              ? { name: { contains: "UC", mode: "insensitive" as const } }
+              : {}),
+          },
           orderBy: [{ priceUsd: "asc" }, { sortOrder: "asc" }],
         },
       },
@@ -56,10 +70,12 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
         {game.bannerUrl && (
           // Above-the-fold banner for this page — loads eagerly since it's
           // the first thing visible, not an off-screen list item.
-          <img
+          <ProductImage
             src={game.bannerUrl}
             alt=""
-            decoding="async"
+            width={1200}
+            height={420}
+            priority
             className="absolute inset-0 h-full w-full object-cover opacity-30"
           />
         )}
@@ -76,10 +92,12 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
 
           <div className="flex items-center gap-4 sm:gap-6">
             <div className="h-20 w-20 sm:h-28 sm:w-28 rounded-2xl border-2 border-fox-border bg-fox-card shadow-xl shrink-0 overflow-hidden">
-              <img
+              <ProductImage
                 src={game.imageUrl}
                 alt={game.name}
-                decoding="async"
+                width={224}
+                height={224}
+                priority
                 className="h-full w-full object-cover"
               />
             </div>
@@ -98,9 +116,12 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
                 </p>
                 <span className="inline-flex items-center gap-1 rounded-full border border-green-400/30 bg-green-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-green-300">
                   <Zap className="h-2.5 w-2.5" strokeWidth={3} />
-                  {isQuickLoginGame(game) ? "2-3 នាទី / រួចរាល់" : "Instant delivery"}
+                  <DeliveryBadgeText quickLogin={isQuickLoginGame(game)} />
                 </span>
               </div>
+              {game.manualPaused && isManualTopupGame(game) && (
+                <ManualPauseNotice reason={game.manualPauseReason} reopenAt={game.manualReopenAt?.toISOString() ?? null} />
+              )}
             </div>
           </div>
         </div>
@@ -115,6 +136,8 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
             currencyName: game.currencyName,
             uidLabel: game.uidLabel,
             uidExample: game.uidExample,
+            supplierSlug: game.supplierSlug,
+            manualPaused: game.manualPaused,
           }}
           robuxStock={robuxStock}
           products={game.products.map((p) => ({
@@ -127,6 +150,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
             // Detected from the supplier offer id (ML: *_first_top_up_bonus,
             // Magic Chess: first_recharge_*), NOT from the display name.
             isFirstTopUp: isFirstTopUpOffer(p.supplierOfferId),
+            supplierOfferId: p.supplierOfferId,
             // Reseller price when the viewer is a reseller and the product
             // qualifies (Robux Send / Quick Log-In with a rate set); rate-
             // derived and capped at the normal price — same rule the orders
@@ -140,6 +164,9 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
             badge: p.badge,
             imageUrl: p.imageUrl,
             stock: p.stock,
+            // Drives the Recommendation section's manual ordering (All
+            // Packages stays price-ordered regardless).
+            sortOrder: p.sortOrder,
           }))}
         />
       </main>

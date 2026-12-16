@@ -7,7 +7,7 @@ datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
   // Supabase's pooled connection (port 6543, via PgBouncer) can't run schema
-  // changes reliably, so `prisma db push`/migrations use this direct one
+  // changes reliably, so Prisma migrations use this direct one
   // (port 5432) instead. Everyday app queries still use DATABASE_URL above.
   directUrl = env("DIRECT_URL")
 }
@@ -16,18 +16,6 @@ model Game {
   id             String        @id @default(cuid())
   slug           String        @unique
   name           String
-  // DEPRECATED — replaced by groupId/Group below. Kept here only so
-  // prisma/scripts/backfill-game-groups.ts has a safe window to copy each
-  // existing value into a GameGroup before this column is ever dropped.
-  // Safe to remove (and run `db push` once more) any time after that
-  // backfill has run.
-  groupName      String?
-  // Optional: games sharing the same Group (e.g. every Mobile Legends server)
-  // appear under ONE filter tab on the home page while keeping their own
-  // card/page. Created once on the Games admin page ("Groups" manager),
-  // same pattern as GameItemCategory for the Game Items storefront.
-  groupId        String?
-  Group          GameGroup?    @relation(fields: [groupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   publisher      String?
   description    String?
   imageUrl       String
@@ -38,6 +26,11 @@ model Game {
   featured       Boolean       @default(false)
   active         Boolean       @default(true)
   sortOrder      Int           @default(0)
+  // Manual top-up pause reminder. The timer never reopens the game.
+  manualPaused        Boolean       @default(false)
+  manualPauseReason   String?
+  manualReopenAt      DateTime?
+  manualReminderSent  Boolean       @default(false)
   seoTitle       String?
   seoDescription String?
   // "DIRECT" = admin can hand over a purchased Account for this game straight
@@ -48,30 +41,14 @@ model Game {
   // FazerCards category id for this game. When set, paid orders for this
   // game are topped up automatically through the supplier API.
   supplierSlug   String?
+  // Optional redemption tutorial shown only for gift-card games.
+  giftcardTutorialUrl String?
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   GameAccount    GameAccount[]
   GameItem       GameItem[]
   orders         Order[]
   products       Product[]
-
-  @@index([groupId])
-}
-
-// Reusable groups for the Top-up "Games" list — create the group (name +
-// banner) once here, then pick it from a dropdown when creating/editing a
-// Game card, instead of retyping a group name each time. Mirrors
-// GameItemCategory, but intentionally its own table so Top-up and Game
-// Items never share taxonomy.
-model GameGroup {
-  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
-  name      String
-  slug      String   @unique
-  imageUrl  String?
-  sortOrder Int      @default(0)
-  createdAt DateTime @default(now()) @db.Timestamp(6)
-  updatedAt DateTime @default(now()) @db.Timestamp(6)
-  Game      Game[]
 }
 
 model User {
@@ -81,6 +58,9 @@ model User {
   passwordHash       String?
   telegramId         String?             @unique
   telegramUsername   String?
+  telegramChatId     String?
+  telegramNotifications Boolean @default(false)
+  telegramStartedAt  DateTime?
   googleId           String?             @unique
   avatarUrl          String?
   name               String?
@@ -185,6 +165,23 @@ model ReceiptLog {
   @@index([status, createdAt])
 }
 
+model CustomerTelegramNotification {
+  id          String   @id @default(cuid())
+  dedupeKey   String   @unique
+  orderNumber String
+  userId      String
+  status      String
+  state       String   @default("PENDING")
+  attempts    Int      @default(0)
+  lastError   String?
+  sentAt      DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([state, createdAt])
+  @@index([userId, createdAt])
+}
+
 model Product {
   id               String      @id @default(cuid())
   gameId           String
@@ -204,6 +201,9 @@ model Product {
   // Snapshot onto Order.costUsd at purchase so later edits don't rewrite
   // past profit.
   costUsd          Float?
+  // Locked gross margin ratio for supplier price watching. Null means the
+  // watcher initializes it from the current sale price and stored cost.
+  lockedMarginPct Float?
   badge            String?
   imageUrl         String?
   active           Boolean     @default(true)
@@ -277,6 +277,9 @@ model Order {
   pointsEarned        Int         @default(0)
   pointsRedeemed      Int         @default(0)
   stockDecremented    Boolean     @default(false)
+  // Robux reservation is held after payment and committed only when delivered.
+  robuxReserved       Int         @default(0)
+  robuxCommitted      Boolean     @default(false)
   supplierOrderNumber String?
   userId              String?
   // ── Reseller + cost snapshots (features: reseller pricing, profit) ──
@@ -379,9 +382,16 @@ model Settings {
   announcementTone           String?  @default("info")
   telegramBotToken           String?
   telegramChatId             String?
+  // Operator forum-topic routing. IDs are created and maintained by the bot setup command.
+  telegramOrdersThreadId         Int?
+  telegramReportsThreadId        Int?
+  telegramPaymentReviewThreadId  Int?
+  telegramDailyRevenueThreadId   Int?
+  telegramMonthlyRevenueThreadId Int?
+  telegramGeneralThreadId        Int?
   updatedAt                  DateTime @updatedAt
   minRedeemPoints            Int      @default(100)
-  pointsPerUsd               Float    @default(1)
+  pointsPerUsd               Float    @default(20)
   pointsRedeemRate           Float    @default(100)
   // Public proof-channel receipts (feature: Telegram receipt webhook).
   // Uses the SAME bot token as operator notifications; only the destination
@@ -427,9 +437,10 @@ model RevenueReset {
 }
 
 model RobuxStock {
-  id         Int      @id @default(1)
-  totalRobux Int      @default(0)
-  updatedAt  DateTime @updatedAt
+  id            Int      @id @default(1)
+  totalRobux    Int      @default(0)
+  reservedRobux Int      @default(0)
+  updatedAt     DateTime @updatedAt
 }
 
 model HeroBanner {
@@ -514,6 +525,8 @@ model GameAccount {
   // Remaining units available. Only meaningful when stockMode = "MULTI";
   // UNIQUE accounts ignore this and rely on `sold` instead.
   stock        Int                    @default(1)
+  // Quantity held by unpaid marketplace orders. Available stock is stock - reservedStock.
+  reservedStock Int                   @default(0)
   active       Boolean                @default(true)
   sortOrder    Int                    @default(0)
   // "DIRECT" = admin can hand over this account's login straight away (no
@@ -600,6 +613,10 @@ model GameItem {
   // the card visible but greyed out with a "Sold Out" badge and disables
   // the Add-to-cart action. See app/game-items/page.tsx / ShopCartBrowser.
   soldOut      Boolean             @default(false)
+  // "LIMITED" reserves finite units during checkout; "UNLIMITED" skips stock checks.
+  stockMode    String              @default("UNLIMITED")
+  stock        Int                 @default(0)
+  reservedStock Int                @default(0)
   sortOrder    Int                 @default(0)
   // "DIRECT" = admin delivers this item straight into the buyer's game
   // account using the Username they typed at checkout; "MANUAL" = buyer is
@@ -732,6 +749,7 @@ model GameItemOrderItem {
   name         String
   quantity     Int           @default(1)
   unitPriceUsd Float
+  reservedQuantity Int       @default(0)
   createdAt    DateTime      @default(now())
   order        GameItemOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
   gameItem     GameItem      @relation(fields: [gameItemId], references: [id])
@@ -796,6 +814,7 @@ model GameAccountOrderItem {
   title         String
   quantity      Int                    @default(1)
   unitPriceUsd  Float
+  reservedQuantity Int                 @default(0)
   createdAt     DateTime               @default(now())
   order         GameAccountOrder       @relation(fields: [orderId], references: [id], onDelete: Cascade)
   gameAccount   GameAccount            @relation(fields: [gameAccountId], references: [id])

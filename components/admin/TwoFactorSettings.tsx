@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ShieldCheck, Copy, AlertCircle } from "lucide-react";
 
 interface Status {
@@ -143,7 +144,7 @@ export default function TwoFactorSettings() {
         <form onSubmit={confirmEnroll} className="space-y-4">
           <p className="text-sm text-fox-muted">Scan this with your authenticator app, then enter the code it shows.</p>
           {qrDataUrl && (
-            <img src={qrDataUrl} alt="Scan with your authenticator app" className="rounded-lg border border-fox-border bg-white p-2 mx-auto" width={200} height={200} />
+            <Image src={qrDataUrl} alt="Scan with your authenticator app" className="rounded-lg border border-fox-border bg-white p-2 mx-auto" width={200} height={200} unoptimized />
           )}
           {secret && (
             <p className="text-xs text-fox-muted text-center">

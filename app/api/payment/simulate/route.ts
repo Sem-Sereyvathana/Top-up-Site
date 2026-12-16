@@ -7,6 +7,7 @@ import { finalizeOrderAfterPayment } from "@/lib/fulfillment";
 import { finalizePaymentGroup } from "@/lib/paymentGroup";
 import { handleGameItemOrderWebhook } from "@/lib/gameItemFulfillment";
 import { handleGameAccountOrderWebhook } from "@/lib/gameAccountFulfillment";
+import { queueTopupReceipt } from "@/lib/receipt";
 import { NextRequest, NextResponse } from "next/server";
 
 // Simulation: pretends payment succeeded and marks order PAID, then —
@@ -102,8 +103,15 @@ export async function GET(req: NextRequest) {
     // Robux/Roblox stays at PAID here — the admin delivers it manually from
     // the Robux Orders queue. Every other game is moved straight to
     // DELIVERED by finalizeOrderAfterPayment.
-    await finalizeOrderAfterPayment(order.id, { paymentRef: ref });
+    const finalStatus = await finalizeOrderAfterPayment(order.id, { paymentRef: ref });
     await decrementStockForOrder(order.id);
+    // Proof-channel receipt — COMPLETED orders only, same rule as the real
+    // webhook. In demo mode the automatic games reach DELIVERED here, so
+    // testing still exercises the receipt end to end; manual games wait for
+    // "Mark Delivered" like production.
+    if (finalStatus === "DELIVERED") {
+      await queueTopupReceipt(order.id);
+    }
   }
   return new NextResponse(simulatedPage(`/order?number=${orderNumber}`), {
     headers: { "Content-Type": "text/html" },

@@ -20,7 +20,9 @@ import { isRobuxGame, isQuickLoginGame, isGiftcardGame } from "./utils";
 
 export const TZ_OFFSET_MS = 7 * 60 * 60 * 1000;
 
-export const REVENUE_STATUSES = ["PAID", "PROCESSING", "DELIVERED"] as const;
+// Only successfully completed/delivered orders count as revenue or profit.
+// Paid/processing orders may still fail, be cancelled, or be refunded.
+export const REVENUE_STATUSES = ["DELIVERED"] as const;
 
 /** Midnight (UTC+7) of the given date, expressed as a real UTC Date. */
 export function startOfUtc7Day(date: Date): Date {
@@ -130,17 +132,16 @@ export async function computeRevenueSummary(
     select: { cutoff: true },
   });
   const clearedBefore = reset?.cutoff ?? null;
-  const clearedBy = (order: { paidAt: Date | null; createdAt: Date }): boolean =>
-    clearedBefore !== null && (order.paidAt ?? order.createdAt) < clearedBefore;
+  const clearedBy = (order: { deliveredAt: Date | null; paidAt: Date | null; createdAt: Date }): boolean =>
+    clearedBefore !== null && (order.deliveredAt ?? order.paidAt ?? order.createdAt) < clearedBefore;
 
   // ── Top-up orders ──────────────────────────────────────────────
   const topupOrders = await prisma.order.findMany({
     where: {
       status: { in: [...REVENUE_STATUSES] },
       OR: [
-        { paidAt: { gte: fromUtc, lt: toUtc } },
-        // Old orders may predate paidAt: fall back to createdAt within range.
-        { AND: [{ paidAt: null }, { createdAt: { gte: fromUtc, lt: toUtc } }] },
+        { deliveredAt: { gte: fromUtc, lt: toUtc } },
+        { AND: [{ deliveredAt: null }, { createdAt: { gte: fromUtc, lt: toUtc } }] },
       ],
     },
     include: { game: true, items: true },
@@ -198,8 +199,8 @@ export async function computeRevenueSummary(
     where: {
       status: { in: [...REVENUE_STATUSES] },
       OR: [
-        { paidAt: { gte: fromUtc, lt: toUtc } },
-        { AND: [{ paidAt: null }, { createdAt: { gte: fromUtc, lt: toUtc } }] },
+        { deliveredAt: { gte: fromUtc, lt: toUtc } },
+        { AND: [{ deliveredAt: null }, { createdAt: { gte: fromUtc, lt: toUtc } }] },
       ],
     },
     include: { items: true },
@@ -255,8 +256,8 @@ export async function computeRevenueSummary(
     where: {
       status: { in: [...REVENUE_STATUSES] },
       OR: [
-        { paidAt: { gte: fromUtc, lt: toUtc } },
-        { AND: [{ paidAt: null }, { createdAt: { gte: fromUtc, lt: toUtc } }] },
+        { deliveredAt: { gte: fromUtc, lt: toUtc } },
+        { AND: [{ deliveredAt: null }, { createdAt: { gte: fromUtc, lt: toUtc } }] },
       ],
     },
     include: { items: true },

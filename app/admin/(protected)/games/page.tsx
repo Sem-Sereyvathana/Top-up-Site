@@ -2,107 +2,82 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-
-interface Group {
-  id: string;
-  name: string;
-  imageUrl: string | null;
-  sortOrder: number;
-}
-
-const emptyGroup = { name: "", imageUrl: "" };
+import { isGiftcardGame, isManualTopupGame } from "@/lib/utils";
 
 export default function AdminGamesPage() {
   const [games, setGames] = useState<any[]>([]);
-  const [groups, setGroups] = useState<Group[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<any | null>(null);
-  const [creating, setCreating] = useState(false);
-
-  // Inline group manager
-  const [groupForm, setGroupForm] = useState(emptyGroup);
-  const [groupUploading, setGroupUploading] = useState(false);
-  const [groupSaving, setGroupSaving] = useState(false);
-  const [editingGroupId, setEditingGroupId] = useState<string | null>(null);
 
   async function load() {
     setLoading(true);
-    const [gRes, grpRes] = await Promise.all([
-      fetch("/api/admin/games").then((r) => r.json()),
-      fetch("/api/admin/game-groups").then((r) => r.json()),
-    ]);
-    setGames(gRes);
-    setGroups(grpRes);
+    const response = await fetch("/api/admin/games", { credentials: "same-origin" });
+    if (response.status === 401) {
+      window.location.assign("/admin/login?next=/admin/games");
+      return;
+    }
+    const res = await response.json();
+    if (!response.ok || !Array.isArray(res)) {
+      throw new Error(res?.error || "Failed to load games");
+    }
+    const telegramPremium = res.find((g: any) => g.slug === "telegram-premium");
+    const telegramStars = res.find((g: any) => g.slug === "telegram-stars");
+    const otherGames = res.filter(
+      (g: any) => g.slug !== "telegram-premium" && g.slug !== "telegram-stars"
+    );
+
+    // Telegram is one storefront page, but remains two database records so
+    // Premium and Stars can retain separate supplier/product catalogs.
+    const telegram = telegramPremium || telegramStars
+      ? {
+          ...(telegramPremium || telegramStars),
+          id: telegramPremium?.id || telegramStars?.id,
+          slug: "telegram",
+          name: "Telegram Premium & Stars",
+          publisher: "Telegram",
+          currencyName: "Premium & Stars",
+          imageUrl: telegramPremium?.imageUrl || telegramStars?.imageUrl,
+          active: !!telegramPremium?.active && !!telegramStars?.active,
+          featured: !!telegramPremium?.featured || !!telegramStars?.featured,
+          _count: {
+            products: (telegramPremium?._count?.products || 0) + (telegramStars?._count?.products || 0),
+            orders: (telegramPremium?._count?.orders || 0) + (telegramStars?._count?.orders || 0),
+          },
+          _telegramIds: [telegramPremium?.id, telegramStars?.id].filter(Boolean),
+          _editGame: telegramPremium || telegramStars,
+          _isTelegramCombined: true,
+        }
+      : null;
+
+    setGames(telegram ? [...otherGames, telegram] : otherGames);
     setLoading(false);
   }
   useEffect(() => { load(); }, []);
 
-  async function uploadGroupImage(file: File) {
-    setGroupUploading(true);
-    const fd = new FormData();
-    fd.append("file", file);
-    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-    if (res.ok) {
-      const data = await res.json();
-      setGroupForm((f) => ({ ...f, imageUrl: data.url }));
-    }
-    setGroupUploading(false);
-  }
-
-  function openEditGroup(group: Group) {
-    setEditingGroupId(group.id);
-    setGroupForm({ name: group.name, imageUrl: group.imageUrl || "" });
-  }
-
-  function closeGroupForm() {
-    setEditingGroupId(null);
-    setGroupForm(emptyGroup);
-  }
-
-  async function saveGroup(e: React.FormEvent) {
-    e.preventDefault();
-    if (!groupForm.name.trim()) return;
-    setGroupSaving(true);
-    const payload = { name: groupForm.name, imageUrl: groupForm.imageUrl || null };
-    const url = editingGroupId ? `/api/admin/game-groups/${editingGroupId}` : "/api/admin/game-groups";
-    const method = editingGroupId ? "PATCH" : "POST";
-    await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    setGroupSaving(false);
-    closeGroupForm();
-    await load();
-  }
-
-  async function deleteGroup(group: Group) {
-    if (!confirm(`Delete group "${group.name}"? Games in it will become ungrouped, not deleted.`)) return;
-    await fetch(`/api/admin/game-groups/${group.id}`, { method: "DELETE" });
-    await load();
-  }
-
   async function toggleActive(game: any) {
-    await fetch(`/api/admin/games/${game.id}`, {
+    const ids = game._telegramIds || [game.id];
+    await Promise.all(ids.map((id: string) => fetch(`/api/admin/games/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ active: !game.active }),
-    });
+    })));
     await load();
   }
 
   async function toggleFeatured(game: any) {
-    await fetch(`/api/admin/games/${game.id}`, {
+    const ids = game._telegramIds || [game.id];
+    await Promise.all(ids.map((id: string) => fetch(`/api/admin/games/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ featured: !game.featured }),
-    });
+    })));
     await load();
   }
 
   async function deleteGame(game: any) {
     if (!confirm(`Delete "${game.name}" and all its products/orders? This cannot be undone.`)) return;
-    await fetch(`/api/admin/games/${game.id}`, { method: "DELETE" });
+    const ids = game._telegramIds || [game.id];
+    await Promise.all(ids.map((id: string) => fetch(`/api/admin/games/${id}`, { method: "DELETE" })));
     await load();
   }
 
@@ -121,94 +96,33 @@ export default function AdminGamesPage() {
         <div>
           <h1 className="font-display text-3xl font-bold">Games</h1>
           <p className="text-fox-muted">Manage the games you sell top-ups for.</p>
+          <p className="mt-1 text-xs text-fox-muted/70">New games are added through the configured catalog workflow.</p>
         </div>
-        <button onClick={() => setCreating(true)} className="btn-primary">+ Add Game</button>
       </div>
 
-      {/* Inline group manager — create a group (name + banner) once here,
-          then pick it from a dropdown on any game below instead of typing
-          it out each time. Mirrors the Categories manager on Game Items. */}
-      <div className="card p-5 mb-6">
-        <h2 className="font-semibold mb-1">Groups</h2>
-        <p className="text-fox-muted text-xs mb-4">
-          Games sharing a group (e.g. every Mobile Legends server) appear under one filter tab on the home page.
-        </p>
-
-        {groups.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4">
-            {groups.map((group) => (
-              <div
-                key={group.id}
-                className="flex items-center gap-2 rounded-lg border border-fox-border bg-fox-surface px-3 py-1.5"
-              >
-                {group.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={group.imageUrl} alt="" loading="lazy" decoding="async" className="h-5 w-5 rounded object-cover" />
-                ) : (
-                  <div className="h-5 w-5 rounded bg-fox-bg/60" />
-                )}
-                <span className="text-sm">{group.name}</span>
-                <button type="button" onClick={() => openEditGroup(group)} className="text-fox-accent text-xs hover:underline">
-                  Edit
-                </button>
-                <button type="button" onClick={() => deleteGroup(group)} className="text-red-400 text-xs hover:underline">
-                  Delete
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <form onSubmit={saveGroup} className="flex flex-wrap items-end gap-3">
-          <div className="flex-1 min-w-[160px]">
-            <label className="label">{editingGroupId ? "Edit group name" : "New group name"}</label>
-            <input
-              className="input"
-              placeholder="e.g. Mobile Legends"
-              value={groupForm.name}
-              onChange={(e) => setGroupForm({ ...groupForm, name: e.target.value })}
-            />
-          </div>
-          <div>
-            <label className="btn-ghost cursor-pointer">
-              {groupUploading ? "Uploading..." : "Banner"}
-              <input
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => e.target.files?.[0] && uploadGroupImage(e.target.files[0])}
-              />
-            </label>
-          </div>
-          {groupForm.imageUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={groupForm.imageUrl} alt="" loading="lazy" decoding="async" className="h-9 w-9 rounded-lg border border-fox-border object-cover" />
-          )}
-          <button type="submit" disabled={groupSaving || !groupForm.name.trim()} className="btn-primary">
-            {groupSaving ? "Saving..." : editingGroupId ? "Save" : "Add group"}
-          </button>
-          {editingGroupId && (
-            <button type="button" onClick={closeGroupForm} className="btn-ghost">
-              Cancel
-            </button>
-          )}
-        </form>
-      </div>
-
-      {(creating || editing) && (
-        <GameForm
-          initial={editing}
-          groups={groups}
-          onCancel={() => {
-            setCreating(false);
-            setEditing(null);
+      {(editing) && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={editing ? "Edit game" : "Add game"}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) {
+              setEditing(null);
+            }
           }}
-          onSaved={async () => {
-            setCreating(false);
-            setEditing(null);
-            await load();
-          }}
-        />
+        >
+          <GameForm
+            initial={editing}
+            onCancel={() => {
+              setEditing(null);
+            }}
+            onSaved={async () => {
+              setEditing(null);
+              await load();
+            }}
+          />
+        </div>
       )}
 
       <div className="card overflow-hidden">
@@ -234,13 +148,12 @@ export default function AdminGamesPage() {
                     <div className="text-4xl mb-3">🎮</div>
                     <p className="text-fox-muted mb-1">No games yet</p>
                     <p className="text-xs text-fox-muted/60 mb-3">Add your first game to start selling top-ups.</p>
-                    <button onClick={() => setCreating(true)} className="inline-flex items-center gap-1.5 rounded-lg bg-fox-primary px-4 py-2 text-sm font-semibold text-black hover:bg-fox-primary/90 transition-colors">+ Add Game</button>
-                </td></tr>
+                  </td></tr>
               ) : (
                 games.map((g, idx) => (
                   <tr key={g.id} className="hover:bg-fox-surface/50">
                     <td className="px-5 py-3 font-medium">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-3">
                         <div className="flex flex-col gap-0.5">
                           <button
                             onClick={() => reorder(g.id, "up")}
@@ -259,6 +172,23 @@ export default function AdminGamesPage() {
                             ▼
                           </button>
                         </div>
+                        {g.imageUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={g.imageUrl}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="h-10 w-10 shrink-0 rounded-lg border border-fox-border object-cover"
+                          />
+                        ) : (
+                          <div
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-dashed border-red-400/60 bg-red-500/10 text-[9px] font-semibold uppercase leading-tight text-red-300"
+                            title="Missing game cover"
+                          >
+                            No image
+                          </div>
+                        )}
                         <span>{g.name}</span>
                       </div>
                     </td>
@@ -280,7 +210,7 @@ export default function AdminGamesPage() {
                     </td>
                     <td className="px-5 py-3 text-right space-x-2">
                       <Link href={`/admin/products?gameId=${g.id}`} className="text-fox-primary text-xs hover:underline">Products</Link>
-                      <button onClick={() => setEditing(g)} className="text-fox-accent text-xs hover:underline">Edit</button>
+                      <button onClick={() => setEditing(g._editGame || g)} className="text-fox-accent text-xs hover:underline">Edit</button>
                       <button onClick={() => deleteGame(g)} className="text-red-400 text-xs hover:underline">Delete</button>
                     </td>
                   </tr>
@@ -294,11 +224,10 @@ export default function AdminGamesPage() {
   );
 }
 
-function GameForm({ initial, groups, onCancel, onSaved }: { initial: any; groups: Group[]; onCancel: () => void; onSaved: () => void }) {
+function GameForm({ initial, onCancel, onSaved }: { initial: any; onCancel: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({
     slug: initial?.slug || "",
     name: initial?.name || "",
-    groupId: initial?.groupId || "",
     publisher: initial?.publisher || "",
     description: initial?.description || "",
     imageUrl: initial?.imageUrl || "",
@@ -309,11 +238,15 @@ function GameForm({ initial, groups, onCancel, onSaved }: { initial: any; groups
     featured: initial?.featured || false,
     active: initial?.active ?? true,
     sortOrder: initial?.sortOrder || 0,
+    supplierSlug: initial?.supplierSlug || "",
+    giftcardTutorialUrl: initial?.giftcardTutorialUrl || "",
     // Only matters for the Accounts marketplace — see app/accounts.
     deliveryMode: initial?.deliveryMode || "DIRECT",
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [ticketLines, setTicketLines] = useState<Record<string, { quantity: number; priceUsd: string }>>({});
+  const [ticketProducts] = useState<any[]>([]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -321,7 +254,7 @@ function GameForm({ initial, groups, onCancel, onSaved }: { initial: any; groups
     setError(null);
     const payload = {
       ...form,
-      groupId: form.groupId || "",
+      ...(initial?.slug === "full-ticket" ? {} : {}),
       bannerUrl: form.bannerUrl || undefined,
       description: form.description || undefined,
       publisher: form.publisher || undefined,
@@ -336,7 +269,13 @@ function GameForm({ initial, groups, onCancel, onSaved }: { initial: any; groups
     });
     if (!res.ok) {
       const data = await res.json();
-      setError(data.error || "Failed to save");
+      const fieldErrors = data?.details?.fieldErrors;
+      const detail = fieldErrors
+        ? Object.entries(fieldErrors)
+            .flatMap(([field, messages]) => `${field}: ${(messages as string[]).join(", ")}`)
+            .join("; ")
+        : "";
+      setError([data.error, detail].filter(Boolean).join(" — ") || "Failed to save");
       setSaving(false);
       return;
     }
@@ -344,10 +283,25 @@ function GameForm({ initial, groups, onCancel, onSaved }: { initial: any; groups
   }
 
   return (
-    <form onSubmit={save} className="card p-6 mb-6">
+    <form onSubmit={save} className="card relative w-full max-w-4xl p-6 shadow-2xl">
       <h3 className="font-semibold text-lg mb-4">{initial ? "Edit Game" : "Add New Game"}</h3>
 
       <div className="grid md:grid-cols-2 gap-4 mb-4">
+        {initial?.slug === "full-ticket" && false && (
+          <div className="md:col-span-2 rounded-xl border border-fox-primary/40 bg-fox-primary/5 p-4">
+            <h4 className="font-semibold mb-1">Full “Ticket” event packages</h4>
+            <p className="text-xs text-fox-muted mb-3">Choose Mobile Legends Global packages and set the fixed event quantity and price. Customers cannot change the quantity.</p>
+            <div className="space-y-2 max-h-80 overflow-y-auto">
+              {ticketProducts.map((product: any) => {
+                const line = ticketLines[product.id];
+                return <div key={product.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-fox-border p-2">
+                  <label className="flex min-w-[220px] flex-1 items-center gap-2 text-sm"><input type="checkbox" checked={!!line} onChange={(e) => setTicketLines((old) => e.target.checked ? { ...old, [product.id]: { quantity: 1, priceUsd: String(product.priceUsd) } } : Object.fromEntries(Object.entries(old).filter(([id]) => id !== product.id)))} />{product.name}</label>
+                  {line && <><input className="input w-20" type="number" min="1" max="10" value={line.quantity} onChange={(e) => setTicketLines((old) => ({ ...old, [product.id]: { ...old[product.id], quantity: Math.max(1, Math.min(10, Number(e.target.value) || 1)) } }))} /><input className="input w-28" type="number" min="0.01" step="0.01" value={line.priceUsd} onChange={(e) => setTicketLines((old) => ({ ...old, [product.id]: { ...old[product.id], priceUsd: e.target.value } }))} /></>}
+                </div>;
+              })}
+            </div>
+          </div>
+        )}
         <div>
           <label className="label">Name</label>
           <input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
@@ -360,15 +314,6 @@ function GameForm({ initial, groups, onCancel, onSaved }: { initial: any; groups
             onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })}
             required
           />
-        </div>
-        <div>
-          <label className="label">Group <span className="text-fox-muted/60 font-normal">(optional — e.g. share one filter tab across servers)</span></label>
-          <select className="input" value={form.groupId} onChange={(e) => setForm({ ...form, groupId: e.target.value })}>
-            <option value="">— No group —</option>
-            {groups.map((g) => (
-              <option key={g.id} value={g.id}>{g.name}</option>
-            ))}
-          </select>
         </div>
         <div>
           <label className="label">Publisher <span className="text-fox-muted/60 font-normal">(optional)</span></label>
@@ -410,7 +355,25 @@ function GameForm({ initial, groups, onCancel, onSaved }: { initial: any; groups
           <input className="input" type="number" value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })} />
         </div>
         <div>
-          <label className="label">Accounts delivery</label>
+          {isManualTopupGame(initial) ? (
+            <div className="rounded-lg border border-fox-primary/30 bg-fox-primary/10 p-3 text-sm">
+              <div className="font-semibold text-fox-primary">Manual Robux product</div>
+              <p className="mt-1 text-xs text-fox-muted">Delivered by you. FazerCards is disabled for this game.</p>
+            </div>
+          ) : (
+            <>
+              <label className="label">FazerCards category <span className="text-fox-muted/60 font-normal">(required for automatic top-up)</span></label>
+              <input
+                className="input font-mono"
+                value={form.supplierSlug}
+                onChange={(e) => setForm({ ...form, supplierSlug: e.target.value })}
+                placeholder="e.g. mobile_legends_global"
+              />
+              <p className="mt-1 text-xs text-fox-muted/70">Use the supplier category that matches the product offer IDs. Leave blank only for manual fulfillment.</p>
+            </>
+          )}
+        </div>
+        <div>
           <select
             className="input"
             value={form.deliveryMode}
@@ -421,6 +384,39 @@ function GameForm({ initial, groups, onCancel, onSaved }: { initial: any; groups
           </select>
           <p className="mt-1 text-xs text-fox-muted/70">Only affects Accounts listed under this game.</p>
         </div>
+        {isGiftcardGame(initial) && (
+          <div className="md:col-span-2">
+            <label className="label">Gift-card tutorial video <span className="text-fox-muted/60 font-normal">(optional)</span></label>
+            <div className="flex items-center gap-3">
+              <input
+                className="input flex-1"
+                value={form.giftcardTutorialUrl}
+                onChange={(e) => setForm({ ...form, giftcardTutorialUrl: e.target.value })}
+                placeholder="https://..."
+              />
+              <label className="btn-ghost cursor-pointer whitespace-nowrap">
+                Upload video
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const fd = new FormData();
+                    fd.append("file", file);
+                    const res = await fetch("/api/admin/upload?kind=video", { method: "POST", body: fd });
+                    const data = await res.json().catch(() => null);
+                    if (res.ok && data?.url) setForm((old: any) => ({ ...old, giftcardTutorialUrl: data.url }));
+                    else setError(data?.error || "Video upload failed");
+                    e.currentTarget.value = "";
+                  }}
+                />
+              </label>
+            </div>
+            <p className="mt-1 text-xs text-fox-muted/70">Only shown for gift-card games. Leave blank to show the written redemption guide.</p>
+          </div>
+        )}
       </div>
 
       <div className="flex gap-6 mb-6">

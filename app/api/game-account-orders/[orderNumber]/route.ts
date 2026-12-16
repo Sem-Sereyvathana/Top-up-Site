@@ -6,6 +6,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getCurrentUserRecord } from "@/lib/userAuth";
 import { getClientIp } from "@/lib/clientIp";
+import { releaseAccountStock } from "@/lib/marketplaceStock";
 
 const patchSchema = z.object({
   // No transactionId — the payment reference is server-set only (see the
@@ -58,11 +59,14 @@ async function expireIfStale(orderId: string, paymentExpiresAt: Date | null, cre
     ? paymentExpiresAt < now
     : now.getTime() - createdAt.getTime() > 30 * 60 * 1000;
   if (!isStale) return false;
-  await prisma.gameAccountOrder.updateMany({
-    where: { id: orderId, status: "PENDING" },
-    data: { status: "FAILED", failureReason: "Payment window expired" },
+  const changed = await prisma.$transaction(async (tx) => {
+    const current = await tx.gameAccountOrder.findUnique({ where: { id: orderId }, include: { items: true } });
+    if (!current || current.status !== "PENDING") return false;
+    await tx.gameAccountOrder.update({ where: { id: orderId }, data: { status: "FAILED", failureReason: "Payment window expired" } });
+    await releaseAccountStock(tx, current.items);
+    return true;
   });
-  return true;
+  return changed;
 }
 
 export async function GET(
@@ -147,7 +151,6 @@ export async function GET(
     })),
     deliveryMode: order.deliveryMode,
     amountUsd: order.amountUsd,
-    amountKhr: order.amountKhr,
     paymentMethod: order.paymentMethod,
     paymentRef: order.paymentRef,
     paymentUrl: order.paymentUrl,

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { isNonCurrencyPackage } from "@/lib/productDisplay";
 
 const STATUSES = ["ALL", "PENDING", "PAID", "PROCESSING", "DELIVERED", "FAILED", "REFUNDED", "CANCELLED"];
 
@@ -183,12 +184,14 @@ export default function AdminOrdersPage() {
                         {o.orderNumber}
                       </Link>
                     </td>
-                    <td className="px-5 py-3">{o.game.name}</td>
+                    <td className="px-5 py-3">{o.game?.name || "Accounts"}</td>
                     <td className="px-5 py-3 text-fox-muted">
                       {o.items && o.items.length > 0 ? (
                         <span>
                           <span className="font-medium text-fox-text">
-                            {o.items.reduce((sum: number, it: any) => sum + Math.max(0, it.amount) * it.quantity, 0).toLocaleString()} Robux
+                            {o.items.every((it: any) => !isNonCurrencyPackage(it))
+                              ? `${o.items.reduce((sum: number, it: any) => sum + (Math.max(0, it.amount) + Math.max(0, it.bonus || 0)) * it.quantity, 0).toLocaleString()} ${o.game.currencyName || "currency"}`
+                              : o.items.map((it: any) => `${it.name}${it.quantity > 1 ? ` ×${it.quantity}` : ""}`).join(", ")}
                           </span>
                           <span className="text-xs text-fox-muted/70"> ({o.items.length} package{o.items.length > 1 ? "s" : ""})</span>
                         </span>
@@ -201,7 +204,7 @@ export default function AdminOrdersPage() {
                     <td className="px-5 py-3 text-xs text-fox-muted">{o.paymentMethod.replace("_", " ")}</td>
                     <td className="px-5 py-3">
                       <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${PILL_COLORS[o.status]}`}>
-                        {o.status}
+                        {o.status === "PAID" ? "PROCESSING" : o.status}
                       </span>
                     </td>
                     <td className="px-5 py-3 text-fox-muted text-xs">

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
+// PAID remains available for internal reconciliation, but the visible order status
+// is Processing once payment has been confirmed.
 const STATUSES = ["PENDING", "PAID", "PROCESSING", "DELIVERED", "FAILED", "REFUNDED", "CANCELLED"];
 
 // For a multi-package Roblox cart order, combine every line into a single
@@ -122,7 +124,7 @@ export default function AdminOrderDetailPage() {
           <p className="text-fox-muted">Created {new Date(order.createdAt).toLocaleString()}</p>
         </div>
         <span className="rounded-full border border-fox-primary/40 bg-fox-primary/10 px-4 py-1.5 text-sm font-semibold text-fox-primary">
-          {order.status}
+          {order.status === "PAID" ? "PROCESSING" : order.status}
         </span>
       </div>
 

@@ -6,6 +6,7 @@ import { fetchKhpayStatus } from "@/lib/payment";
 import { awardPointsForOrder } from "@/lib/loyalty";
 import { decrementStockForOrder } from "@/lib/stock";
 import { finalizeOrderAfterPayment } from "@/lib/fulfillment";
+import { queueTopupReceipt } from "@/lib/receipt";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
 
@@ -46,6 +47,10 @@ export async function POST(
       });
     }
     updated = (await prisma.order.findUnique({ where: { id: order.id } })) ?? order;
+    // Only supplier-delivered orders are complete at this point; a manual
+    // game recovered here is merely PAID and posts its receipt when the
+    // admin marks it Delivered. (queueTopupReceipt enforces this too.)
+    await queueTopupReceipt(order.id);
     await writeAudit({
       action: "order.khpay_refresh.auto_paid",
       targetType: "order",

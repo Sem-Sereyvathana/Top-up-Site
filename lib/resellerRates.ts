@@ -33,6 +33,7 @@ const QUICK_LOGIN_FACE_VALUE: Record<number, number> = {
   820: 9,
   1000: 10,
   2000: 20,
+  5000: 50,
   10000: 100,
 };
 

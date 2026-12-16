@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import ProductImage from "./ProductImage";
+import { useLocalizedText } from "./LanguageProvider";
 
 interface GameCardProps {
   slug: string;
@@ -15,12 +19,15 @@ function GameCardContent({
   imageUrl,
   featured,
   active,
+  priority = false,
 }: {
   name: string;
   imageUrl: string;
   featured?: boolean;
   active: boolean;
+  priority?: boolean;
 }) {
+  const text = useLocalizedText();
   return (
     <div className="relative flex h-full flex-col items-center rounded-2xl border border-fox-border/60 bg-fox-card p-2 sm:p-5 transition-all duration-500 group-hover:border-transparent group-hover:bg-fox-card/90">
       <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-fox-surface mb-2 sm:mb-4">
@@ -31,15 +38,15 @@ function GameCardContent({
               : "absolute inset-0 overflow-hidden bg-gradient-to-br from-fox-primary/20 to-fox-accent/10 grayscale opacity-50"
           }
         >
-          {imageUrl && (
-            <img
-              src={imageUrl}
-              alt={name}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-          )}
+          <ProductImage
+            src={imageUrl}
+            alt={name}
+            width={480}
+            height={480}
+            sizes="(max-width: 640px) 30vw, (max-width: 1024px) 30vw, 220px"
+            priority={priority}
+            className="h-full w-full object-cover"
+          />
         </div>
 
         {active && (
@@ -60,7 +67,7 @@ function GameCardContent({
         {!active && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/50">
             <span className="rounded-full border border-fox-border/80 bg-fox-card/90 px-2 py-0.5 text-[9px] sm:px-3 sm:py-1 sm:text-[10px] font-bold uppercase tracking-wider text-fox-muted">
-              នឹងមកដល់ឆាប់ៗនេះ
+              {text("Coming Soon", "នឹងមកដល់ឆាប់ៗនេះ")}
             </span>
           </div>
         )}
@@ -85,21 +92,22 @@ function GameCardContent({
             : "mt-auto w-full cursor-not-allowed rounded-xl bg-fox-surface py-1.5 text-[11px] sm:py-2.5 sm:text-sm font-bold text-fox-muted uppercase tracking-wider"
         }
       >
-        {active ? "Top Up" : "នឹងមកដល់ឆាប់ៗនេះ"}
+        {active ? "Top Up" : text("Coming Soon", "នឹងមកដល់ឆាប់ៗនេះ")}
       </button>
     </div>
   );
 }
 
-export default function GameCard({ slug, name, publisher, currencyName, imageUrl, featured, active = true }: GameCardProps) {
+export default function GameCard({ slug, name, publisher, currencyName, imageUrl, featured, active = true, priority = false }: GameCardProps & { priority?: boolean }) {
+  const text = useLocalizedText();
   if (!active) {
     return (
       <div
         aria-disabled="true"
-        title={name + " (នឹងមកដល់ឆាប់ៗនេះ)"}
+        title={name + " (" + text("Coming Soon", "នឹងមកដល់ឆាប់ៗនេះ") + ")"}
         className="game-card group relative block h-full cursor-not-allowed rounded-2xl opacity-70"
       >
-        <GameCardContent name={name} imageUrl={imageUrl} featured={featured} active={false} />
+        <GameCardContent name={name} imageUrl={imageUrl} featured={featured} active={false} priority={false} />
       </div>
     );
   }
@@ -118,7 +126,8 @@ export default function GameCard({ slug, name, publisher, currencyName, imageUrl
         imageUrl={imageUrl}
         featured={featured}
         active={true}
+        priority={priority}
       />
-    </Link>
+      </Link>
   );
 }

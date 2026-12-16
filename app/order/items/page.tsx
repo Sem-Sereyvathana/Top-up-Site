@@ -29,7 +29,7 @@ export default function ItemsOrderTrackerPage() {
             </span>
           </div>
           <div className="flex justify-between">
-            <span className="text-fox-muted">Username</span>
+            <span className="text-fox-muted">In-game Username</span>
             <span className="font-mono">{order.buyerUsername}</span>
           </div>
         </>
@@ -37,7 +37,7 @@ export default function ItemsOrderTrackerPage() {
       renderPostPaidExtra={(order: any) =>
         order.status === "PAID" && order.deliveryMode === "DIRECT" ? (
           <div className="rounded-lg border border-blue-400/40 bg-blue-400/10 p-4 text-sm text-blue-300 flex items-center gap-2">
-            Payment received — we&apos;ll deliver these into your account shortly.
+            Payment received — your order is processing and will be delivered shortly.
           </div>
         ) : null
       }

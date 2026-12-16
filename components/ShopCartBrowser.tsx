@@ -4,8 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCurrency } from "@/lib/currency";
 import DualPrice from "./DualPrice";
+import ProductImage from "./ProductImage";
 import { useShopCart, ShopKind } from "@/lib/shopCart";
 import { Plus, Minus, Check, ShoppingCart, MessageCircle } from "lucide-react";
+import { useLocalizedText } from "@/components/LanguageProvider";
 
 // Shared cart-and-browse UI for the Game Items and Accounts marketplaces.
 // Both storefronts look identical (same grid, same category pills, same
@@ -60,9 +62,6 @@ interface ShopCartBrowserProps {
   kind: ShopKind;
   /** Default for cards that don't set their own `maxQty`. */
   allowQuantity: boolean;
-  emptyStateTitle: string;
-  emptyStateBody: string;
-  soldOutLabel?: string;
   allProductsLabel?: string;
   /**
    * When set, clicking anywhere on a card's body (outside the Add/qty
@@ -89,12 +88,24 @@ export default function ShopCartBrowser({
   cards,
   kind,
   allowQuantity,
-  emptyStateTitle,
-  emptyStateBody,
-  soldOutLabel = "អស់ហើយ",
-  allProductsLabel = "All products",
+  allProductsLabel: allProductsLabelProp,
   detailsBaseHref,
 }: ShopCartBrowserProps) {
+  const text = useLocalizedText();
+  // One language at a time, following the language toggle.
+  const allProductsLabel = allProductsLabelProp ?? text("All products", "ទំនិញទាំងអស់");
+  const soldOutLabel = text("Sold out", "អស់ហើយ");
+  const emptyStateTitle = text("Coming soon", "នឹងមកដល់ឆាប់ៗនេះ");
+  const emptyStateBody =
+    kind === "accounts"
+      ? text(
+          "We're verifying accounts for sale. Check back shortly for listings across your favorite games.",
+          "យើងកំពុងផ្ទៀងផ្ទាត់គណនីសម្រាប់លក់។ សូមត្រឡប់មកពិនិត្យម្តងទៀត។"
+        )
+      : text(
+          "We're stocking the shelves. Check back shortly for skins, bundles, and rare in-game items.",
+          "យើងកំពុងរៀបចំទំនិញ។ សូមត្រឡប់មកពិនិត្យម្តងទៀតសម្រាប់ស្គីន បណ្តុំ និងទំនិញហ្គេមកម្រ។"
+        );
   const { format } = useCurrency();
   const router = useRouter();
   const { linesFor, toggleCard, changeQty, removeLine } = useShopCart();
@@ -182,11 +193,12 @@ export default function ShopCartBrowser({
               <div className="mb-3 flex items-center gap-2.5 px-1">
                 {group.imageUrl && (
                   <span className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 overflow-hidden rounded-lg">
-                    <img
+                    <ProductImage
                       src={group.imageUrl}
                       alt=""
-                      loading="lazy"
-                      decoding="async"
+                      width={32}
+                      height={32}
+                      sizes="32px"
                       className="h-full w-full object-cover"
                     />
                   </span>
@@ -264,13 +276,14 @@ export default function ShopCartBrowser({
                         className={`${kind === "items" ? "mb-1.5 sm:mb-2 md:mb-3" : "mb-2 sm:mb-3"} aspect-square overflow-hidden rounded-xl bg-fox-bg/60 ${card.soldOut ? "opacity-40 grayscale" : ""}`}
                       >
                         {card.imageUrl && (
-                          <img
-                            src={card.imageUrl}
-                            alt={card.name}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover"
-                          />
+                    <ProductImage
+                      src={card.imageUrl}
+                      alt={card.name}
+                      width={480}
+                      height={480}
+                      sizes="(max-width: 640px) 30vw, (max-width: 1024px) 200px, 240px"
+                      className="h-full w-full object-cover"
+                    />
                         )}
                       </div>
                       {card.subLabel && (
@@ -293,7 +306,7 @@ export default function ShopCartBrowser({
                               className="flex w-full items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-fox-primary to-fox-accent py-1 text-[10px] font-bold sm:py-1.5 sm:text-xs text-black hover:opacity-90"
                             >
                               <MessageCircle className="h-3.5 w-3.5" strokeWidth={2.5} />
-                              Buy
+                              {text("Buy", "ទិញ")}
                             </a>
                           ) : cardAllowsQty ? (
                             inCart ? (
@@ -321,7 +334,7 @@ export default function ShopCartBrowser({
                                 onClick={() => toggleCard(kind, card)}
                                 className="w-full rounded-lg border border-fox-primary/40 bg-fox-primary/10 py-1 text-[10px] font-semibold sm:py-1.5 sm:text-xs text-fox-primary hover:bg-fox-primary/20"
                               >
-                                ដាក់ចូលកន្ត្រក
+                                {text("Add to cart", "ដាក់ចូលកន្ត្រក")}
                               </button>
                             )
                           ) : (
@@ -331,7 +344,7 @@ export default function ShopCartBrowser({
                                 onClick={() => removeLine(kind, card.id)}
                                 className="w-full rounded-lg border border-red-500/40 bg-red-500/10 py-1 text-[10px] font-semibold sm:py-1.5 sm:text-xs text-red-400 hover:bg-red-500/20"
                               >
-                                Remove
+                                {text("Remove", "លុបចេញ")}
                               </button>
                             ) : (
                               <button
@@ -339,7 +352,7 @@ export default function ShopCartBrowser({
                                 onClick={() => toggleCard(kind, card)}
                                 className="w-full rounded-lg border border-fox-primary/40 bg-fox-primary/10 py-1 text-[10px] font-semibold sm:py-1.5 sm:text-xs text-fox-primary hover:bg-fox-primary/20"
                               >
-                                ដាក់ចូលកន្ត្រក
+                                {text("Add to cart", "ដាក់ចូលកន្ត្រក")}
                               </button>
                             )
                           )}
@@ -355,7 +368,7 @@ export default function ShopCartBrowser({
                               className="flex w-full items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-fox-primary to-fox-accent py-1 text-[10px] font-bold sm:py-1.5 sm:text-xs text-black hover:opacity-90"
                             >
                               <ShoppingCart className="h-3.5 w-3.5" strokeWidth={2.5} />
-                              ទិញឥឡូវនេះ
+                              {text("Buy now", "ទិញឥឡូវនេះ")}
                             </button>
                           )}
                         </div>
@@ -375,7 +388,7 @@ export default function ShopCartBrowser({
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
             <span className="flex items-center gap-2 text-sm text-fox-text">
               <ShoppingCart className="h-4 w-4 text-fox-primary" />
-              {cartLines.length} selected · <span className="font-semibold text-fox-primary">{format(subtotal)}</span>
+              {cartLines.length} {text("selected", "បានជ្រើសរើស")} · <span className="font-semibold text-fox-primary">{format(subtotal)}</span>
             </span>
             <button
               type="button"
@@ -383,7 +396,7 @@ export default function ShopCartBrowser({
               onClick={() => router.push("/cart/checkout")}
               className="btn-primary !py-2 text-sm"
             >
-              Checkout
+              {text("Checkout", "ទូទាត់")}
             </button>
           </div>
         </div>
@@ -416,7 +429,14 @@ function CategoryPill({
     >
       {imageUrl && (
         <span className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 overflow-hidden rounded">
-          <img src={imageUrl} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          <ProductImage
+            src={imageUrl}
+            alt=""
+            width={32}
+            height={32}
+            sizes="32px"
+            className="h-full w-full object-cover"
+          />
         </span>
       )}
       {label}

@@ -8,7 +8,8 @@ import Footer from "@/components/Footer";
 import { useCurrency } from "@/lib/currency";
 import { useShopCart, setGroupPendingOrder, clearGroupPendingOrder, getGroupPendingOrder } from "@/lib/shopCart";
 import { useCurrentUser } from "@/lib/useCurrentUser";
-import { requireLogin, isLoginRequired, GOOGLE_LOGIN_REQUIRED } from "@/lib/loginGate";
+import { useLocalizedText, useLocalizedApiError } from "@/components/LanguageProvider";
+import { requireLogin, isLoginRequired, LOGIN_REQUIRED } from "@/lib/loginGate";
 import {
   ArrowLeft,
   ArrowRight,
@@ -38,6 +39,8 @@ import {
 export default function CombinedCheckoutPage() {
   const router = useRouter();
   const { format } = useCurrency();
+  const text = useLocalizedText();
+  const apiError = useLocalizedApiError();
   const { linesFor, clear } = useShopCart();
   const { user } = useCurrentUser();
 
@@ -140,7 +143,7 @@ export default function CombinedCheckoutPage() {
   async function handleCheckout() {
     if (!canSubmit || submitting) return;
 
-    if (!user && GOOGLE_LOGIN_REQUIRED) {
+    if (!user && LOGIN_REQUIRED) {
       requireLogin();
       return;
     }
@@ -172,7 +175,7 @@ export default function CombinedCheckoutPage() {
           setSubmitting(false);
           return;
         }
-        throw new Error(data.error || "Failed to create order");
+        throw new Error(apiError(data, "Failed to create order", "មិនអាចបង្កើតការបញ្ជាទិញបានទេ"));
       }
       if (payWithWallet) {
         // Wallet payment finalizes the group server-side before this call
@@ -204,10 +207,10 @@ export default function CombinedCheckoutPage() {
         <main className="mx-auto max-w-3xl px-4 py-16">
           <div className="card p-10 text-center">
             <ShoppingCart className="mx-auto mb-3 h-10 w-10 text-fox-muted/40" />
-            <p className="text-fox-muted">Your cart is empty.</p>
+            <p className="text-fox-muted">{text("Your cart is empty.", "កន្ត្រករបស់អ្នកទទេ។")}</p>
             <div className="mt-5 flex justify-center gap-3">
-              <Link href="/game-items" className="btn-ghost text-sm">Browse items</Link>
-              <Link href="/accounts" className="btn-primary text-sm">Browse accounts</Link>
+              <Link href="/game-items" className="btn-ghost text-sm">{text("Browse items", "មើលទំនិញ")}</Link>
+              <Link href="/accounts" className="btn-primary text-sm">{text("Browse accounts", "មើលគណនី")}</Link>
             </div>
           </div>
         </main>
@@ -229,7 +232,7 @@ export default function CombinedCheckoutPage() {
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <h1 className="font-display text-2xl font-bold sm:text-3xl">Checkout</h1>
+          <h1 className="font-display text-2xl font-bold sm:text-3xl">{text("Checkout", "ការទូទាត់")}</h1>
         </div>
 
         {!resumeChecked ? (
@@ -263,7 +266,7 @@ export default function CombinedCheckoutPage() {
           <div className="space-y-6">
             {/* Basket */}
             <div className="card p-5 space-y-4">
-              <h2 className="font-display font-bold">Your order</h2>
+              <h2 className="font-display font-bold">{text("Your order", "ការបញ្ជាទិញរបស់អ្នក")}</h2>
 
               {itemLines.length > 0 && (
                 <div>
@@ -300,7 +303,7 @@ export default function CombinedCheckoutPage() {
               )}
 
               <div className="flex justify-between border-t border-fox-border pt-3">
-                <span className="font-semibold">Total</span>
+                <span className="font-semibold">{text("Total", "សរុប")}</span>
                 <span className="font-display text-xl font-bold text-fox-primary">{format(total)}</span>
               </div>
             </div>
@@ -311,10 +314,10 @@ export default function CombinedCheckoutPage() {
                 as the items checkout), so typos never reach delivery. */}
             {needsUsername && (
               <div className="card p-5 space-y-3">
-                <h2 className="font-display font-bold">Your game username</h2>
+                <h2 className="font-display font-bold">{text("Your game username", "ឈ្មោះអ្នកប្រើប្រាស់ហ្គេមរបស់អ្នក")}</h2>
                 <input
                   className="input"
-                  placeholder="Username in the game for item delivery"
+                  placeholder={text("Username in the game for item delivery", "ឈ្មោះអ្នកប្រើប្រាស់ក្នុងហ្គេមសម្រាប់ទទួលទំនិញ")}
                   value={username}
                   onChange={(e) => {
                     setUsername(e.target.value);
@@ -333,10 +336,10 @@ export default function CombinedCheckoutPage() {
                     {robloxChecking ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Checking…
+                        {text("Checking…", "កំពុងពិនិត្យ…")}
                       </>
                     ) : (
-                      "ពិនិត្យមើលអាខោន"
+                      text("Check account", "ពិនិត្យមើលអាខោន")
                     )}
                   </button>
 
@@ -371,7 +374,7 @@ export default function CombinedCheckoutPage() {
 
             {/* Payment */}
             <div className="card p-5 space-y-3">
-              <h2 className="font-display font-bold">Payment</h2>
+              <h2 className="font-display font-bold">{text("Payment", "ការទូទាត់ប្រាក់")}</h2>
 
               {user && (
                 <button
@@ -387,12 +390,12 @@ export default function CombinedCheckoutPage() {
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="flex items-center gap-1.5 font-semibold">
-                        <Wallet className="h-4 w-4" /> Wallet ${user.walletUsd.toFixed(2)}
+                        <Wallet className="h-4 w-4" /> {text("Wallet", "កាបូប") } ${user.walletUsd.toFixed(2)}
                       </div>
                       <div className="text-sm text-fox-muted">
                         {!walletCanCover
-                          ? `Balance not enough (need $${total.toFixed(2)})`
-                          : "Pay instantly from your wallet"}
+                          ? text(`Balance not enough (need $${total.toFixed(2)})`, `សមតុល្យមិនគ្រប់គ្រាន់ (ត្រូវការ $${total.toFixed(2)})`)
+                          : text("Pay instantly from your wallet", "បង់ភ្លាមៗពី Wallet របស់អ្នក")}
                       </div>
                     </div>
                     {payWithWallet && <Check className="h-5 w-5 text-fox-primary" />}
@@ -403,8 +406,8 @@ export default function CombinedCheckoutPage() {
               <div className={`rounded-xl border p-4 ${payWithWallet ? "border-fox-border opacity-60" : "border-fox-primary/40 bg-fox-primary/5"}`}>
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="font-semibold">KHQR Payment</div>
-                    <div className="text-sm text-fox-muted">Scan once — every item is paid together</div>
+                    <div className="font-semibold">{text("KHQR Payment", "ការទូទាត់ KHQR")}</div>
+                    <div className="text-sm text-fox-muted">{text("Scan once — every item is paid together", "ស្កេនម្តង — ទំនិញទាំងអស់ត្រូវបានទូទាត់ជាមួយគ្នា")}</div>
                   </div>
                   {!payWithWallet && <Check className="h-5 w-5 text-fox-primary" />}
                 </div>
@@ -417,7 +420,7 @@ export default function CombinedCheckoutPage() {
               {needsUsername && username.trim().length > 0 && !robloxAccount && !error && (
                 <div className="flex items-center gap-2 rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-200">
                   <AlertCircle className="h-4 w-4 shrink-0" />
-                  Check your avatar above before you can pay.
+                  {text("Check your avatar above before you can pay.", "សូមពិនិត្យមើលអាខោនខាងលើមុនពេលបង់ប្រាក់។")}
                 </div>
               )}
 
@@ -429,12 +432,12 @@ export default function CombinedCheckoutPage() {
               >
                 {submitting ? (
                   <>
-                    <Loader2 className="h-5 w-5 animate-spin" /> Creating order…
+                    <Loader2 className="h-5 w-5 animate-spin" /> {text("Creating order…", "កំពុងបង្កើតការបញ្ជាទិញ…")}
                   </>
                 ) : needsUsername && !robloxAccount ? (
-                  <>សូមចុចពិនិត្យមើលអាខោនរបស់អ្នកសិន</>
+                  <>{text("Please check your account first", "សូមចុចពិនិត្យមើលអាខោនរបស់អ្នកសិន")}</>
                 ) : (
-                  <>Pay {format(total)}</>
+                  <>{text("Pay", "បង់ប្រាក់")} {format(total)}</>
                 )}
               </button>
             </div>

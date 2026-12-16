@@ -44,7 +44,6 @@ interface GroupOrder {
   kind: string;
   status: string;
   amountUsd: number;
-  amountKhr?: number | null;
   paymentMethod: string;
   paymentRef?: string | null;
   paymentUrl?: string | null;
@@ -82,7 +81,9 @@ export default function GroupCheckoutPage() {
   const [simulating, setSimulating] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
   const [creatingTxn, setCreatingTxn] = useState(false);
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pollAttemptRef = useRef(0);
+  const pollInFlightRef = useRef(false);
   const txnCreatedRef = useRef(false);
   const paidFiredRef = useRef(false);
 
@@ -179,37 +180,74 @@ export default function GroupCheckoutPage() {
     })();
   }, [order, redirecting, creatingTxn, fetchOrder]);
 
+  const orderStatus = order?.status;
+  const groupOrderNumber = order?.orderNumber;
+
   useEffect(() => {
-    if (!order || redirecting || creatingTxn) return;
-    if (TERMINAL.has(order.status) || PAID_STATES.has(order.status)) {
+    if (!orderStatus || redirecting || creatingTxn) return;
+
+    const clearPoll = () => {
       if (pollRef.current) {
-        clearInterval(pollRef.current);
+        clearTimeout(pollRef.current);
         pollRef.current = null;
       }
-      if (PAID_STATES.has(order.status)) {
+    };
+
+    if (TERMINAL.has(orderStatus) || PAID_STATES.has(orderStatus)) {
+      clearPoll();
+      if (PAID_STATES.has(orderStatus)) {
         if (!paidFiredRef.current) {
           paidFiredRef.current = true;
           onPaid();
         }
         const t = setTimeout(() => {
-          router.push(`/order/group?number=${order.orderNumber}`);
+          router.push(`/order/group?number=${groupOrderNumber || orderNumber}`);
         }, 2000);
         return () => clearTimeout(t);
       }
       return;
     }
 
-    pollRef.current = setInterval(() => {
-      fetchOrder();
-    }, 3000);
+    pollAttemptRef.current = 0;
 
-    return () => {
-      if (pollRef.current) {
-        clearInterval(pollRef.current);
-        pollRef.current = null;
+    const schedulePoll = (delay: number) => {
+      clearPoll();
+      pollRef.current = setTimeout(async () => {
+        if (document.visibilityState === "hidden") {
+          schedulePoll(5000);
+          return;
+        }
+        if (pollInFlightRef.current) {
+          schedulePoll(3000);
+          return;
+        }
+        pollInFlightRef.current = true;
+        try {
+          await fetchOrder();
+        } finally {
+          pollInFlightRef.current = false;
+          pollAttemptRef.current += 1;
+          const nextDelay = Math.min(10000, 3000 + pollAttemptRef.current * 1000);
+          schedulePoll(nextDelay);
+        }
+      }, delay);
+    };
+
+    const onVisible = () => {
+      if (document.visibilityState === "visible") {
+        pollAttemptRef.current = 0;
+        schedulePoll(0);
       }
     };
-  }, [order, fetchOrder, router, redirecting, creatingTxn, onPaid]);
+
+    document.addEventListener("visibilitychange", onVisible);
+    schedulePoll(3000);
+
+    return () => {
+      clearPoll();
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [orderStatus, groupOrderNumber, orderNumber, fetchOrder, router, redirecting, creatingTxn, onPaid]);
 
   useEffect(() => {
     if (!order?.paymentExpiresAt) {
@@ -329,6 +367,9 @@ export default function GroupCheckoutPage() {
                 <div className="grid md:grid-cols-[auto_1fr] gap-6 items-start">
                   <div className="mx-auto rounded-2xl border-2 border-fox-primary/30 bg-white p-4 shadow-xl shadow-fox-primary/20">
                     {order.qrString ? (
+                      // External provider-generated QR must stay native; Next Image
+                      // cannot optimize this dynamic URL safely.
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={`https://api.qrserver.com/v1/create-qr-code/?size=280x280&ecc=M&margin=2&data=${encodeURIComponent(order.qrString)}`}
                         alt="KHQR code"
@@ -378,11 +419,6 @@ export default function GroupCheckoutPage() {
                     <div className="rounded-xl border border-fox-border bg-fox-card p-4">
                       <div className="text-[10px] uppercase tracking-widest text-fox-muted mb-1">Amount due</div>
                       <div className="font-display text-3xl font-bold text-fox-primary">{format(order.amountUsd)}</div>
-                      {order.amountKhr && (
-                        <div className="text-sm text-fox-muted mt-0.5">
-                          ≈ {order.amountKhr.toLocaleString()} ៛
-                        </div>
-                      )}
                     </div>
 
                     {remainingMs !== null && (

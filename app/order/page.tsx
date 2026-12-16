@@ -6,16 +6,22 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GiftCodesCard from "@/components/GiftCodesCard";
 import Link from "next/link";
-import { Package, CheckCircle2, XCircle, Truck, CreditCard, Send, FileText, History, MessageCircle, PlayCircle, X } from "lucide-react";
-import { isQuickLoginGame } from "@/lib/utils";
+import { Package, CheckCircle2, XCircle, Truck, CreditCard, History, PlayCircle, X } from "lucide-react";
+import { isGiftcardGame, isQuickLoginGame } from "@/lib/utils";
+import { isNonCurrencyPackage } from "@/lib/productDisplay";
+import { usePublicSettings } from "@/components/PublicSettingsProvider";
+import { toTelegramUrlWithText } from "@/lib/telegramLink";
+import T from "@/components/LocalizedText";
 
 interface OrderInfo {
   orderNumber: string;
   status: string;
   gameName: string;
   gameSlug?: string;
+  currencyName?: string;
+  giftcardTutorialUrl?: string | null;
   productName: string;
-  items?: { name: string; amount: number; bonus: number; quantity: number; unitPriceUsd: number }[];
+  items?: { name: string; amount: number; bonus: number; supplierOfferId?: string | null; quantity: number; unitPriceUsd: number }[];
   playerUid: string;
   amountUsd: number;
   amountKhr?: number | null;
@@ -33,7 +39,8 @@ interface OrderInfo {
 
 const TIMELINE_STEPS = [
   { key: "PENDING", label: "Order Created", Icon: Package },
-  { key: "PAID", label: "Payment Received", Icon: CreditCard },
+  // PAID is retained internally, but is presented as Processing to the buyer.
+  { key: "PAID", label: "Processing", Icon: CreditCard },
   { key: "DELIVERED", label: "Delivered", Icon: Truck },
 ];
 
@@ -49,7 +56,8 @@ const STATUS_ORDER: Record<string, number> = {
 
 const STATUS_META: Record<string, { label: string; color: string; desc: string }> = {
   PENDING: { label: "Awaiting Payment", color: "text-yellow-400 border-yellow-400/40 bg-yellow-400/10", desc: "Waiting for your payment" },
-  PAID: { label: "Payment Received", color: "text-blue-400 border-blue-400/40 bg-blue-400/10", desc: "Processing your top-up" },
+  // PAID is an internal payment state; the customer-facing state is Processing.
+  PAID: { label: "Processing", color: "text-blue-400 border-blue-400/40 bg-blue-400/10", desc: "Processing your top-up" },
   PROCESSING: { label: "Processing", color: "text-blue-400 border-blue-400/40 bg-blue-400/10", desc: "Delivering credits to your account" },
   DELIVERED: { label: "Delivered", color: "text-green-400 border-green-400/40 bg-green-400/10", desc: "Credits sent to your account!" },
   FAILED: { label: "Failed", color: "text-red-400 border-red-400/40 bg-red-400/10", desc: "Something went wrong — contact support" },
@@ -59,10 +67,10 @@ const STATUS_META: Record<string, { label: string; color: string; desc: string }
 
 export default function OrderPage() {
   const searchParams = useSearchParams();
+  const { supportTelegram } = usePublicSettings();
   const [order, setOrder] = useState<OrderInfo | null>(null);
   const [loading, setLoading] = useState(false);
-  // Admin-managed "how to redeem" clip (Admin → Settings). Shown in a popup
-  // instead of the old Share-on-Telegram button on gift-card orders.
+  // Gift-card tutorial is configured per game in Admin → Games.
   const [redeemVideoUrl, setRedeemVideoUrl] = useState<string | null>(null);
   const [showRedeemVideo, setShowRedeemVideo] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -98,14 +106,9 @@ export default function OrderPage() {
 
   useEffect(() => stopPolling, [stopPolling]);
 
-  // Load the admin's "how to redeem" clip once. Public settings endpoint —
-  // no session needed, and a failure just leaves the button hidden.
   useEffect(() => {
-    fetch("/api/settings")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setRedeemVideoUrl(d?.redeemVideoUrl || null))
-      .catch(() => {});
-  }, []);
+    if (order?.giftcardTutorialUrl !== undefined) setRedeemVideoUrl(order.giftcardTutorialUrl || null);
+  }, [order?.giftcardTutorialUrl]);
 
   // Auto-lookup when returning from KHPay payment with ?number=RT-XXXX
   useEffect(() => {
@@ -138,6 +141,17 @@ export default function OrderPage() {
   const currentStep = order ? STATUS_ORDER[order.status] ?? -1 : -1;
   const isFailed = order ? currentStep === -1 : false;
   const isPolling = order ? !TERMINAL_STATUSES.has(order.status) : false;
+
+  const cartCurrencyTotal = order?.items && order.items.length > 0 && order.items.every((item) => !isNonCurrencyPackage(item))
+    ? order.items.reduce((sum, item) => sum + (Math.max(0, item.amount) + Math.max(0, item.bonus)) * item.quantity, 0)
+    : 0;
+
+  const adminTelegramUrl = order
+    ? toTelegramUrlWithText(
+        supportTelegram,
+        `Hello Admin, I need help with order ${order.orderNumber}.`,
+      )
+    : null;
 
   return (
     <>
@@ -267,26 +281,30 @@ export default function OrderPage() {
               <div className="flex justify-between">
                 <span className="text-fox-muted">Package</span>
                 <span className="font-medium">
-                  {order.items && order.items.length > 1
-                    ? order.gameSlug === "robux-giftcard"
-                      ? `${order.items.length} gift card packs`
-                      : `${order.items.reduce((sum, it) => sum + Math.max(0, it.amount) * it.quantity, 0).toLocaleString()} Robux`
+                  {order.items && order.items.length > 0
+                    ? `${order.items.reduce((sum, it) => sum + it.quantity, 0)} package${order.items.length > 1 ? "s" : ""}`
                     : order.productName}
                 </span>
               </div>
-              {order.items && order.items.length > 1 && (
-                <div className="flex justify-between">
-                  <span className="text-fox-muted">Breakdown</span>
-                  <span className="text-right text-xs text-fox-muted space-y-0.5">
-                    {order.items.map((it, i) => (
-                      <div key={i}>
-                        {order.gameSlug === "robux-giftcard"
-                          ? `${it.name}${it.quantity > 1 ? ` ×${it.quantity}` : ""}`
-                          : `${it.amount.toLocaleString()} Robux${it.quantity > 1 ? ` ×${it.quantity}` : ""}`}
-                      </div>
-                    ))}
-                  </span>
-                </div>
+              {order.items && order.items.length > 0 && (
+                <>
+                  <div className="flex justify-between">
+                    <span className="text-fox-muted">Breakdown</span>
+                    <span className="text-right text-xs text-fox-muted space-y-0.5">
+                      {order.items.map((it, i) => (
+                        <div key={i}>
+                          {it.name}{it.quantity > 1 ? ` ×${it.quantity}` : ""}
+                        </div>
+                      ))}
+                    </span>
+                  </div>
+                  {cartCurrencyTotal > 0 && (
+                    <div className="flex justify-between text-xs text-fox-muted">
+                      <span>Total {order.currencyName || "currency"}</span>
+                      <span className="font-semibold">{cartCurrencyTotal.toLocaleString()}</span>
+                    </div>
+                  )}
+                </>
               )}
               {order.gameSlug !== "robux-giftcard" && (
                 <div className="flex justify-between">
@@ -349,14 +367,14 @@ export default function OrderPage() {
               <div className="mx-5 sm:mx-6 mb-5 sm:mb-6 space-y-3">
                 <div className="rounded-lg border border-green-500/40 bg-green-500/10 p-4 text-sm text-green-300 flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 shrink-0" strokeWidth={2} />
-                  {order.gameSlug === "robux-giftcard"
+                  {isGiftcardGame({ slug: order.gameSlug || "" })
                     ? "Your gift card is ready! Your code is below."
                     : "Your credits have been delivered! Check your in-game account."}
                 </div>
                 {order.giftCodes && order.giftCodes.length > 0 && (
                   <GiftCodesCard groups={order.giftCodes} />
                 )}
-                {order.gameSlug === "robux-giftcard" ? (
+                {isGiftcardGame({ slug: order.gameSlug || "" }) ? (
                   // Gift cards need a code redeemed — point the buyer at the
                   // admin's how-to video instead of a share link.
                   <button
@@ -365,19 +383,9 @@ export default function OrderPage() {
                     className="flex items-center justify-center gap-2 w-full rounded-xl border border-fox-primary/40 bg-fox-primary/10 hover:bg-fox-primary/20 text-fox-primary py-3 text-sm font-semibold transition-colors"
                   >
                     <PlayCircle className="h-4 w-4" strokeWidth={2} />
-                    ចុចទីនេះដើម្បីមើលរបៀបប្រើកូដ
+                    <T en="Tap here to see how to redeem your code" km="ចុចទីនេះដើម្បីមើលរបៀបប្រើកូដ" />
                   </button>
-                ) : (
-                  <a
-                    href={`https://t.me/share/url?url=${encodeURIComponent(typeof window !== "undefined" ? window.location.href : "")}&text=${encodeURIComponent(`⚡ Just topped up ${order.productName} for ${order.gameName} on SHARUSTORE! Fast & easy 🔥`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full rounded-xl border border-[#229ED9]/40 bg-[#229ED9]/10 hover:bg-[#229ED9]/20 text-[#229ED9] py-3 text-sm font-medium transition-colors"
-                  >
-                    <Send className="h-4 w-4" strokeWidth={2} />
-                    Share on Telegram
-                  </a>
-                )}
+                ) : null}
               </div>
             )}
 
@@ -388,31 +396,34 @@ export default function OrderPage() {
                 return (
                   <div className="mx-5 sm:mx-6 mb-5 sm:mb-6 space-y-2">
                     <p className="text-sm text-fox-muted text-center">
-                      Last step: open live chat and send us a message so we can process your order right away.
+                      <T en="Send your order number to the Admin on Telegram so they can process it right away." km="សូមផ្ញើលេខការបញ្ជាទិញរបស់អ្នកទៅ Admin តាម Telegram ដើម្បីដំណើរការភ្លាមៗ។" />
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => window.dispatchEvent(new CustomEvent("sharustore:open-chat"))}
-                      className="flex items-center justify-center gap-2 w-full rounded-xl bg-fox-primary hover:brightness-110 text-black py-3.5 text-sm font-bold transition"
-                    >
-                      <MessageCircle className="h-4 w-4" strokeWidth={2} />
-                      Continue order in Live Chat
-                    </button>
+                    {adminTelegramUrl ? (
+                      <a
+                        href={adminTelegramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 w-full rounded-xl bg-fox-primary hover:brightness-110 text-black py-3.5 text-sm font-bold transition"
+                      >
+                        <T en="Continue with Admin" km="បន្តជាមួយ Admin" />
+                      </a>
+                    ) : (
+                      <p className="rounded-xl border border-yellow-400/40 bg-yellow-400/10 px-4 py-3 text-center text-sm text-yellow-200">
+                        <T en="Admin Telegram is currently unavailable. Please try again later." km="Admin Telegram មិនទាន់អាចប្រើបានទេ។ សូមព្យាយាមម្តងទៀតពេលក្រោយ។" />
+                      </p>
+                    )}
                   </div>
                 );
               })()}
 
-            {["PAID", "PROCESSING", "DELIVERED"].includes(order.status) && (
-              <div className="mx-5 sm:mx-6 mb-5 sm:mb-6">
-                <a
-                  href={`/api/orders/${encodeURIComponent(order.orderNumber)}/invoice`}
-                  className="flex items-center justify-center gap-2 w-full rounded-xl border border-fox-primary/40 bg-fox-primary/10 hover:bg-fox-primary/20 text-fox-primary py-3 text-sm font-medium transition-colors"
-                >
-                  <FileText className="h-4 w-4" strokeWidth={2} />
-                  Download Invoice (PDF)
-                </a>
-              </div>
-            )}
+            <div className="mx-5 sm:mx-6 mb-5 sm:mb-6">
+              <Link
+                href="/"
+                className="flex w-full items-center justify-center rounded-xl bg-fox-primary px-4 py-3.5 text-sm font-bold text-black transition hover:brightness-110"
+              >
+                <T en="Back" km="ត្រឡប់ក្រោយ" />
+              </Link>
+            </div>
           </div>
         )}
       </main>
@@ -435,7 +446,7 @@ export default function OrderPage() {
           />
           <div className="relative w-full max-w-2xl rounded-2xl border border-fox-border bg-fox-card shadow-2xl">
             <div className="flex items-center justify-between border-b border-fox-border px-5 py-3">
-              <h2 className="font-display font-bold">របៀបប្រើកូដ</h2>
+              <h2 className="font-display font-bold"><T en="How to redeem your code" km="របៀបប្រើកូដ" /></h2>
               <button
                 type="button"
                 onClick={() => setShowRedeemVideo(false)}
@@ -468,7 +479,7 @@ export default function OrderPage() {
                     />
                   )}
                   <p className="text-center text-[11px] text-fox-muted">
-                    ប្រសិនបើវីដេអូមិនដំណើរការ សូមអានការណែនាំខាងក្រោម។
+                    <T en="If the video doesn't play, read the steps below." km="ប្រសិនបើវីដេអូមិនដំណើរការ សូមអានការណែនាំខាងក្រោម។" />
                   </p>
                 </div>
               )}

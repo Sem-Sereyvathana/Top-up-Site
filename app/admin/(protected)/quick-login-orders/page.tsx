@@ -10,16 +10,8 @@ import OrderTelegramButton from "@/components/admin/OrderTelegramButton";
 // actually confirmed by the payment provider. Uses ?quickLoginOnly=1 on
 // /api/admin/orders.
 
-const STATUSES = ["ALL", "PENDING", "PAID", "PROCESSING", "DELIVERED", "FAILED", "REFUNDED", "CANCELLED"];
-
 const PILL_COLORS: Record<string, string> = {
-  PENDING: "bg-yellow-400/10 text-yellow-400 border-yellow-400/30",
   PAID: "bg-blue-400/10 text-blue-400 border-blue-400/30",
-  PROCESSING: "bg-blue-400/10 text-blue-400 border-blue-400/30",
-  DELIVERED: "bg-green-400/10 text-green-400 border-green-400/30",
-  FAILED: "bg-red-400/10 text-red-400 border-red-400/30",
-  REFUNDED: "bg-fox-muted/10 text-fox-muted border-fox-border",
-  CANCELLED: "bg-fox-muted/10 text-fox-muted border-fox-border",
 };
 
 const PAID_STATUSES = new Set(["PAID", "PROCESSING", "DELIVERED"]);
@@ -53,8 +45,6 @@ function packageLabel(o: any): string {
 
 export default function QuickLoginOrdersPage() {
   const [orders, setOrders] = useState<any[]>([]);
-  const [status, setStatus] = useState("PAID"); // default to what actually needs action
-  const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -62,8 +52,7 @@ export default function QuickLoginOrdersPage() {
 
   async function load() {
     setLoading(true);
-    const params = new URLSearchParams({ status, page: String(page), quickLoginOnly: "1" });
-    if (q) params.set("q", q);
+    const params = new URLSearchParams({ status: "PAID", page: String(page), quickLoginOnly: "1" });
     const res = await fetch(`/api/admin/orders?${params}`);
     const data = await res.json();
     setOrders(data.orders ?? []);
@@ -74,7 +63,7 @@ export default function QuickLoginOrdersPage() {
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status, page]);
+  }, [page]);
 
   async function setOrderStatus(orderNumber: string, newStatus: string) {
     setUpdatingId(orderNumber);
@@ -100,52 +89,13 @@ export default function QuickLoginOrdersPage() {
         </div>
       </div>
 
-      {status !== "PAID" && (
-        <button
-          onClick={() => { setStatus("PAID"); setPage(1); }}
-          className="mt-4 mb-6 flex w-full items-center justify-between rounded-2xl border border-fox-primary/50 bg-fox-primary/10 px-5 py-4 text-left transition-colors hover:bg-fox-primary/20"
-        >
-          <div className="flex items-center gap-3">
-            <span className="relative flex h-3 w-3">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-fox-primary opacity-75" />
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-fox-primary" />
-            </span>
-            <div className="font-display text-base font-bold text-fox-text">
-              View paid orders waiting for you
-            </div>
-          </div>
-          <span className="text-fox-primary">→</span>
-        </button>
-      )}
-
-      <div className="card p-4 mb-6 mt-4 flex flex-wrap gap-3">
-        <div className="flex gap-1 flex-wrap">
-          {STATUSES.map((s) => (
-            <button
-              key={s}
-              onClick={() => { setStatus(s); setPage(1); }}
-              className={`px-3 py-1.5 text-xs rounded-lg font-semibold transition-colors ${
-                status === s ? "bg-fox-primary text-black" : "bg-fox-surface text-fox-muted hover:text-fox-text"
-              }`}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-
-        <form
-          className="flex gap-2 flex-1 min-w-[300px]"
-          onSubmit={(e) => { e.preventDefault(); setPage(1); load(); }}
-        >
-          <input
-            type="text"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search order # or Roblox username"
-            className="input text-sm flex-1"
-          />
-          <button type="submit" className="btn-ghost text-sm px-4 py-2">Search</button>
-        </form>
+      <div className="card p-4 mb-6 mt-4">
+        <span className="rounded-lg bg-fox-primary px-3 py-1.5 text-xs font-semibold text-black">
+          PROCESSING
+        </span>
+        <span className="ml-3 text-sm text-fox-muted">
+          Paid Quick Login orders waiting for manual delivery
+        </span>
       </div>
 
       <div className="card overflow-hidden">
@@ -202,7 +152,7 @@ export default function QuickLoginOrdersPage() {
                     </td>
                     <td className="px-5 py-3">
                       <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${PILL_COLORS[o.status]}`}>
-                        {o.status}
+                        {o.status === "PAID" ? "PROCESSING" : o.status}
                       </span>
                     </td>
                     <td className="px-5 py-3 text-fox-muted text-xs">{new Date(o.createdAt).toLocaleString()}</td>
@@ -219,11 +169,11 @@ export default function QuickLoginOrdersPage() {
                         )}
                         {o.status === "PAID" && (
                           <button
-                            onClick={() => setOrderStatus(o.orderNumber, "PROCESSING")}
+                            onClick={() => setOrderStatus(o.orderNumber, "REFUNDED")}
                             disabled={updatingId === o.orderNumber}
-                            className="rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-3 py-1.5 text-xs font-semibold text-yellow-300 transition-colors hover:bg-yellow-500/20 disabled:opacity-50"
+                            className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-300 transition-colors hover:bg-red-500/20 disabled:opacity-50"
                           >
-                            Processing
+                            Refund
                           </button>
                         )}
                         <Link

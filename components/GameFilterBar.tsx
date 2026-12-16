@@ -2,27 +2,33 @@
 
 import GameCard from "@/components/GameCard";
 import TrendingGameCard from "@/components/TrendingGameCard";
+import { useLocalizedText } from "./LanguageProvider";
 
 interface GameForFilter {
   id: string;
   slug: string;
   name: string;
-  groupName?: string | null;
   publisher: string | null;
   currencyName: string;
   imageUrl: string;
   featured: boolean;
   active: boolean;
+  hasServer: boolean;
 }
 
-// Home-page game grid.
-//
-// The old category pills ("ALL GAMES", per-group tabs) and the inline search
-// box were removed: search now lives in the header and opens its own results
-// page, and the grid no longer needs filtering. Games you mark "featured"
-// (the HOT flag in Admin → Games) are pulled out into a highlighted
-// "Trending Game" row above the main grid.
+function categoryFor(game: GameForFilter): "MLBB" | "Free Fire" | "Valorant" | "Others" {
+  const slug = game.slug.toLowerCase();
+  const name = game.name.toLowerCase();
+  if (slug.startsWith("mobile-legends") || slug === "full-ticket" || name.includes("mobile legends")) return "MLBB";
+  if (slug.startsWith("free-fire") || name.includes("free fire")) return "Free Fire";
+  if (slug.startsWith("valorant") || name.includes("valorant")) return "Valorant";
+  return "Others";
+}
+
+const CATEGORY_ORDER: Array<"MLBB" | "Free Fire" | "Valorant" | "Others"> = ["Others", "MLBB", "Free Fire", "Valorant"];
+
 export default function GameFilterBar({ games }: { games: GameForFilter[] }) {
+  const text = useLocalizedText();
   const trending = games.filter((g) => g.featured).slice(0, 12);
 
   return (
@@ -31,9 +37,9 @@ export default function GameFilterBar({ games }: { games: GameForFilter[] }) {
         <div className="mb-8">
           <div className="mb-3 flex items-center gap-2">
             <span className="text-fox-gold" aria-hidden>★</span>
-            <h2 className="font-display text-base font-bold sm:text-lg">Trending Game</h2>
+            <h2 className="font-display text-base font-bold sm:text-lg">{text("Trending", "កំពុងពេញនិយម")}</h2>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
             {trending.map((game, i) => (
               <div key={game.id} className="fade-up" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
                 <TrendingGameCard
@@ -41,6 +47,7 @@ export default function GameFilterBar({ games }: { games: GameForFilter[] }) {
                   name={game.name}
                   imageUrl={game.imageUrl}
                   active={game.active}
+                  priority={i < 4}
                 />
               </div>
             ))}
@@ -48,30 +55,47 @@ export default function GameFilterBar({ games }: { games: GameForFilter[] }) {
         </div>
       )}
 
-      <div className="mb-3 flex items-center gap-2">
-        <span className="text-fox-primary" aria-hidden>🎮</span>
-        <h2 className="font-display text-base font-bold sm:text-lg">All Games</h2>
-      </div>
+      <div className="space-y-10">
+        {CATEGORY_ORDER.map((category) => {
+          const categoryGames = games.filter((game) => categoryFor(game) === category && !game.featured && (category === "MLBB" || !game.hasServer));
+          if (categoryGames.length === 0) return null;
+          return (
+            <section key={category}>
+              <div className="mb-3 flex items-center gap-2">
+                <span className="text-fox-primary" aria-hidden>🎮</span>
+                <h2 className="font-display text-base font-bold sm:text-lg">{text(category, category === "MLBB" ? "MLBB" : category === "Free Fire" ? "Free Fire" : category === "Valorant" ? "Valorant" : "ផ្សេងៗ")}</h2>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+                {categoryGames.map((game, i) => (
+                  <div key={game.id} className="fade-up" style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
+                    <GameCard slug={game.slug} name={game.name} publisher={game.publisher} currencyName={game.currencyName} imageUrl={game.imageUrl} featured={game.featured} active={game.active} priority={i < 4} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+        })}
 
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-        {games.map((game, i) => (
-          <div key={game.id} className="fade-up" style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
-            <GameCard
-              slug={game.slug}
-              name={game.name}
-              publisher={game.publisher}
-              currencyName={game.currencyName}
-              imageUrl={game.imageUrl}
-              featured={game.featured}
-              active={game.active}
-            />
-          </div>
-        ))}
+        {games.filter((game) => !game.featured && game.hasServer && categoryFor(game) !== "MLBB").length > 0 && (
+          <section>
+            <div className="mb-3 flex items-center gap-2">
+              <span className="text-fox-primary" aria-hidden>🌐</span>
+              <h2 className="font-display text-base font-bold sm:text-lg">{text("Games with Servers", "ហ្គេមដែលមាន Server")}</h2>
+            </div>
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+              {games.filter((game) => !game.featured && game.hasServer && categoryFor(game) !== "MLBB").map((game, i) => (
+                <div key={game.id} className="fade-up" style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
+                  <GameCard slug={game.slug} name={game.name} publisher={game.publisher} currencyName={game.currencyName} imageUrl={game.imageUrl} featured={game.featured} active={game.active} priority={i < 4} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {games.length === 0 && (
         <div className="text-center py-16 text-fox-muted">
-          <p>No games available yet.</p>
+          <p>{text("No games available yet.", "មិនទាន់មានហ្គេមទេ។")}</p>
         </div>
       )}
     </div>

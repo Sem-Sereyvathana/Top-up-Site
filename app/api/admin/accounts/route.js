@@ -16,13 +16,12 @@ const accountSchema = z.object({
   imageUrl: z.string().optional().nullable(),
   priceUsd: z.number().positive(),
   sold: z.boolean().default(false),
-  // Every account is a stock pool now (manual delivery was removed), so a new
-  // listing always starts MULTI and DIRECT.
-  stockMode: z.enum(["UNIQUE", "MULTI"]).default("MULTI"),
-  stock: z.number().int().min(0).default(1),
+  // All new listings use the auto-delivered stock pool.
+  stockMode: z.literal("MULTI").default("MULTI"),
+  stock: z.number().int().min(0).default(0),
   active: z.boolean().default(true),
   sortOrder: z.number().int().default(0),
-  deliveryMode: z.enum(["DIRECT"]).default("DIRECT"),
+  deliveryMode: z.literal("DIRECT").default("DIRECT"),
   // Admin-only login handover, only ever sent back to a buyer once their
   // order is PAID and this account's deliveryMode = "DIRECT". Only used for
   // stockMode = "UNIQUE" — "MULTI" + "DIRECT" accounts are stocked one login

@@ -1,5 +1,6 @@
 import { prisma } from "./prisma";
 import { isFazerConfigured, partsFor, readOffers, type FzOfferInfo } from "./fazercards";
+import { isManualTopupGame } from "./utils";
 import { decidePack } from "./packRule";
 import { notifyTelegram, escapeHtml } from "./telegram";
 import { syncSupplierOrder } from "./fulfillment";
@@ -20,6 +21,10 @@ import { syncSupplierOrder } from "./fulfillment";
 // Not re-checked at payment time on purpose: a customer who is already paying
 // when the cost jumps still gets served (a small, accepted loss).
 
+// Gift cards keep the original safety rule: they close when the live cost no
+// longer leaves the minimum profit. Normal top-ups instead reprice to preserve
+// their locked per-product margin. Manual Robux products are never watched.
+
 export interface WatchSummary {
   checked: number;
   closed: string[];
@@ -34,7 +39,7 @@ export async function runFazerWatch(): Promise<WatchSummary> {
 
   const products = await prisma.product.findMany({
     where: { active: true, supplierOfferId: { not: null }, game: { active: true, supplierSlug: { not: null } } },
-    include: { game: { select: { name: true, supplierSlug: true } } },
+    include: { game: { select: { name: true, slug: true, supplierSlug: true } } },
   });
 
   // One FazerCards read per category (and kind), not per pack.
@@ -75,12 +80,53 @@ export async function runFazerWatch(): Promise<WatchSummary> {
 
     const decision = decidePack(p.priceUsd, costs);
     const label = `${p.game.name} — ${p.name}`;
-    if (!decision.open && p.stock !== 0) {
-      await prisma.product.update({ where: { id: p.id }, data: { stock: 0 } });
-      summary.closed.push(`${label}: ${decision.why}`);
-    } else if (decision.open && p.stock === 0) {
+    const isGiftcard = parts.every((part) => part.kind === "giftcard");
+    const knownCost = costs.every(Boolean)
+      ? costs.reduce((sum, cost) => sum + (cost?.cost ?? 0), 0)
+      : null;
+
+    // Gift cards retain the old close/reopen rule. Normal top-ups are repriced
+    // instead, preserving the gross margin captured on their first watch.
+    if (isGiftcard) {
+      if (!decision.open && p.stock !== 0) {
+        await prisma.product.update({ where: { id: p.id }, data: { stock: 0 } });
+        summary.closed.push(`${label}: ${decision.why}`);
+      } else if (decision.open && p.stock === 0) {
+        await prisma.product.update({ where: { id: p.id }, data: { stock: null } });
+        summary.reopened.push(label);
+      }
+      continue;
+    }
+
+    if (!decision.open) {
+      // Supplier stock is still a delivery constraint, but a price/margin
+      // failure must not close a normal top-up.
+      const supplierOut = costs.some((cost) => cost && cost.stock !== null && cost.stock <= 0);
+      if (supplierOut && p.stock !== 0) {
+        await prisma.product.update({ where: { id: p.id }, data: { stock: 0 } });
+        summary.closed.push(`${label}: out of stock at FazerCards`);
+      } else if (supplierOut && p.stock === 0) {
+        await prisma.product.update({ where: { id: p.id }, data: { stock: null } });
+        summary.reopened.push(label);
+      }
+      continue;
+    }
+
+    if (p.stock === 0) {
       await prisma.product.update({ where: { id: p.id }, data: { stock: null } });
       summary.reopened.push(label);
+    }
+
+    if (knownCost === null || knownCost <= 0 || isManualTopupGame({ slug: p.game.slug })) continue;
+    const lockedMargin = p.lockedMarginPct ?? Math.max(0, Math.min(0.99, (p.priceUsd - (p.costUsd ?? knownCost)) / Math.max(p.priceUsd, 0.01)));
+    const targetPrice = Math.ceil((knownCost / (1 - lockedMargin)) * 100) / 100;
+    const data: { costUsd: number; lockedMarginPct?: number; priceUsd?: number } = {
+      costUsd: knownCost,
+      ...(p.lockedMarginPct === null ? { lockedMarginPct: lockedMargin } : {}),
+    };
+    if (Math.abs(targetPrice - p.priceUsd) >= 0.005) data.priceUsd = targetPrice;
+    if (data.priceUsd !== undefined || data.lockedMarginPct !== undefined || Math.abs((p.costUsd ?? 0) - knownCost) >= 0.000001) {
+      await prisma.product.update({ where: { id: p.id }, data });
     }
   }
 

@@ -1,33 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import {
-  DEFAULT_SITE_NAME,
-  DEFAULT_SUPPORT_TELEGRAM,
-  splitBrandName,
-} from "@/lib/siteBrand";
+import { DEFAULT_SUPPORT_TELEGRAM, splitBrandName } from "@/lib/siteBrand";
 import { toTelegramUrl } from "@/lib/telegramLink";
+import { usePublicSettings } from "./PublicSettingsProvider";
+
+import { useLocalizedText } from "./LanguageProvider";
 
 export default function Footer() {
   // Admin-configured brand (Settings) — same source as the header.
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [siteName, setSiteName] = useState<string>(DEFAULT_SITE_NAME);
-  const [telegram, setTelegram] = useState<string>(DEFAULT_SUPPORT_TELEGRAM);
-
-  useEffect(() => {
-    fetch("/api/settings")
-      .then((r) => r.json())
-      .then((data) => {
-        setLogoUrl(data?.logoUrl || null);
-        if (data?.siteName) setSiteName(data.siteName);
-        if (data?.supportTelegram) setTelegram(data.supportTelegram);
-      })
-      .catch(() => {});
-  }, []);
+  const { logoUrl, siteName, supportTelegram: configuredTelegram } = usePublicSettings();
+  const telegram = configuredTelegram || DEFAULT_SUPPORT_TELEGRAM;
 
   const [brandMain, brandAccent] = splitBrandName(siteName);
   const telegramUrl = toTelegramUrl(telegram);
+  const text = useLocalizedText();
 
   return (
     <footer className="mt-auto hidden md:block border-t border-fox-border/60 bg-fox-bg/80 text-fox-muted text-xs">
@@ -57,18 +44,18 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-fox-muted leading-relaxed">
-              Cambodia&apos;s fastest game top-up. Instant delivery, secure payment.
+              {text("Cambodia's fastest game top-up. Instant delivery, secure payment.", "សេវា game top-up លឿនបំផុតនៅកម្ពុជា។ ដឹកជញ្ជូនភ្លាមៗ និងការទូទាត់មានសុវត្ថិភាព។")}
             </p>
           </div>
 
           {/* Support Column */}
           <div>
             <h4 className="font-display text-xs font-bold uppercase tracking-wider text-fox-text mb-3">
-              Support
+              {text("Support", "ជំនួយ")}
             </h4>
             <ul className="space-y-2">
               <li>
-                Telegram:{" "}
+                {text("Telegram", "Telegram")}: {" "}
                 {telegramUrl ? (
                   <a
                     href={telegramUrl}
@@ -82,7 +69,7 @@ export default function Footer() {
                   telegram
                 )}
               </li>
-              <li>24/7 Service</li>
+              <li>{text("24/7 Service", "សេវាកម្ម 24/7")}</li>
             </ul>
           </div>
 

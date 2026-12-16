@@ -9,7 +9,8 @@ export type GameIdKey =
   | "mobile-legends"
   | "free-fire"
   | "pubg-mobile"
-  | "magic-chess";
+  | "magic-chess"
+  | "genshin-impact";
 
 export interface GameIdConfig {
   key: GameIdKey;
@@ -20,6 +21,7 @@ export interface GameIdConfig {
   /** Label / placeholder of that second box (each game names it differently). */
   serverLabel?: string;
   serverPlaceholder?: string;
+  serverOptions?: Array<{ label: string; value: string }>;
 }
 
 export const GAME_ID_CONFIGS: GameIdConfig[] = [
@@ -30,6 +32,9 @@ export const GAME_ID_CONFIGS: GameIdConfig[] = [
   // These are checked through the FazerCards supplier (lib/idCheckProvider.ts).
   { key: "pubg-mobile", match: /^pubg(-|$)/, needsServer: false },
   { key: "magic-chess", match: /^magic-chess(-|$)/, needsServer: true, serverLabel: "Server ID", serverPlaceholder: "1234" },
+  { key: "genshin-impact", match: /^genshin-impact(-|$)/, needsServer: false, serverLabel: "Server", serverPlaceholder: "Asia", serverOptions: [
+    { label: "Asia", value: "asia" },
+  ] },
 ];
 
 /** null → no lookup is set up for this game yet. */

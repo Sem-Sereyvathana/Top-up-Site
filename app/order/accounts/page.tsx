@@ -269,7 +269,7 @@ export default function AccountsOrderTrackerPage() {
           {(order.status === "PAID" || order.status === "DELIVERED") &&
             order.items.every((it: any) => !it.hasCredentials) && (
               <div className="rounded-lg border border-blue-400/40 bg-blue-400/10 p-4 text-sm text-blue-300">
-                Payment received — we&apos;re preparing your login details now. Contact support on Telegram
+                Processing — we&apos;re preparing your login details now. Contact support on Telegram
                 if they don&apos;t appear.
               </div>
             )}

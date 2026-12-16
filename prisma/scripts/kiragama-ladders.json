@@ -1,0 +1,1057 @@
+﻿{
+    "free-fire-taiwan":  [
+                             {
+                                 "units":  2180,
+                                 "label":  "diamonds",
+                                 "price":  18.95
+                             },
+                             {
+                                 "units":  1060,
+                                 "label":  "diamonds",
+                                 "price":  8.89
+                             },
+                             {
+                                 "units":  3800,
+                                 "label":  "diamonds",
+                                 "price":  32.58
+                             },
+                             {
+                                 "units":  9800,
+                                 "label":  "diamonds",
+                                 "price":  80
+                             },
+                             {
+                                 "units":  5600,
+                                 "label":  "diamonds",
+                                 "price":  47
+                             },
+                             {
+                                 "units":  170,
+                                 "label":  "diamonds",
+                                 "price":  1.69
+                             },
+                             {
+                                 "units":  100,
+                                 "label":  "diamonds",
+                                 "price":  1
+                             },
+                             {
+                                 "units":  350,
+                                 "label":  "diamonds",
+                                 "price":  3.29
+                             },
+                             {
+                                 "units":  920,
+                                 "label":  "diamonds",
+                                 "price":  7.89
+                             },
+                             {
+                                 "units":  520,
+                                 "label":  "diamonds",
+                                 "price":  4.86
+                             }
+                         ],
+    "league-of-legends-kh":  [
+                                 {
+                                     "units":  4500,
+                                     "label":  "rp",
+                                     "price":  35.05
+                                 },
+                                 {
+                                     "units":  6500,
+                                     "label":  "rp",
+                                     "price":  49.5
+                                 },
+                                 {
+                                     "units":  13500,
+                                     "label":  "rp",
+                                     "price":  97.8
+                                 },
+                                 {
+                                     "units":  575,
+                                     "label":  "rp",
+                                     "price":  4.9
+                                 },
+                                 {
+                                     "units":  1380,
+                                     "label":  "rp",
+                                     "price":  11.5
+                                 },
+                                 {
+                                     "units":  2800,
+                                     "label":  "rp",
+                                     "price":  21.7
+                                 }
+                             ],
+    "8-ball-pool":  [
+                        {
+                            "units":  110,
+                            "label":  "cash",
+                            "price":  7.79
+                        },
+                        {
+                            "units":  50,
+                            "label":  "cash",
+                            "price":  3.85
+                        },
+                        {
+                            "units":  250,
+                            "label":  "cash",
+                            "price":  15.89
+                        },
+                        {
+                            "units":  52000,
+                            "label":  "coin",
+                            "price":  3.9
+                        },
+                        {
+                            "units":  20000,
+                            "label":  "coin",
+                            "price":  1.7
+                        },
+                        {
+                            "units":  256000,
+                            "label":  "coin",
+                            "price":  15.9
+                        },
+                        {
+                            "units":  112000,
+                            "label":  "coin",
+                            "price":  7.85
+                        },
+                        {
+                            "units":  5,
+                            "label":  "scratchers",
+                            "price":  1.25
+                        },
+                        {
+                            "units":  20,
+                            "label":  "cash",
+                            "price":  1.7
+                        },
+                        {
+                            "units":  15,
+                            "label":  "scratchers",
+                            "price":  3.85
+                        }
+                    ],
+    "free-fire-id":  [
+                         {
+                             "units":  2180,
+                             "label":  "diamonds",
+                             "price":  16.89
+                         },
+                         {
+                             "units":  1450,
+                             "label":  "diamonds",
+                             "price":  10.69
+                         },
+                         {
+                             "units":  7290,
+                             "label":  "diamonds",
+                             "price":  55.05
+                         },
+                         {
+                             "units":  3640,
+                             "label":  "diamonds",
+                             "price":  27.46
+                         },
+                         {
+                             "units":  140,
+                             "label":  "diamonds",
+                             "price":  1.09
+                         },
+                         {
+                             "units":  50,
+                             "label":  "diamonds",
+                             "price":  0.48
+                         },
+                         {
+                             "units":  720,
+                             "label":  "diamonds",
+                             "price":  5.5
+                         },
+                         {
+                             "units":  355,
+                             "label":  "diamonds",
+                             "price":  2.75
+                         }
+                     ],
+    "genshin-impact-global":  [
+                                  {
+                                      "units":  2240,
+                                      "label":  "crystal",
+                                      "price":  34.5
+                                  },
+                                  {
+                                      "units":  3880,
+                                      "label":  "crystal",
+                                      "price":  55.9
+                                  },
+                                  {
+                                      "units":  8080,
+                                      "label":  "crystal",
+                                      "price":  110
+                                  },
+                                  {
+                                      "units":  60,
+                                      "label":  "crystal",
+                                      "price":  1.1
+                                  },
+                                  {
+                                      "units":  300,
+                                      "label":  "crystal",
+                                      "price":  5.5
+                                  },
+                                  {
+                                      "units":  1090,
+                                      "label":  "crystal",
+                                      "price":  17
+                                  }
+                              ],
+    "valorant-id":  [
+                        {
+                            "units":  3650,
+                            "label":  "vp",
+                            "price":  22.5
+                        },
+                        {
+                            "units":  5350,
+                            "label":  "vp",
+                            "price":  32.1
+                        },
+                        {
+                            "units":  11000,
+                            "label":  "vp",
+                            "price":  62.1
+                        },
+                        {
+                            "units":  475,
+                            "label":  "vp",
+                            "price":  3.7
+                        },
+                        {
+                            "units":  1000,
+                            "label":  "vp",
+                            "price":  6.5
+                        },
+                        {
+                            "units":  2050,
+                            "label":  "vp",
+                            "price":  13.2
+                        }
+                    ],
+    "mobile-legends-philippines":  [
+                                       {
+                                           "units":  570,
+                                           "label":  "diamond",
+                                           "price":  9.14
+                                       },
+                                       {
+                                           "units":  336,
+                                           "label":  "diamond",
+                                           "price":  5.47
+                                       },
+                                       {
+                                           "units":  1163,
+                                           "label":  "diamond",
+                                           "price":  18.1
+                                       },
+                                       {
+                                           "units":  6042,
+                                           "label":  "diamond",
+                                           "price":  89.95
+                                       },
+                                       {
+                                           "units":  2398,
+                                           "label":  "diamond",
+                                           "price":  35.97
+                                       },
+                                       {
+                                           "units":  22,
+                                           "label":  "diamonds",
+                                           "price":  0.47
+                                       },
+                                       {
+                                           "units":  11,
+                                           "label":  "diamonds",
+                                           "price":  0.25
+                                       },
+                                       {
+                                           "units":  56,
+                                           "label":  "diamonds",
+                                           "price":  1
+                                       },
+                                       {
+                                           "units":  223,
+                                           "label":  "diamond",
+                                           "price":  3.68
+                                       },
+                                       {
+                                           "units":  112,
+                                           "label":  "diamond",
+                                           "price":  1.95
+                                       }
+                                   ],
+    "delta-force":  [
+                        {
+                            "units":  1480,
+                            "label":  "coin",
+                            "price":  16.1
+                        },
+                        {
+                            "units":  750,
+                            "label":  "coin",
+                            "price":  8.05
+                        },
+                        {
+                            "units":  1980,
+                            "label":  "coin",
+                            "price":  20.1
+                        },
+                        {
+                            "units":  8100,
+                            "label":  "coin",
+                            "price":  81.5
+                        },
+                        {
+                            "units":  3950,
+                            "label":  "coin",
+                            "price":  42.1
+                        },
+                        {
+                            "units":  30,
+                            "label":  "coin",
+                            "price":  0.45
+                        },
+                        {
+                            "units":  18,
+                            "label":  "coin",
+                            "price":  0.29
+                        },
+                        {
+                            "units":  60,
+                            "label":  "coin",
+                            "price":  0.85
+                        },
+                        {
+                            "units":  460,
+                            "label":  "coin",
+                            "price":  5.85
+                        },
+                        {
+                            "units":  320,
+                            "label":  "coin",
+                            "price":  4.15
+                        }
+                    ],
+    "free-fire-vietnam":  [
+                              {
+                                  "units":  1132,
+                                  "label":  "diamond",
+                                  "price":  8.42
+                              },
+                              {
+                                  "units":  2830,
+                                  "label":  "diamond",
+                                  "price":  20.11
+                              },
+                              {
+                                  "units":  566,
+                                  "label":  "diamond",
+                                  "price":  4.54
+                              },
+                              {
+                                  "units":  113,
+                                  "label":  "diamond",
+                                  "price":  1.43
+                              },
+                              {
+                                  "units":  283,
+                                  "label":  "diamond",
+                                  "price":  2.59
+                              }
+                          ],
+    "magic-chess-go-go-global":  [
+                                     {
+                                         "units":  2195,
+                                         "label":  "diamonds",
+                                         "price":  30.5
+                                     },
+                                     {
+                                         "units":  1825,
+                                         "label":  "diamonds",
+                                         "price":  24.7
+                                     },
+                                     {
+                                         "units":  1346,
+                                         "label":  "diamonds",
+                                         "price":  18.89
+                                     },
+                                     {
+                                         "units":  9288,
+                                         "label":  "diamonds",
+                                         "price":  121
+                                     },
+                                     {
+                                         "units":  5532,
+                                         "label":  "diamonds",
+                                         "price":  72.58
+                                     },
+                                     {
+                                         "units":  3688,
+                                         "label":  "diamonds",
+                                         "price":  49.89
+                                     },
+                                     {
+                                         "units":  257,
+                                         "label":  "diamonds",
+                                         "price":  3.65
+                                     },
+                                     {
+                                         "units":  172,
+                                         "label":  "diamonds",
+                                         "price":  2.49
+                                     },
+                                     {
+                                         "units":  86,
+                                         "label":  "diamonds",
+                                         "price":  1.29
+                                     },
+                                     {
+                                         "units":  706,
+                                         "label":  "diamonds",
+                                         "price":  9.65
+                                     },
+                                     {
+                                         "units":  516,
+                                         "label":  "diamonds",
+                                         "price":  7.18
+                                     },
+                                     {
+                                         "units":  344,
+                                         "label":  "diamonds",
+                                         "price":  4.89
+                                     }
+                                 ],
+    "sausage-man":  [
+                        {
+                            "units":  2118,
+                            "label":  "candy",
+                            "price":  11.25
+                        },
+                        {
+                            "units":  1378,
+                            "label":  "candy",
+                            "price":  7.51
+                        },
+                        {
+                            "units":  7108,
+                            "label":  "candy",
+                            "price":  38.9
+                        },
+                        {
+                            "units":  3548,
+                            "label":  "candy",
+                            "price":  19.01
+                        },
+                        {
+                            "units":  106,
+                            "label":  "candy",
+                            "price":  1.45
+                        },
+                        {
+                            "units":  61,
+                            "label":  "candy",
+                            "price":  0.85
+                        },
+                        {
+                            "units":  686,
+                            "label":  "candy",
+                            "price":  4.34
+                        },
+                        {
+                            "units":  318,
+                            "label":  "candy",
+                            "price":  2.35
+                        }
+                    ],
+    "zepeto":  [
+                   {
+                       "units":  21000,
+                       "label":  "coin",
+                       "price":  3.9
+                   },
+                   {
+                       "units":  10200,
+                       "label":  "coin",
+                       "price":  2.05
+                   },
+                   {
+                       "units":  4680,
+                       "label":  "coin",
+                       "price":  1.05
+                   },
+                   {
+                       "units":  234000,
+                       "label":  "coin",
+                       "price":  39.5
+                   },
+                   {
+                       "units":  62800,
+                       "label":  "coin",
+                       "price":  11.29
+                   },
+                   {
+                       "units":  38900,
+                       "label":  "coin",
+                       "price":  6.95
+                   },
+                   {
+                       "units":  770,
+                       "label":  "zem",
+                       "price":  45.2
+                   },
+                   {
+                       "units":  29,
+                       "label":  "zem",
+                       "price":  2.05
+                   },
+                   {
+                       "units":  14,
+                       "label":  "zem",
+                       "price":  1.1
+                   },
+                   {
+                       "units":  7,
+                       "label":  "zem",
+                       "price":  0.59
+                   },
+                   {
+                       "units":  196,
+                       "label":  "zem",
+                       "price":  12.95
+                   },
+                   {
+                       "units":  125,
+                       "label":  "zem",
+                       "price":  8.19
+                   },
+                   {
+                       "units":  60,
+                       "label":  "zem",
+                       "price":  4.95
+                   }
+               ],
+    "valorant-kh":  [
+                        {
+                            "units":  3650,
+                            "label":  "vp",
+                            "price":  33.95
+                        },
+                        {
+                            "units":  5350,
+                            "label":  "vp",
+                            "price":  48.95
+                        },
+                        {
+                            "units":  11000,
+                            "label":  "vp",
+                            "price":  96.6
+                        },
+                        {
+                            "units":  475,
+                            "label":  "vp",
+                            "price":  4.95
+                        },
+                        {
+                            "units":  1000,
+                            "label":  "vp",
+                            "price":  9.85
+                        },
+                        {
+                            "units":  2050,
+                            "label":  "vp",
+                            "price":  19.3
+                        }
+                    ],
+    "pubg-mobile-auto":  [
+                             {
+                                 "units":  325,
+                                 "label":  "wow coin",
+                                 "price":  4.7
+                             },
+                             {
+                                 "units":  60,
+                                 "label":  "wow coin",
+                                 "price":  1
+                             },
+                             {
+                                 "units":  8100,
+                                 "label":  "uc",
+                                 "price":  92.65
+                             },
+                             {
+                                 "units":  8100,
+                                 "label":  "wow coin",
+                                 "price":  95.1
+                             },
+                             {
+                                 "units":  1800,
+                                 "label":  "wow coin",
+                                 "price":  23.3
+                             },
+                             {
+                                 "units":  660,
+                                 "label":  "wow coin",
+                                 "price":  9.4
+                             },
+                             {
+                                 "units":  3850,
+                                 "label":  "uc",
+                                 "price":  47
+                             },
+                             {
+                                 "units":  660,
+                                 "label":  "uc",
+                                 "price":  9.4
+                             },
+                             {
+                                 "units":  325,
+                                 "label":  "uc",
+                                 "price":  4.7
+                             },
+                             {
+                                 "units":  60,
+                                 "label":  "uc",
+                                 "price":  1
+                             },
+                             {
+                                 "units":  1800,
+                                 "label":  "uc",
+                                 "price":  23.05
+                             },
+                             {
+                                 "units":  1320,
+                                 "label":  "uc",
+                                 "price":  18.4
+                             },
+                             {
+                                 "units":  985,
+                                 "label":  "uc",
+                                 "price":  13.9
+                             }
+                         ],
+    "mobile-legends-singapore":  [
+                                     {
+                                         "units":  502,
+                                         "label":  "diamond",
+                                         "price":  8.29
+                                     },
+                                     {
+                                         "units":  355,
+                                         "label":  "diamond",
+                                         "price":  6.08
+                                     },
+                                     {
+                                         "units":  7502,
+                                         "label":  "diamond",
+                                         "price":  115.7
+                                     },
+                                     {
+                                         "units":  1470,
+                                         "label":  "diamond",
+                                         "price":  23.25
+                                     },
+                                     {
+                                         "units":  42,
+                                         "label":  "diamond",
+                                         "price":  0.85
+                                     },
+                                     {
+                                         "units":  14,
+                                         "label":  "diamond",
+                                         "price":  0.39
+                                     },
+                                     {
+                                         "units":  140,
+                                         "label":  "diamond",
+                                         "price":  2.49
+                                     },
+                                     {
+                                         "units":  70,
+                                         "label":  "diamond",
+                                         "price":  1.32
+                                     }
+                                 ],
+    "mobile-legends-indonesia":  [
+                                     {
+                                         "units":  875,
+                                         "label":  "diamonds",
+                                         "price":  14.79
+                                     },
+                                     {
+                                         "units":  568,
+                                         "label":  "diamonds",
+                                         "price":  9.8
+                                     },
+                                     {
+                                         "units":  1278,
+                                         "label":  "diamonds",
+                                         "price":  21.03
+                                     },
+                                     {
+                                         "units":  4830,
+                                         "label":  "diamonds",
+                                         "price":  76.6
+                                     },
+                                     {
+                                         "units":  2578,
+                                         "label":  "diamonds",
+                                         "price":  41.1
+                                     },
+                                     {
+                                         "units":  408,
+                                         "label":  "diamonds",
+                                         "price":  7.1
+                                     },
+                                     {
+                                         "units":  44,
+                                         "label":  "diamonds",
+                                         "price":  0.92
+                                     },
+                                     {
+                                         "units":  19,
+                                         "label":  "diamonds",
+                                         "price":  0.4
+                                     },
+                                     {
+                                         "units":  59,
+                                         "label":  "diamonds",
+                                         "price":  1.05
+                                     },
+                                     {
+                                         "units":  240,
+                                         "label":  "diamonds",
+                                         "price":  4.27
+                                     },
+                                     {
+                                         "units":  85,
+                                         "label":  "diamonds",
+                                         "price":  1.47
+                                     }
+                                 ],
+    "honor-of-kings":  [
+                           {
+                               "units":  1245,
+                               "label":  "token",
+                               "price":  13.23
+                           },
+                           {
+                               "units":  830,
+                               "label":  "token",
+                               "price":  8.96
+                           },
+                           {
+                               "units":  2508,
+                               "label":  "token",
+                               "price":  26.08
+                           },
+                           {
+                               "units":  8360,
+                               "label":  "token",
+                               "price":  87.88
+                           },
+                           {
+                               "units":  4180,
+                               "label":  "token",
+                               "price":  43.65
+                           },
+                           {
+                               "units":  80,
+                               "label":  "token",
+                               "price":  1
+                           },
+                           {
+                               "units":  16,
+                               "label":  "token",
+                               "price":  0.32
+                           },
+                           {
+                               "units":  240,
+                               "label":  "token",
+                               "price":  2.71
+                           },
+                           {
+                               "units":  560,
+                               "label":  "token",
+                               "price":  6.19
+                           },
+                           {
+                               "units":  400,
+                               "label":  "token",
+                               "price":  4.47
+                           }
+                       ],
+    "honkai-impact-3rd-kh":  [
+                                 {
+                                     "units":  1320,
+                                     "label":  "crystal",
+                                     "price":  20.1
+                                 },
+                                 {
+                                     "units":  3300,
+                                     "label":  "crystal",
+                                     "price":  49.5
+                                 },
+                                 {
+                                     "units":  6600,
+                                     "label":  "crystal",
+                                     "price":  97.5
+                                 },
+                                 {
+                                     "units":  65,
+                                     "label":  "crystal",
+                                     "price":  1.1
+                                 },
+                                 {
+                                     "units":  330,
+                                     "label":  "crystal",
+                                     "price":  5.1
+                                 },
+                                 {
+                                     "units":  660,
+                                     "label":  "crystal",
+                                     "price":  9.5
+                                 }
+                             ],
+    "mobile-legends-global":  [
+                                  {
+                                      "units":  600,
+                                      "label":  "diamond",
+                                      "price":  8.95
+                                  },
+                                  {
+                                      "units":  636,
+                                      "label":  "diamond",
+                                      "price":  9.35
+                                  },
+                                  {
+                                      "units":  963,
+                                      "label":  "diamond",
+                                      "price":  13.98
+                                  },
+                                  {
+                                      "units":  878,
+                                      "label":  "diamond",
+                                      "price":  12.99
+                                  },
+                                  {
+                                      "units":  514,
+                                      "label":  "diamond",
+                                      "price":  7.7
+                                  },
+                                  {
+                                      "units":  343,
+                                      "label":  "diamond",
+                                      "price":  5.3
+                                  },
+                                  {
+                                      "units":  312,
+                                      "label":  "diamond",
+                                      "price":  4.75
+                                  },
+                                  {
+                                      "units":  429,
+                                      "label":  "diamond",
+                                      "price":  6.39
+                                  },
+                                  {
+                                      "units":  361,
+                                      "label":  "diamond",
+                                      "price":  5.49
+                                  },
+                                  {
+                                      "units":  1049,
+                                      "label":  "diamond",
+                                      "price":  15.45
+                                  },
+                                  {
+                                      "units":  4394,
+                                      "label":  "diamond",
+                                      "price":  63
+                                  },
+                                  {
+                                      "units":  2901,
+                                      "label":  "diamond",
+                                      "price":  42
+                                  },
+                                  {
+                                      "units":  7727,
+                                      "label":  "diamond",
+                                      "price":  115
+                                  },
+                                  {
+                                      "units":  6238,
+                                      "label":  "diamond",
+                                      "price":  87
+                                  },
+                                  {
+                                      "units":  2538,
+                                      "label":  "diamond",
+                                      "price":  36
+                                  },
+                                  {
+                                      "units":  1584,
+                                      "label":  "diamond",
+                                      "price":  23
+                                  },
+                                  {
+                                      "units":  1220,
+                                      "label":  "diamond",
+                                      "price":  18.49
+                                  },
+                                  {
+                                      "units":  2195,
+                                      "label":  "diamond",
+                                      "price":  32
+                                  },
+                                  {
+                                      "units":  1755,
+                                      "label":  "diamond",
+                                      "price":  25.49
+                                  },
+                                  {
+                                      "units":  275,
+                                      "label":  "diamond",
+                                      "price":  4.19
+                                  },
+                                  {
+                                      "units":  565,
+                                      "label":  "diamond",
+                                      "price":  8.29
+                                  },
+                                  {
+                                      "units":  110,
+                                      "label":  "diamond",
+                                      "price":  1.69
+                                  },
+                                  {
+                                      "units":  1135,
+                                      "label":  "diamond",
+                                      "price":  16.49
+                                  },
+                                  {
+                                      "units":  706,
+                                      "label":  "diamond",
+                                      "price":  10.3
+                                  },
+                                  {
+                                      "units":  1000,
+                                      "label":  "diamonds",
+                                      "price":  8.29
+                                  },
+                                  {
+                                      "units":  100,
+                                      "label":  "diamond",
+                                      "price":  0.85
+                                  },
+                                  {
+                                      "units":  14,
+                                      "label":  "diamond",
+                                      "price":  0.29
+                                  },
+                                  {
+                                      "units":  500,
+                                      "label":  "diamond",
+                                      "price":  4.09
+                                  },
+                                  {
+                                      "units":  300,
+                                      "label":  "diamond",
+                                      "price":  2.49
+                                  },
+                                  {
+                                      "units":  1412,
+                                      "label":  "diamond",
+                                      "price":  20.5
+                                  },
+                                  {
+                                      "units":  165,
+                                      "label":  "diamond",
+                                      "price":  2.45
+                                  },
+                                  {
+                                      "units":  86,
+                                      "label":  "diamond",
+                                      "price":  1.29
+                                  },
+                                  {
+                                      "units":  257,
+                                      "label":  "diamond",
+                                      "price":  3.89
+                                  },
+                                  {
+                                      "units":  172,
+                                      "label":  "diamond",
+                                      "price":  2.55
+                                  },
+                                  {
+                                      "units":  55,
+                                      "label":  "diamond",
+                                      "price":  0.85
+                                  },
+                                  {
+                                      "units":  5532,
+                                      "label":  "diamond",
+                                      "price":  77
+                                  },
+                                  {
+                                      "units":  3688,
+                                      "label":  "diamond",
+                                      "price":  53
+                                  },
+                                  {
+                                      "units":  11483,
+                                      "label":  "diamond",
+                                      "price":  161
+                                  },
+                                  {
+                                      "units":  9288,
+                                      "label":  "diamond",
+                                      "price":  130
+                                  }
+                              ],
+    "honkai-star-rail-global":  [
+                                    {
+                                        "units":  2240,
+                                        "label":  "oneiric",
+                                        "price":  34.1
+                                    },
+                                    {
+                                        "units":  3880,
+                                        "label":  "oneiric",
+                                        "price":  55.5
+                                    },
+                                    {
+                                        "units":  8080,
+                                        "label":  "oneiric",
+                                        "price":  110
+                                    },
+                                    {
+                                        "units":  60,
+                                        "label":  "oneiric",
+                                        "price":  1.15
+                                    },
+                                    {
+                                        "units":  330,
+                                        "label":  "oneiric",
+                                        "price":  5.5
+                                    },
+                                    {
+                                        "units":  1090,
+                                        "label":  "oneiric",
+                                        "price":  17.5
+                                    }
+                                ]
+}

@@ -1,0 +1,3 @@
+import { PrismaClient } from "@prisma/client";
+const p=new PrismaClient();
+(async()=>{const rows=await p.product.findMany({where:{active:true,game:{name:{contains:"Free Fire",mode:"insensitive"},NOT:{slug:"free-fire-my-sg"},},OR:[{name:{contains:"level up",mode:"insensitive"}},{name:{contains:"levelup",mode:"insensitive"}},{supplierOfferId:{contains:"level_up",mode:"insensitive"}}]},select:{id:true,name:true,priceUsd:true,game:{select:{slug:true,name:true}}},orderBy:{game:{sortOrder:"asc"}}});for(const r of rows)console.log(`${r.game.name} [${r.game.slug}] | ${r.name} | $${r.priceUsd.toFixed(2)}`);console.log(`TOTAL ${rows.length}`);await p.$disconnect()})().catch(e=>{console.error(e);process.exit(1)})

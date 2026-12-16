@@ -199,7 +199,6 @@ export async function GET(
     kind: "group",
     status: group.status === "PAID" ? order[Math.max(worst, 1)] : group.status,
     amountUsd: group.amountUsd,
-    amountKhr: group.amountKhr,
     paymentMethod: group.paymentMethod,
     // Needed by the group payment screen's simulate button (dev mode).
     paymentRef: group.paymentRef,

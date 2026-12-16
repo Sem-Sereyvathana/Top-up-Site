@@ -29,16 +29,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Minimal text-to-safe-HTML: escapes tags, preserves paragraphs and line breaks.
- * Keeps admin-authored content free of XSS without needing a rich-text sanitizer.
+ * Render admin-authored blog text as safe React children.
+ *
+ * React escapes text nodes automatically, so no tag in the content can
+ * become live HTML — that removes the raw-HTML/XSS surface entirely without
+ * needing a sanitizer. Line breaks and blank lines are preserved with CSS
+ * (`whitespace-pre-wrap`) instead of injecting `<br/>` tags through
+ * dangerouslySetInnerHTML.
  */
 function renderContent(raw: string) {
-  const escaped = raw
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-  return escaped.split(/\n{2,}/).map((block, i) => (
-    <p key={i} className="mb-4 leading-relaxed text-fox-text/90" dangerouslySetInnerHTML={{ __html: block.replace(/\n/g, "<br/>") }} />
+  return raw.split(/\n{2,}/).map((block, i) => (
+    <p key={i} className="mb-4 leading-relaxed text-fox-text/90 whitespace-pre-wrap">{block}</p>
   ));
 }
 

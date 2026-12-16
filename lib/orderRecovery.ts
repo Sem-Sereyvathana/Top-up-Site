@@ -1,7 +1,8 @@
 import { prisma } from "./prisma";
-import { notifyTelegram, escapeHtml } from "./telegram";
+import { notifyTelegramTopic, escapeHtml } from "./telegram";
 import { awardPointsForOrder } from "./loyalty";
 import { decrementStockForOrder } from "./stock";
+import { isManualTopupGame } from "./utils";
 
 // Order recovery — a safety net for server restarts / crashes.
 //
@@ -78,6 +79,7 @@ export async function runOrderRecovery(
   }
   running = true;
   try {
+    await alertManualPauseReminders(summary, dryRun);
     await alertStuckOrders(summary, dryRun);
     await finishPostPaymentSteps(summary, dryRun);
     await retryPendingReceipts(summary, dryRun);
@@ -86,6 +88,30 @@ export async function runOrderRecovery(
   }
   return summary;
 }
+
+async function alertManualPauseReminders(summary: RecoverySummary, dryRun: boolean) {
+  const due = await prisma.game.findMany({
+    where: {
+      manualPaused: true,
+      manualReminderSent: false,
+      manualReopenAt: { not: null, lte: new Date() },
+      slug: { in: ["robux-send", "robux-quick-login"] },
+    },
+    select: { id: true, name: true, manualReopenAt: true },
+  });
+  if (due.length === 0 || dryRun) return;
+  const sent = await notifyTelegramTopic(
+    "reports",
+    `⏰ <b>Manual product pause reminder</b>\n${due.map((g) => `• ${escapeHtml(g.name)} — please review whether to reopen`).join("\n")}`
+  ).catch(() => false);
+  if (sent) {
+    await prisma.game.updateMany({
+      where: { id: { in: due.map((g) => g.id) }, manualReminderSent: false },
+      data: { manualReminderSent: true },
+    });
+  }
+}
+
 
 async function alertStuckOrders(summary: RecoverySummary, dryRun: boolean) {
   const now = Date.now();
@@ -129,7 +155,8 @@ async function alertStuckOrders(summary: RecoverySummary, dryRun: boolean) {
 
   // Only record lastAlertAt when Telegram actually accepted the message —
   // otherwise a failed send would silence the alert for another hour.
-  const sent = await notifyTelegram(
+  const sent = await notifyTelegramTopic(
+    "reports",
     `⏳ <b>Paid orders not delivered yet</b>\n` +
       `${listed.join("\n")}${more}\n\n` +
       `The watcher keeps retrying automatically (safe — no double top-up). ` +
@@ -201,7 +228,8 @@ async function finishPostPaymentSteps(summary: RecoverySummary, dryRun: boolean)
   if (fixed.length > 0) {
     const listed = fixed.slice(0, MAX_LISTED).map((n) => `#${escapeHtml(n)}`).join(", ");
     const more = fixed.length > MAX_LISTED ? ` …and ${fixed.length - MAX_LISTED} more` : "";
-    await notifyTelegram(
+    await notifyTelegramTopic(
+      "reports",
       `🛠 <b>Recovered ${fixed.length} order(s)</b> after an interrupted payment step ` +
         `(points/stock completed): ${listed}${more}`
     ).catch(() => {});

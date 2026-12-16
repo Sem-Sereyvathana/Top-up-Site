@@ -15,6 +15,8 @@ const updateSchema = z.object({
   badge: z.string().nullable().optional(),
   active: z.boolean().optional(),
   soldOut: z.boolean().optional(),
+  stockMode: z.enum(["LIMITED", "UNLIMITED"]).optional(),
+  stock: z.number().int().min(0).optional(),
   sortOrder: z.number().int().optional(),
   deliveryMode: z.enum(["DIRECT", "MANUAL"]).optional(),
 });

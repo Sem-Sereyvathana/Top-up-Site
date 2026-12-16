@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
 import { useShopCart } from "@/lib/shopCart";
+import { useLocalizedText } from "./LanguageProvider";
 
 // Header cart button for the COMBINED cart. Its badge counts both
 // marketplace carts together (Game Items + Accounts), because that's what
 // the combined checkout pays for in one go.
 export default function CombinedCartButton({ className = "" }: { className?: string }) {
   const { countFor } = useShopCart();
+  const text = useLocalizedText();
   const total = countFor("items") + countFor("accounts");
 
   return (
     <Link
       href="/cart"
-      aria-label="Cart"
+      aria-label={text("Cart", "កន្ត្រក")}
       className={`relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-fox-border bg-fox-card/80 text-fox-text transition-colors hover:border-fox-primary/60 hover:text-fox-primary ${className}`}
     >
       <ShoppingCart className="h-5 w-5" />

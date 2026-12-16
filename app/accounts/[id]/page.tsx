@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import AccountAddToCart from "@/components/AccountAddToCart";
 import type { ShopCartCard } from "@/components/ShopCartBrowser";
 import { ArrowLeft } from "lucide-react";
+import ProductImage from "@/components/ProductImage";
 
 export const dynamic = "force-dynamic";
 
@@ -87,10 +88,12 @@ export default async function AccountDetailsPage({ params }: { params: Promise<{
             {account.imageUrl && (
               // Main image for this detail page — loads eagerly since it's
               // the primary visible content, not an off-screen list item.
-              <img
+              <ProductImage
                 src={account.imageUrl}
                 alt={account.title}
-                decoding="async"
+                width={640}
+                height={640}
+                priority
                 className="h-full w-full object-cover"
               />
             )}

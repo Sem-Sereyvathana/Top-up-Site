@@ -1,0 +1,3995 @@
+{
+  "generatedAt": "2026-12-04T14:56:22.759Z",
+  "apply": false,
+  "rows": [
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx03gi7o003hnxmcn2ppvynd",
+      "game": "magic-chess-go-go-global",
+      "product": "22 diamonds",
+      "currentPrice": 0.33
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gktz003wnxmc5oha28qs",
+      "game": "magic-chess-go-go-global",
+      "product": "59 diamonds",
+      "currentPrice": 0.91,
+      "target": 1.11,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 55,
+          "price": 0.85,
+          "label": "55 Diamonds"
+        },
+        "upper": {
+          "total": 86,
+          "price": 1.39,
+          "label": "86 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03fzbl000hnxmcxueyymd0",
+      "game": "mobile-legends-global",
+      "product": "7740 + 1548 Diamonds",
+      "currentPrice": 127.49,
+      "target": 127.49,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 7502,
+          "price": 113,
+          "label": "7502 Diamonds"
+        },
+        "upper": {
+          "total": 9620,
+          "price": 142,
+          "label": "9620 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx03fxwr0008nxmch78mqway",
+      "game": "mobile-legends-global",
+      "product": "150 + 150 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 2.71
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gme10045nxmcxcjo7zse",
+      "game": "magic-chess-go-go-global",
+      "product": "112 diamonds",
+      "currentPrice": 1.83,
+      "target": 2.06,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 86,
+          "price": 1.39,
+          "label": "86 Diamonds"
+        },
+        "upper": {
+          "total": 165,
+          "price": 2.75,
+          "label": "165 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gny7004enxmcgfla9xs0",
+      "game": "magic-chess-go-go-global",
+      "product": "172 diamonds",
+      "currentPrice": 2.84,
+      "target": 3.52,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 165,
+          "price": 2.75,
+          "label": "165 Diamonds"
+        },
+        "upper": {
+          "total": 275,
+          "price": 4.3,
+          "label": "275 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gkc0003tnxmczagmmnym",
+      "game": "magic-chess-go-go-global",
+      "product": "56 diamonds",
+      "currentPrice": 0.86,
+      "target": 1.11,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 55,
+          "price": 0.85,
+          "label": "55 Diamonds"
+        },
+        "upper": {
+          "total": 86,
+          "price": 1.39,
+          "label": "86 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gc1g002nnxmc0shvmaxh",
+      "game": "mobile-legends-global",
+      "product": "12 Diamonds",
+      "currentPrice": 0.27,
+      "target": 0.27,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.29,
+        "label": "12 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsid"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g0sv000qnxmcbn8cr7ad",
+      "game": "mobile-legends-global",
+      "product": "1860 + 335 Diamonds",
+      "currentPrice": 30.99,
+      "target": 35.24,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 2066,
+          "price": 32.5,
+          "label": "2066 Diamonds"
+        },
+        "upper": {
+          "total": 2398,
+          "price": 38,
+          "label": "2398 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g1ay000tnxmcg9fx2okc",
+      "game": "mobile-legends-global",
+      "product": "625 + 81 Diamonds",
+      "currentPrice": 10.29,
+      "target": 10.92,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 572,
+          "price": 9.85,
+          "label": "572 Diamonds"
+        },
+        "upper": {
+          "total": 739,
+          "price": 12,
+          "label": "739 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g9iv0028nxmcoye05ogf",
+      "game": "mobile-legends-global",
+      "product": "429 Diamonds",
+      "currentPrice": 6.49,
+      "target": 8.24,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 408,
+          "price": 6.99,
+          "label": "408 Diamonds"
+        },
+        "upper": {
+          "total": 570,
+          "price": 9.5,
+          "label": "570 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g29t000znxmcwoznq03r",
+      "game": "mobile-legends-global",
+      "product": "156 + 16 Diamonds",
+      "currentPrice": 2.54,
+      "target": 3.24,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 144,
+          "price": 2.5,
+          "label": "144 Diamonds"
+        },
+        "upper": {
+          "total": 223,
+          "price": 3.99,
+          "label": "223 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03glug0042nxmcpthxxpyn",
+      "game": "magic-chess-go-go-global",
+      "product": "86 diamonds",
+      "currentPrice": 1.37,
+      "target": 1.37,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 1.39,
+        "label": "86 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g6oy001qnxmccbl2nnkh",
+      "game": "mobile-legends-global",
+      "product": "14 Diamonds",
+      "currentPrice": 0.28,
+      "target": 0.36,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 12,
+          "price": 0.29,
+          "label": "12 Diamonds"
+        },
+        "upper": {
+          "total": 22,
+          "price": 0.45,
+          "label": "22 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g74j001tnxmcbpy6a4ic",
+      "game": "mobile-legends-global",
+      "product": "42 Diamonds",
+      "currentPrice": 0.69,
+      "target": 0.81,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 28,
+          "price": 0.69,
+          "label": "28 Diamonds"
+        },
+        "upper": {
+          "total": 55,
+          "price": 0.95,
+          "label": "55 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gmwt0048nxmclwiz89uk",
+      "game": "magic-chess-go-go-global",
+      "product": "165 diamonds",
+      "currentPrice": 2.73,
+      "target": 2.73,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 2.75,
+        "label": "165 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03glc9003znxmctat704mm",
+      "game": "magic-chess-go-go-global",
+      "product": "85 diamonds",
+      "currentPrice": 1.11,
+      "target": 1.11,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 55,
+          "price": 0.85,
+          "label": "55 Diamonds"
+        },
+        "upper": {
+          "total": 86,
+          "price": 1.39,
+          "label": "86 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx768jt3000513288w9fmqyp",
+      "game": "magic-chess-go-go-global",
+      "product": "250 + 250 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 7.63
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx768k3a00071328wtq3a1d5",
+      "game": "magic-chess-go-go-global",
+      "product": "500 + 500 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 15.04
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx768j8600011328btkw8zkx",
+      "game": "magic-chess-go-go-global",
+      "product": "50 + 50 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 0.89
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx768jix00031328y3p4jkwy",
+      "game": "magic-chess-go-go-global",
+      "product": "150 + 150 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 4.66
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gnff004bnxmcul16d5sl",
+      "game": "magic-chess-go-go-global",
+      "product": "170 diamonds",
+      "currentPrice": 2.81,
+      "target": 3.52,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 165,
+          "price": 2.75,
+          "label": "165 Diamonds"
+        },
+        "upper": {
+          "total": 275,
+          "price": 4.3,
+          "label": "275 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03goig004hnxmc6v0ox72v",
+      "game": "magic-chess-go-go-global",
+      "product": "223 diamonds",
+      "currentPrice": 3.52,
+      "target": 3.52,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 165,
+          "price": 2.75,
+          "label": "165 Diamonds"
+        },
+        "upper": {
+          "total": 275,
+          "price": 4.3,
+          "label": "275 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gp2y004knxmcqf0c2d42",
+      "game": "magic-chess-go-go-global",
+      "product": "240 diamonds",
+      "currentPrice": 3.52,
+      "target": 3.52,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 165,
+          "price": 2.75,
+          "label": "165 Diamonds"
+        },
+        "upper": {
+          "total": 275,
+          "price": 4.3,
+          "label": "275 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gpq2004nnxmcyrymsjwm",
+      "game": "magic-chess-go-go-global",
+      "product": "257 diamonds",
+      "currentPrice": 3.52,
+      "target": 3.52,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 165,
+          "price": 2.75,
+          "label": "165 Diamonds"
+        },
+        "upper": {
+          "total": 275,
+          "price": 4.3,
+          "label": "275 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03fzsy000knxmcsnt9aobq",
+      "game": "mobile-legends-global",
+      "product": "4649 + 883 Diamonds",
+      "currentPrice": 77.99,
+      "target": 81.74,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 4810,
+          "price": 73.5,
+          "label": "4810 Diamonds"
+        },
+        "upper": {
+          "total": 6012,
+          "price": 90,
+          "label": "6012 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08njto00064ll3l0ardw7x",
+      "game": "pubg-mobile-auto",
+      "product": "660 UC"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08njyr00084ll3aqyrd9lj",
+      "game": "pubg-mobile-auto",
+      "product": "1800 UC"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08njok00044ll3wrx37tta",
+      "game": "pubg-mobile-auto",
+      "product": "325 UC"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nk3x000a4ll33ferwh2c",
+      "game": "pubg-mobile-auto",
+      "product": "3850 UC"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nk9d000c4ll3v91kvryz",
+      "game": "pubg-mobile-auto",
+      "product": "8100 UC"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gu6z005bnxmcmxie2kyx",
+      "game": "magic-chess-go-go-global",
+      "product": "565 diamonds",
+      "currentPrice": 8.48,
+      "target": 8.48,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 8.5,
+        "label": "565 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gv9k005hnxmc007n3x17",
+      "game": "magic-chess-go-go-global",
+      "product": "706 diamonds",
+      "currentPrice": 10.17,
+      "target": 10.17,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 10.19,
+        "label": "706 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gz1f0062nxmcre06moet",
+      "game": "magic-chess-go-go-global",
+      "product": "2195 diamonds",
+      "currentPrice": 32.48,
+      "target": 32.48,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 32.5,
+        "label": "2195 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gx1w005qnxmcgvfeol6t",
+      "game": "magic-chess-go-go-global",
+      "product": "1060 diamonds",
+      "currentPrice": 15.91,
+      "target": 16.29,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1050,
+          "price": 15.8,
+          "label": "1050 Diamonds"
+        },
+        "upper": {
+          "total": 1135,
+          "price": 16.8,
+          "label": "1135 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08njjc00024ll3d31sfxmd",
+      "game": "pubg-mobile-auto",
+      "product": "60 UC"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gs0n004znxmcykt18r6p",
+      "game": "magic-chess-go-go-global",
+      "product": "344 diamonds",
+      "currentPrice": 5.31,
+      "target": 5.99,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 343,
+          "price": 5.3,
+          "label": "343 Diamonds"
+        },
+        "upper": {
+          "total": 429,
+          "price": 6.69,
+          "label": "429 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gxk5005tnxmclfdh8in0",
+      "game": "magic-chess-go-go-global",
+      "product": "1346 diamonds",
+      "currentPrice": 19.64,
+      "target": 19.64,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1135,
+          "price": 16.8,
+          "label": "1135 Diamonds"
+        },
+        "upper": {
+          "total": 1479,
+          "price": 22.5,
+          "label": "1479 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03h21q006knxmcujx5w2ii",
+      "game": "magic-chess-go-go-global",
+      "product": "9288 diamonds",
+      "currentPrice": 130.98,
+      "target": 130.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 131,
+        "label": "9288 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gy1w005wnxmc3iyoyh3c",
+      "game": "magic-chess-go-go-global",
+      "product": "1825 diamonds",
+      "currentPrice": 28.07,
+      "target": 29.99,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1776,
+          "price": 27.5,
+          "label": "1776 Diamonds"
+        },
+        "upper": {
+          "total": 2195,
+          "price": 32.5,
+          "label": "2195 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gyl3005znxmcywl33tci",
+      "game": "magic-chess-go-go-global",
+      "product": "2010 diamonds",
+      "currentPrice": 29.99,
+      "target": 29.99,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1776,
+          "price": 27.5,
+          "label": "1776 Diamonds"
+        },
+        "upper": {
+          "total": 2195,
+          "price": 32.5,
+          "label": "2195 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx03fwxj0002nxmcsvalz5b0",
+      "game": "mobile-legends-global",
+      "product": "500 + 500 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 9.17
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gt2k0055nxmcw3xbvpf0",
+      "game": "magic-chess-go-go-global",
+      "product": "570 diamonds",
+      "currentPrice": 8.55,
+      "target": 9.33,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 565,
+          "price": 8.5,
+          "label": "565 Diamonds"
+        },
+        "upper": {
+          "total": 706,
+          "price": 10.19,
+          "label": "706 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gtm70058nxmc7a3xdzs6",
+      "game": "magic-chess-go-go-global",
+      "product": "516 diamonds",
+      "currentPrice": 7.83,
+      "target": 7.83,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 7.85,
+        "label": "516 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03h122006enxmcmtbyt3wj",
+      "game": "magic-chess-go-go-global",
+      "product": "5532 diamonds",
+      "currentPrice": 77.98,
+      "target": 77.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 78,
+        "label": "5532 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gzjc0065nxmcih7r71n2",
+      "game": "magic-chess-go-go-global",
+      "product": "2398 diamonds",
+      "currentPrice": 34.74,
+      "target": 34.74,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 2195,
+          "price": 32.5,
+          "label": "2195 Diamonds"
+        },
+        "upper": {
+          "total": 2539,
+          "price": 37,
+          "label": "2539 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gqwq004tnxmccri24wis",
+      "game": "magic-chess-go-go-global",
+      "product": "296 diamonds",
+      "currentPrice": 4.6,
+      "target": 4.79,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 275,
+          "price": 4.3,
+          "label": "275 Diamonds"
+        },
+        "upper": {
+          "total": 343,
+          "price": 5.3,
+          "label": "343 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gwjn005nnxmc09a7ko2i",
+      "game": "magic-chess-go-go-global",
+      "product": "1163 diamonds",
+      "currentPrice": 17.25,
+      "target": 19.64,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1135,
+          "price": 16.8,
+          "label": "1135 Diamonds"
+        },
+        "upper": {
+          "total": 1479,
+          "price": 22.5,
+          "label": "1479 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nkec000e4ll3ju8oet4r",
+      "game": "pubg-mobile-auto",
+      "product": "First Purchase Pack"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03h0090068nxmcr9ov39ia",
+      "game": "magic-chess-go-go-global",
+      "product": "3688 diamonds",
+      "currentPrice": 52.98,
+      "target": 52.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 53,
+        "label": "3688 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03h1jw006hnxmcszxbmgth",
+      "game": "magic-chess-go-go-global",
+      "product": "6042 diamonds",
+      "currentPrice": 81.49,
+      "target": 81.49,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 5532,
+          "price": 78,
+          "label": "5532 Diamonds"
+        },
+        "upper": {
+          "total": 6048,
+          "price": 85,
+          "label": "6048 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gsjc0052nxmc0b61b27k",
+      "game": "magic-chess-go-go-global",
+      "product": "408 diamonds",
+      "currentPrice": 5.99,
+      "target": 5.99,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 343,
+          "price": 5.3,
+          "label": "343 Diamonds"
+        },
+        "upper": {
+          "total": 429,
+          "price": 6.69,
+          "label": "429 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03grg8004wnxmch3hfuwj3",
+      "game": "magic-chess-go-go-global",
+      "product": "336 diamonds",
+      "currentPrice": 4.79,
+      "target": 4.79,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 275,
+          "price": 4.3,
+          "label": "275 Diamonds"
+        },
+        "upper": {
+          "total": 343,
+          "price": 5.3,
+          "label": "343 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gq8y004qnxmczahiy6ly",
+      "game": "magic-chess-go-go-global",
+      "product": "275 diamonds",
+      "currentPrice": 4.28,
+      "target": 4.28,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 4.3,
+        "label": "275 Diamonds",
+        "url": "https://moonmlbb.com/game/magic-chess-gogo1"
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nkja000g4ll3q71kid20",
+      "game": "pubg-mobile-auto",
+      "product": "Prime (1 Month)"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nkod000i4ll3irl6xo0p",
+      "game": "pubg-mobile-auto",
+      "product": "Weekly Deal Pack 1"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nktf000k4ll33ne5a7ts",
+      "game": "pubg-mobile-auto",
+      "product": "Upgradable Firearm Materials Pack"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nkyd000m4ll3ixqsdnej",
+      "game": "pubg-mobile-auto",
+      "product": "Weekly Mythic Emblem Value Pack"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nl3d000o4ll3zwj1vzfm",
+      "game": "pubg-mobile-auto",
+      "product": "Weekly Deal Pack 2"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nl8b000q4ll3llryhpi1",
+      "game": "pubg-mobile-auto",
+      "product": "Mythic Emblem Pack"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nlda000s4ll34oq1rxhr",
+      "game": "pubg-mobile-auto",
+      "product": "Prime (6 Months)"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nli9000u4ll3yy9n4nd7",
+      "game": "pubg-mobile-auto",
+      "product": "Elite Pass LV1-50"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nlnb000w4ll3kw6uztqb",
+      "game": "pubg-mobile-auto",
+      "product": "Prime Plus (1 Month)"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nlsa000y4ll39thdsl74",
+      "game": "pubg-mobile-auto",
+      "product": "Prime (12 Months)"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nlx800104ll3nore1njc",
+      "game": "pubg-mobile-auto",
+      "product": "Elite Pass LV1-100"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nm2600124ll39pek0rbu",
+      "game": "pubg-mobile-auto",
+      "product": "Elite Pass Plus LV1-100"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nm7400144ll3ay8dzx9a",
+      "game": "pubg-mobile-auto",
+      "product": "Prime Plus (6 Months)"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08nmc500164ll30segcrjn",
+      "game": "pubg-mobile-auto",
+      "product": "Prime Plus (12 Months)"
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx03fxfk0005nxmcv78vj2r2",
+      "game": "mobile-legends-global",
+      "product": "250 + 250 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 4.47
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g1tr000wnxmc4ydqzsk1",
+      "game": "mobile-legends-global",
+      "product": "234 + 23 Diamonds",
+      "currentPrice": 3.88,
+      "target": 4.48,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 240,
+          "price": 4.09,
+          "label": "240 Diamonds"
+        },
+        "upper": {
+          "total": 277,
+          "price": 4.89,
+          "label": "277 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g2r30012nxmcc5pij8ww",
+      "game": "mobile-legends-global",
+      "product": "78 + 8 Diamonds",
+      "currentPrice": 1.38,
+      "target": 1.64,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 70,
+          "price": 1.3,
+          "label": "70 Diamonds"
+        },
+        "upper": {
+          "total": 112,
+          "price": 2,
+          "label": "112 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03g0am000nnxmcppyhc5oc",
+      "game": "mobile-legends-global",
+      "product": "3099 + 589 Diamonds",
+      "currentPrice": 52.99,
+      "target": 57.49,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 3606,
+          "price": 55,
+          "label": "3606 Diamonds"
+        },
+        "upper": {
+          "total": 4020,
+          "price": 60,
+          "label": "4020 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08ns3r001l4ll3ef2we15g",
+      "game": "mobile-legends-global",
+      "product": "Weekly Pass",
+      "currentPrice": 1.82
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08ns8q001n4ll3av6mg4mh",
+      "game": "mobile-legends-global",
+      "product": "Weekly Elite Pack",
+      "currentPrice": 0.93
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ntxb001u4ll3znrua0df",
+      "game": "mobile-legends-philippines",
+      "product": "10 + 1 Diamonds",
+      "currentPrice": 0.23,
+      "target": 0.23,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.25,
+        "label": "11 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nuyb00284ll39sqi7vpk",
+      "game": "mobile-legends-philippines",
+      "product": "203 + 20 Diamonds",
+      "currentPrice": 3.97,
+      "target": 3.97,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 3.99,
+        "label": "223 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nti6001r4ll3owokstgb",
+      "game": "mobile-legends-global",
+      "product": "Monthly Elite Pack",
+      "currentPrice": 4.66
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nucp00204ll3u6mxtul6",
+      "game": "mobile-legends-philippines",
+      "product": "50 + 5 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 0.95
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nuhx00224ll3uf442s0t",
+      "game": "mobile-legends-philippines",
+      "product": "Weekly Diamond Pass",
+      "currentPrice": 1.93
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nv3c002a4ll395g35ap4",
+      "game": "mobile-legends-philippines",
+      "product": "150 + 15 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 2.81
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nvde002e4ll3wzzsbkcn",
+      "game": "mobile-legends-philippines",
+      "product": "250 + 25 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 4.65
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nvic002g4ll3vsiyanhv",
+      "game": "mobile-legends-philippines",
+      "product": "Twilight Pass",
+      "currentPrice": 9.57
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nvso002k4ll3v8zglwt4",
+      "game": "mobile-legends-philippines",
+      "product": "500 + 65 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 9.41
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx03gcik002qnxmcvc03y6q9",
+      "game": "mobile-legends-global",
+      "product": "19 Diamonds",
+      "currentPrice": 0.35,
+      "target": 0.36,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 12,
+          "price": 0.29,
+          "label": "12 Diamonds"
+        },
+        "upper": {
+          "total": 22,
+          "price": 0.45,
+          "label": "22 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nv8b002c4ll3qu10de2s",
+      "game": "mobile-legends-philippines",
+      "product": "303 + 33 Diamonds",
+      "currentPrice": 5.87,
+      "target": 5.87,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 5.89,
+        "label": "336 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nury00264ll3tnn7k6bu",
+      "game": "mobile-legends-philippines",
+      "product": "153 + 15 Diamonds",
+      "currentPrice": 2.82,
+      "target": 3.24,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 144,
+          "price": 2.5,
+          "label": "144 Diamonds"
+        },
+        "upper": {
+          "total": 223,
+          "price": 3.99,
+          "label": "223 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nvnj002i4ll3djufp5om",
+      "game": "mobile-legends-philippines",
+      "product": "504 + 66 Diamonds",
+      "currentPrice": 9.48,
+      "target": 9.48,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 9.5,
+        "label": "570 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nvy0002m4ll35i4wm7ze",
+      "game": "mobile-legends-philippines",
+      "product": "1007 + 156 Diamonds",
+      "currentPrice": 18.78,
+      "target": 18.78,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 18.8,
+        "label": "1163 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nw30002o4ll3z4t61vxt",
+      "game": "mobile-legends-philippines",
+      "product": "2015 + 383 Diamonds",
+      "currentPrice": 37.98,
+      "target": 37.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 38,
+        "label": "2398 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nu2a001w4ll3qauwcmnu",
+      "game": "mobile-legends-philippines",
+      "product": "20 + 2 Diamonds",
+      "currentPrice": 0.43,
+      "target": 0.43,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.45,
+        "label": "22 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nu7j001y4ll3wn07yggj",
+      "game": "mobile-legends-philippines",
+      "product": "51 + 5 Diamonds",
+      "currentPrice": 0.98,
+      "target": 0.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 1,
+        "label": "56 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nw96002q4ll38l2hldha",
+      "game": "mobile-legends-philippines",
+      "product": "5035 + 1007 Diamonds",
+      "currentPrice": 93.98,
+      "target": 93.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 94,
+        "label": "6042 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08numv00244ll3z0p8hhvm",
+      "game": "mobile-legends-philippines",
+      "product": "102 + 10 Diamonds",
+      "currentPrice": 1.98,
+      "target": 1.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 2,
+        "label": "112 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legends-ph12"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nxsp00394ll3twq6gsy7",
+      "game": "mobile-legends-indonesia",
+      "product": "77 + 8 Diamonds",
+      "currentPrice": 1.46,
+      "target": 1.64,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 70,
+          "price": 1.3,
+          "label": "70 Diamonds"
+        },
+        "upper": {
+          "total": 112,
+          "price": 2,
+          "label": "112 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nyx4003p4ll3hv9vwble",
+      "game": "mobile-legends-indonesia",
+      "product": "367 + 41 Diamonds",
+      "currentPrice": 6.97,
+      "target": 6.97,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 6.99,
+        "label": "408 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsid"
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nxdn00334ll3h9tbm8d4",
+      "game": "mobile-legends-indonesia",
+      "product": "Weekly Elite Pack",
+      "currentPrice": 1.02
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nxxp003b4ll3dfmfbggp",
+      "game": "mobile-legends-indonesia",
+      "product": "Weekly Pass",
+      "currentPrice": 1.91
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08ny7r003f4ll3hhi1okr3",
+      "game": "mobile-legends-indonesia",
+      "product": "150 + 150 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 3.09
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nyhs003j4ll39p2fpnak",
+      "game": "mobile-legends-indonesia",
+      "product": "Monthly Elite Pack",
+      "currentPrice": 5.05
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nz73003t4ll3nlz574gx",
+      "game": "mobile-legends-indonesia",
+      "product": "Twilight Pass",
+      "currentPrice": 9.87
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ny2s003d4ll3zerhwbmb",
+      "game": "mobile-legends-indonesia",
+      "product": "154 + 16 Diamonds",
+      "currentPrice": 2.89,
+      "target": 3.24,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 144,
+          "price": 2.5,
+          "label": "144 Diamonds"
+        },
+        "upper": {
+          "total": 223,
+          "price": 3.99,
+          "label": "223 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nzh5003x4ll34xqh9sb0",
+      "game": "mobile-legends-indonesia",
+      "product": "774 + 101 Diamonds",
+      "currentPrice": 13.98,
+      "target": 13.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 14,
+        "label": "875 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsid"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nzm7003z4ll3v9iu7uwt",
+      "game": "mobile-legends-indonesia",
+      "product": "1708 + 302 Diamonds",
+      "currentPrice": 29.99,
+      "target": 29.99,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1788,
+          "price": 28,
+          "label": "1788 Diamonds"
+        },
+        "upper": {
+          "total": 2046,
+          "price": 32,
+          "label": "2046 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "cost-protected",
+      "productId": "cmx08nz23003r4ll3yuuzf3a2",
+      "game": "mobile-legends-indonesia",
+      "product": "503 + 65 Diamonds",
+      "currentPrice": 9.79,
+      "target": 8.24,
+      "cost": 8.69,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 408,
+          "price": 6.99,
+          "label": "408 Diamonds"
+        },
+        "upper": {
+          "total": 570,
+          "price": 9.5,
+          "label": "570 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nxnp00374ll38tfuegxc",
+      "game": "mobile-legends-indonesia",
+      "product": "50 + 50 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 1.03
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nycs003h4ll3ln7ejzy9",
+      "game": "mobile-legends-indonesia",
+      "product": "217 + 23 Diamonds",
+      "currentPrice": 4.07,
+      "target": 4.07,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 4.09,
+        "label": "240 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsid"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nwyp002x4ll30odnowsb",
+      "game": "mobile-legends-indonesia",
+      "product": "17 + 2 Diamonds",
+      "currentPrice": 0.36,
+      "target": 0.36,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 12,
+          "price": 0.29,
+          "label": "12 Diamonds"
+        },
+        "upper": {
+          "total": 22,
+          "price": 0.45,
+          "label": "22 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nzr500414ll3wlsvdeve",
+      "game": "mobile-legends-indonesia",
+      "product": "4003 + 827 Diamonds",
+      "currentPrice": 76.59,
+      "target": 81.74,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 4810,
+          "price": 73.5,
+          "label": "4810 Diamonds"
+        },
+        "upper": {
+          "total": 6012,
+          "price": 90,
+          "label": "6012 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nys5003n4ll3al1ibenq",
+      "game": "mobile-legends-indonesia",
+      "product": "250 + 250 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 5.14
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nymu003l4ll3v9myxyyt",
+      "game": "mobile-legends-indonesia",
+      "product": "256 + 40 Diamonds",
+      "currentPrice": 5.02,
+      "target": 5.43,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 279,
+          "price": 4.99,
+          "label": "279 Diamonds"
+        },
+        "upper": {
+          "total": 336,
+          "price": 5.89,
+          "label": "336 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o0lx004a4ll3to4b4nr0",
+      "game": "delta-force",
+      "product": "320 Delta Coins"
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nzc4003v4ll3ns9hpuiy",
+      "game": "mobile-legends-indonesia",
+      "product": "500 + 500 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 10.35
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o0w8004e4ll3yzu4yd3l",
+      "game": "delta-force",
+      "product": "750 Delta Coins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o06d00444ll35341eali",
+      "game": "delta-force",
+      "product": "18 Delta Coins"
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nwom002t4ll3bctz0f3b",
+      "game": "mobile-legends-indonesia",
+      "product": "5 Diamonds",
+      "currentPrice": 0.1
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o0ra004c4ll3cha5yh9b",
+      "game": "delta-force",
+      "product": "460 Delta Coins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o0be00464ll336mbc68y",
+      "game": "delta-force",
+      "product": "30 Delta Coins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o0ge00484ll3t30e67om",
+      "game": "delta-force",
+      "product": "60 Delta Coins"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nxio00354ll3sousu5da",
+      "game": "mobile-legends-indonesia",
+      "product": "53 + 6 Diamonds",
+      "currentPrice": 1.04,
+      "target": 1.14,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 56,
+          "price": 1,
+          "label": "56 Diamonds"
+        },
+        "upper": {
+          "total": 70,
+          "price": 1.3,
+          "label": "70 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o1gs004m4ll328b0w212",
+      "game": "delta-force",
+      "product": "8100 Delta Coins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o1vt004s4ll302v6klty",
+      "game": "delta-force",
+      "product": "Season Pass Operations Special"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o20r004u4ll3jnzwjnz5",
+      "game": "delta-force",
+      "product": "Season Pass Warfare Special"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o25p004w4ll3ee35cu4n",
+      "game": "delta-force",
+      "product": "Season Pass Delta Force Deluxe"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o3fz005b4ll3szfft0vm",
+      "game": "honkai-star-rail-global",
+      "product": "Express Supply Pass"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o1lu004o4ll3krwcv9dl",
+      "game": "delta-force",
+      "product": "16200 Delta Coins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o1qu004q4ll3o6t5vrm4",
+      "game": "delta-force",
+      "product": "24300 Delta Coins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o2m1004z4ll3g01lndqi",
+      "game": "honkai-star-rail-global",
+      "product": "60 Oneiric Shard"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o2r000514ll332g0b1j8",
+      "game": "honkai-star-rail-global",
+      "product": "300 + 30 Oneiric Shard"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o2vx00534ll3qnm9we4k",
+      "game": "honkai-star-rail-global",
+      "product": "980 + 110 Oneiric Shard"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o30w00554ll32vafx6fl",
+      "game": "honkai-star-rail-global",
+      "product": "1980 + 260 Oneiric Shard"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o35w00574ll30qpjn9mx",
+      "game": "honkai-star-rail-global",
+      "product": "3280 + 600 Oneiric Shard"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o3az00594ll3637aqb05",
+      "game": "honkai-star-rail-global",
+      "product": "6480 + 1600 Oneiric Shard"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o16c004i4ll3nffsxjgt",
+      "game": "delta-force",
+      "product": "1980 Delta Coins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o1bg004k4ll38z3765dd",
+      "game": "delta-force",
+      "product": "3950 Delta Coins"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08o4y8005m4ll3dq4dc2qy",
+      "game": "blood-strike",
+      "product": "1100 BC",
+      "currentPrice": 7.78,
+      "target": 7.78,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 7.8,
+        "label": "1000+100 Gold",
+        "url": "https://moonmlbb.com/game/blood-strike-3"
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx03fyd9000bnxmcnbmtyd2m",
+      "game": "mobile-legends-global",
+      "product": "50 + 50 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 0.84
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08o3zx005e4ll33do5kfro",
+      "game": "blood-strike",
+      "product": "51 BC",
+      "currentPrice": 0.49
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08o5dy005q4ll3jfdptwhb",
+      "game": "blood-strike",
+      "product": "5800 BC",
+      "currentPrice": 36.98,
+      "target": 36.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 37,
+        "label": "5000+800 Gold",
+        "url": "https://moonmlbb.com/game/blood-strike-3"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08o479005g4ll38619ql7j",
+      "game": "blood-strike",
+      "product": "105 BC",
+      "currentPrice": 0.78,
+      "target": 0.78,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.8,
+        "label": "100+5 Gold",
+        "url": "https://moonmlbb.com/game/blood-strike-3"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08o4fh005i4ll3jjx2ibfo",
+      "game": "blood-strike",
+      "product": "320 BC",
+      "currentPrice": 2.43,
+      "target": 2.43,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 2.45,
+        "label": "300+20 Gold",
+        "url": "https://moonmlbb.com/game/blood-strike-3"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08o4on005k4ll3rogtvjca",
+      "game": "blood-strike",
+      "product": "540 BC",
+      "currentPrice": 3.87,
+      "target": 3.87,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 3.89,
+        "label": "500+40 Gold",
+        "url": "https://moonmlbb.com/game/blood-strike-3"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08o576005o4ll39tf0kt9p",
+      "game": "blood-strike",
+      "product": "2260 BC",
+      "currentPrice": 14.98,
+      "target": 14.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 15,
+        "label": "2000+260 Gold",
+        "url": "https://moonmlbb.com/game/blood-strike-3"
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08o7x8006g4ll3ywjzj2bh",
+      "game": "blood-strike",
+      "product": "Season Pass",
+      "currentPrice": 0.95
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08o829006i4ll32jjke9a2",
+      "game": "blood-strike",
+      "product": "Level Up Pass",
+      "currentPrice": 1.77
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08o87d006k4ll3zsa16sqz",
+      "game": "blood-strike",
+      "product": "Strike Pass Elite",
+      "currentPrice": 3.48
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o8rk006p4ll35c958xmt",
+      "game": "8-ball-pool",
+      "product": "Golden Spin"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o8wj006r4ll39srrul2g",
+      "game": "8-ball-pool",
+      "product": "5 Scratchers"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o96t006v4ll36ntg9zch",
+      "game": "8-ball-pool",
+      "product": "20 Cash"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o9hg006z4ll3r43kvwdc",
+      "game": "8-ball-pool",
+      "product": "15 Scratchers"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o9mk00714ll3b132q54p",
+      "game": "8-ball-pool",
+      "product": "Pool Coda Bundle"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o9rx00734ll30g6nh0ib",
+      "game": "8-ball-pool",
+      "product": "50 Cash"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08oa2300774ll3rbbfg51h",
+      "game": "8-ball-pool",
+      "product": "110 Cash"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08oac9007b4ll3db1jfyu9",
+      "game": "8-ball-pool",
+      "product": "250 Cash"
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08o8ce006m4ll3125ukfnm",
+      "game": "blood-strike",
+      "product": "Strike Pass Premium",
+      "currentPrice": 7.65
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08o7s4006e4ll3eabh62t0",
+      "game": "blood-strike",
+      "product": "Ultra Skin Lucky Chest",
+      "currentPrice": 0.45
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08nsdq001p4ll3tzcj0qt9",
+      "game": "mobile-legends-global",
+      "product": "Twilight Pass",
+      "currentPrice": 8.49
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08ogwx009h4ll3grtpr1ha",
+      "game": "free-fire-id",
+      "product": "12 Diamonds",
+      "currentPrice": 0.11
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08odxk008j4ll3bqaeuh99",
+      "game": "free-fire-my-sg",
+      "product": "310 Diamonds",
+      "currentPrice": 2.83,
+      "target": 2.83,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 2.85,
+        "label": "310 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oedp008p4ll3od6yle7v",
+      "game": "free-fire-my-sg",
+      "product": "1060 Diamonds",
+      "currentPrice": 9.18,
+      "target": 9.18,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 9.2,
+        "label": "1060 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oeit008r4ll31gduyeqs",
+      "game": "free-fire-my-sg",
+      "product": "2180 Diamonds",
+      "currentPrice": 18.27,
+      "target": 18.27,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 18.29,
+        "label": "2180 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oent008t4ll3jdi74vtt",
+      "game": "free-fire-my-sg",
+      "product": "5600 Diamonds",
+      "currentPrice": 45.97,
+      "target": 45.97,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 45.99,
+        "label": "5600 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08odnj008f4ll3cks6a2tz",
+      "game": "free-fire-my-sg",
+      "product": "100 Diamonds",
+      "currentPrice": 0.93,
+      "target": 0.93,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.95,
+        "label": "100 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oe2u008l4ll3voyf48oj",
+      "game": "free-fire-my-sg",
+      "product": "520 Diamonds",
+      "currentPrice": 4.67,
+      "target": 4.67,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 4.69,
+        "label": "520 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "cost-protected",
+      "productId": "cmx08oeuh008v4ll3vof5aeh4",
+      "game": "free-fire-my-sg",
+      "product": "11500 Diamonds",
+      "currentPrice": 94.98,
+      "target": 90.97,
+      "cost": 91.36,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 90.99,
+        "label": "11500 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08of9q008y4ll3ykgcozvp",
+      "game": "free-fire-ph",
+      "product": "20 Diamonds",
+      "currentPrice": 0.16
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ofet00904ll36ld4k4a0",
+      "game": "free-fire-ph",
+      "product": "40 Diamonds",
+      "currentPrice": 0.32,
+      "target": 0.37,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 25,
+          "price": 0.26,
+          "label": "25 Diamonds"
+        },
+        "upper": {
+          "total": 50,
+          "price": 0.5,
+          "label": "50 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ofk200924ll3nph8tx5b",
+      "game": "free-fire-ph",
+      "product": "100 Diamonds",
+      "currentPrice": 0.82,
+      "target": 0.93,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.95,
+        "label": "100 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ofp300944ll34l3z0ho3",
+      "game": "free-fire-ph",
+      "product": "205 Diamonds",
+      "currentPrice": 1.63,
+      "target": 1.89,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 100,
+          "price": 0.95,
+          "label": "100 Diamonds"
+        },
+        "upper": {
+          "total": 310,
+          "price": 2.85,
+          "label": "310 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ofuh00964ll3l8y76wk5",
+      "game": "free-fire-ph",
+      "product": "420 Diamonds",
+      "currentPrice": 3.26,
+      "target": 3.76,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 310,
+          "price": 2.85,
+          "label": "310 Diamonds"
+        },
+        "upper": {
+          "total": 520,
+          "price": 4.69,
+          "label": "520 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08og0700984ll3qsfvtjgz",
+      "game": "free-fire-ph",
+      "product": "650 Diamonds",
+      "currentPrice": 4.89,
+      "target": 6.94,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 520,
+          "price": 4.69,
+          "label": "520 Diamonds"
+        },
+        "upper": {
+          "total": 1060,
+          "price": 9.2,
+          "label": "1060 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08og5r009a4ll3vvonhtrf",
+      "game": "free-fire-ph",
+      "product": "1100 Diamonds",
+      "currentPrice": 8.15,
+      "target": 13.74,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1060,
+          "price": 9.2,
+          "label": "1060 Diamonds"
+        },
+        "upper": {
+          "total": 2180,
+          "price": 18.29,
+          "label": "2180 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ogbi009c4ll3rpuyhj3y",
+      "game": "free-fire-ph",
+      "product": "2250 Diamonds",
+      "currentPrice": 16.3,
+      "target": 32.13,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 2180,
+          "price": 18.29,
+          "label": "2180 Diamonds"
+        },
+        "upper": {
+          "total": 5600,
+          "price": 45.99,
+          "label": "5600 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08ocsr00834ll3qumrhnvp",
+      "game": "free-fire-my-sg",
+      "product": "Weekly Lite",
+      "currentPrice": 0.34
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08odsj008h4ll3nyqmjkzg",
+      "game": "free-fire-my-sg",
+      "product": "Weekly Membership",
+      "currentPrice": 1.58
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08oe8m008n4ll3ceogt6et",
+      "game": "free-fire-my-sg",
+      "product": "Monthly Membership",
+      "currentPrice": 7.64
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx7oucgz0001jxv24z9ijs5g",
+      "game": "magic-chess-go-go-global",
+      "product": "Weekly Pass",
+      "currentPrice": 1.78
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ocig007z4ll3ern5jaj0",
+      "game": "free-fire-my-sg",
+      "product": "25 Diamonds",
+      "currentPrice": 0.24,
+      "target": 0.24,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.26,
+        "label": "25 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08oiby00a14ll31j6lzeq0",
+      "game": "free-fire-id",
+      "product": "Weekly Membership",
+      "currentPrice": 1.62
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08oigw00a34ll3o3zikiwf",
+      "game": "free-fire-id",
+      "product": "BP card",
+      "currentPrice": 2.61
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08oiqw00a74ll3830oqgqb",
+      "game": "free-fire-id",
+      "product": "Monthly Membership",
+      "currentPrice": 7.46
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0afqcu0004k67357w2xd6i",
+      "game": "robux-giftcard",
+      "product": "362 Robux"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0afqnq0006k673b8u9quh2",
+      "game": "robux-giftcard",
+      "product": "557 Robux"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0afqyt0008k673vq7jd5e9",
+      "game": "robux-giftcard",
+      "product": "1,671 Robux"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0afr9t000ak6733tw7ftoq",
+      "game": "robux-giftcard",
+      "product": "2,785 Robux"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oi60009z4ll3ogpsh1nj",
+      "game": "free-fire-id",
+      "product": "140 Diamonds",
+      "currentPrice": 1.08,
+      "target": 1.89,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 100,
+          "price": 0.95,
+          "label": "100 Diamonds"
+        },
+        "upper": {
+          "total": 310,
+          "price": 2.85,
+          "label": "310 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oily00a54ll3rqvtmpvr",
+      "game": "free-fire-id",
+      "product": "355 Diamonds",
+      "currentPrice": 2.74,
+      "target": 3.76,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 310,
+          "price": 2.85,
+          "label": "310 Diamonds"
+        },
+        "upper": {
+          "total": 520,
+          "price": 4.69,
+          "label": "520 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oivu00a94ll3dgoffe94",
+      "game": "free-fire-id",
+      "product": "720 Diamonds",
+      "currentPrice": 5.49,
+      "target": 6.94,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 520,
+          "price": 4.69,
+          "label": "520 Diamonds"
+        },
+        "upper": {
+          "total": 1060,
+          "price": 9.2,
+          "label": "1060 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oj0s00ab4ll3a8zn4xvw",
+      "game": "free-fire-id",
+      "product": "1450 Diamonds",
+      "currentPrice": 10.68,
+      "target": 13.74,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1060,
+          "price": 9.2,
+          "label": "1060 Diamonds"
+        },
+        "upper": {
+          "total": 2180,
+          "price": 18.29,
+          "label": "2180 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oj5t00ad4ll302a9q57k",
+      "game": "free-fire-id",
+      "product": "2180 Diamonds",
+      "currentPrice": 18.27,
+      "target": 18.27,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 18.29,
+        "label": "2180 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ojax00af4ll3kuabh5pi",
+      "game": "free-fire-id",
+      "product": "3640 Diamonds",
+      "currentPrice": 27.45,
+      "target": 32.13,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 2180,
+          "price": 18.29,
+          "label": "2180 Diamonds"
+        },
+        "upper": {
+          "total": 5600,
+          "price": 45.99,
+          "label": "5600 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ojg300ah4ll3zuve6hhh",
+      "game": "free-fire-id",
+      "product": "7290 Diamonds",
+      "currentPrice": 55.04,
+      "target": 68.48,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 5600,
+          "price": 45.99,
+          "label": "5600 Diamonds"
+        },
+        "upper": {
+          "total": 11500,
+          "price": 90.99,
+          "label": "11500 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08ojl200aj4ll3kzilgx19",
+      "game": "free-fire-id",
+      "product": "36500 Diamonds",
+      "currentPrice": 275.62
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx08ojqd00al4ll3u7meydta",
+      "game": "free-fire-id",
+      "product": "73100 Diamonds",
+      "currentPrice": 552
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fkjfq0004zz845zhn8nk8",
+      "game": "valorant-kh",
+      "product": "1000 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fkj540002zz84xnplkmsl",
+      "game": "valorant-kh",
+      "product": "475 VP"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08oh74009l4ll380odgkzg",
+      "game": "free-fire-id",
+      "product": "50 Diamonds",
+      "currentPrice": 0.48,
+      "target": 0.48,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.5,
+        "label": "50 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08ohw0009v4ll339vrn5ml",
+      "game": "free-fire-id",
+      "product": "70 Diamonds",
+      "currentPrice": 0.62,
+      "target": 0.72,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 50,
+          "price": 0.5,
+          "label": "50 Diamonds"
+        },
+        "upper": {
+          "total": 100,
+          "price": 0.95,
+          "label": "100 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx7r2u1z0001tmcbvz0dkar6",
+      "game": "magic-chess-go-go-global",
+      "product": "Battle Discount",
+      "currentPrice": 0.84
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx7r2uru0003tmcbt7144x6n",
+      "game": "magic-chess-go-go-global",
+      "product": "Lukas's Battle",
+      "currentPrice": 0.84
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx7r2vg50005tmcboe1m9x4r",
+      "game": "free-fire-level-up-pass",
+      "product": "Weekly Lite",
+      "currentPrice": 0.34
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx7r2w510007tmcb0jns2qm8",
+      "game": "free-fire-level-up-pass",
+      "product": "Weekly Membership",
+      "currentPrice": 1.58
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx7r2wuy0009tmcb9vr4jx2b",
+      "game": "free-fire-level-up-pass",
+      "product": "Monthly Membership",
+      "currentPrice": 7.58
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fkkk9000czz84msli0qoz",
+      "game": "valorant-kh",
+      "product": "11000 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0g3wln0004idvyi8sky4iq",
+      "game": "valorant-sg",
+      "product": "1000 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0g3wvq0006idvy9k0zkbwi",
+      "game": "valorant-sg",
+      "product": "2050 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0g3x5t0008idvygwamczbq",
+      "game": "valorant-sg",
+      "product": "3650 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0g3xg0000aidvykf5e1le2",
+      "game": "valorant-sg",
+      "product": "5350 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0g3xpz000cidvyyfuipqp2",
+      "game": "valorant-sg",
+      "product": "11000 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ft1pa000212rijfsqgb8f",
+      "game": "valorant-id",
+      "product": "475 VP"
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0h2i9m0006x4xd5xn6ixsc",
+      "game": "free-fire-vietnam",
+      "product": "Weekly Lite",
+      "currentPrice": 0.54
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0h2j3n000cx4xdf51pqvne",
+      "game": "free-fire-vietnam",
+      "product": "Weekly Membership",
+      "currentPrice": 2.23
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0h2jyj000ix4xdj1w5f6uv",
+      "game": "free-fire-vietnam",
+      "product": "Monthly Membership",
+      "currentPrice": 9.78
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ft1yd000412ri4rqt242b",
+      "game": "valorant-id",
+      "product": "1000 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ft26r000612riuitfzel4",
+      "game": "valorant-id",
+      "product": "2050 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ft2ft000812ricg5fkjv1",
+      "game": "valorant-id",
+      "product": "3650 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ft2py000a12rins4mw8pj",
+      "game": "valorant-id",
+      "product": "5350 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ft2y2000c12rit7zwd20s",
+      "game": "valorant-id",
+      "product": "11000 VP"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h2hzl0004x4xdk6m32sd8",
+      "game": "free-fire-vietnam",
+      "product": "51 Diamonds",
+      "currentPrice": 0.64,
+      "target": 0.72,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 50,
+          "price": 0.5,
+          "label": "50 Diamonds"
+        },
+        "upper": {
+          "total": 100,
+          "price": 0.95,
+          "label": "100 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h2ijs0008x4xdshw5g4m5",
+      "game": "free-fire-vietnam",
+      "product": "113 Diamonds",
+      "currentPrice": 1.42,
+      "target": 1.89,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 100,
+          "price": 0.95,
+          "label": "100 Diamonds"
+        },
+        "upper": {
+          "total": 310,
+          "price": 2.85,
+          "label": "310 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nwtm002v4ll3vm3xjwc8",
+      "game": "mobile-legends-indonesia",
+      "product": "11 + 1 Diamonds",
+      "currentPrice": 0.27,
+      "target": 0.27,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.29,
+        "label": "12 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsid"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h2jdn000ex4xdo7ptkwcv",
+      "game": "free-fire-vietnam",
+      "product": "566 Diamonds",
+      "currentPrice": 4.53,
+      "target": 6.94,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 520,
+          "price": 4.69,
+          "label": "520 Diamonds"
+        },
+        "upper": {
+          "total": 1060,
+          "price": 9.2,
+          "label": "1060 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h2jnn000gx4xdcp2gc64p",
+      "game": "free-fire-vietnam",
+      "product": "1132 Diamonds",
+      "currentPrice": 8.41,
+      "target": 13.74,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1060,
+          "price": 9.2,
+          "label": "1060 Diamonds"
+        },
+        "upper": {
+          "total": 2180,
+          "price": 18.29,
+          "label": "2180 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fkk020008zz841rfl1t7p",
+      "game": "valorant-kh",
+      "product": "3650 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fkka4000azz849d6xqh8v",
+      "game": "valorant-kh",
+      "product": "5350 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fprlt0002iyoskwagbh3s",
+      "game": "valorant-ph",
+      "product": "475 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fprx20004iyosn4um6bji",
+      "game": "valorant-ph",
+      "product": "1000 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fps7w0006iyosr28y9b5t",
+      "game": "valorant-ph",
+      "product": "2050 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fpsis0008iyos9rqytaa8",
+      "game": "valorant-ph",
+      "product": "3650 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fpsto000aiyosmqjnr8l0",
+      "game": "valorant-ph",
+      "product": "5350 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fpt51000ciyos0uhxwz23",
+      "game": "valorant-ph",
+      "product": "11000 VP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0g3wbi0002idvyc00mucba",
+      "game": "valorant-sg",
+      "product": "475 VP"
+    },
+    {
+      "status": "cost-protected",
+      "productId": "cmx0h5u99000i3sbsh3tdlfbd",
+      "game": "free-fire-taiwan",
+      "product": "925 Diamonds",
+      "currentPrice": 8.29,
+      "target": 6.94,
+      "cost": 7.528,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 520,
+          "price": 4.69,
+          "label": "520 Diamonds"
+        },
+        "upper": {
+          "total": 1060,
+          "price": 9.2,
+          "label": "1060 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5sll00063sbsvlyd72du",
+      "game": "free-fire-taiwan",
+      "product": "170 Diamonds",
+      "currentPrice": 1.68,
+      "target": 1.89,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 100,
+          "price": 0.95,
+          "label": "100 Diamonds"
+        },
+        "upper": {
+          "total": 310,
+          "price": 2.85,
+          "label": "310 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0h5sbj00043sbsng4ky0ug",
+      "game": "free-fire-taiwan",
+      "product": "Weekly Lite",
+      "currentPrice": 1.11
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0h5t5g000a3sbs8k4xe6la",
+      "game": "free-fire-taiwan",
+      "product": "Weekly Card",
+      "currentPrice": 2.08
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0h5tzd000g3sbsekxvb5nb",
+      "game": "free-fire-taiwan",
+      "product": "Booyah Pass",
+      "currentPrice": 6.23
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0h5uj6000k3sbszcp8bvja",
+      "game": "free-fire-taiwan",
+      "product": "Monthly Card",
+      "currentPrice": 8.9
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqgh10004zde5oll0kxv4",
+      "game": "honor-of-kings",
+      "product": "Double Token Lucky Bag",
+      "currentPrice": 0.36
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqgrz0006zde56zbeq6yd",
+      "game": "honor-of-kings",
+      "product": "Honor Point Value Pack",
+      "currentPrice": 0.36
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqh2t0008zde5iw209htc",
+      "game": "honor-of-kings",
+      "product": "Standard Purchase Rebate Pack",
+      "currentPrice": 0.36
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqhov000czde51lg7rdrx",
+      "game": "honor-of-kings",
+      "product": "Weekly Card",
+      "currentPrice": 1.06
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqhzq000ezde5tndi1hcg",
+      "game": "honor-of-kings",
+      "product": "Premium Purchase Rebate Pack",
+      "currentPrice": 1.31
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqile000izde58tk9uym5",
+      "game": "honor-of-kings",
+      "product": "Weekly Card Plus",
+      "currentPrice": 3.2
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5vx0000u3sbspq7nm6yd",
+      "game": "free-fire-taiwan",
+      "product": "5600 Diamonds",
+      "currentPrice": 45.97,
+      "target": 45.97,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 45.99,
+        "label": "5600 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "cost-protected",
+      "productId": "cmx0h5v32000o3sbswya8dagi",
+      "game": "free-fire-taiwan",
+      "product": "1875 Diamonds",
+      "currentPrice": 16.35,
+      "target": 13.74,
+      "cost": 15.035,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1060,
+          "price": 9.2,
+          "label": "1060 Diamonds"
+        },
+        "upper": {
+          "total": 2180,
+          "price": 18.29,
+          "label": "2180 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5vn3000s3sbsrrfwylqb",
+      "game": "free-fire-taiwan",
+      "product": "3800 Diamonds",
+      "currentPrice": 32.13,
+      "target": 32.13,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 2180,
+          "price": 18.29,
+          "label": "2180 Diamonds"
+        },
+        "upper": {
+          "total": 5600,
+          "price": 45.99,
+          "label": "5600 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5tpf000e3sbscgb8zo98",
+      "game": "free-fire-taiwan",
+      "product": "520 Diamonds",
+      "currentPrice": 4.67,
+      "target": 4.67,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 4.69,
+        "label": "520 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqg5w0002zde589h8s298",
+      "game": "honor-of-kings",
+      "product": "16 Tokens",
+      "currentPrice": 0.24
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5w75000w3sbs0ixpvtvg",
+      "game": "free-fire-taiwan",
+      "product": "7650 Diamonds",
+      "currentPrice": 62.58,
+      "target": 68.48,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 5600,
+          "price": 45.99,
+          "label": "5600 Diamonds"
+        },
+        "upper": {
+          "total": 11500,
+          "price": 90.99,
+          "label": "11500 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "cost-protected",
+      "productId": "cmx0h5wh3000y3sbsodq6q47i",
+      "game": "free-fire-taiwan",
+      "product": "9800 Diamonds",
+      "currentPrice": 79.99,
+      "target": 68.48,
+      "cost": 75.205,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 5600,
+          "price": 45.99,
+          "label": "5600 Diamonds"
+        },
+        "upper": {
+          "total": 11500,
+          "price": 90.99,
+          "label": "11500 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqhdr000azde5ys3snl4p",
+      "game": "honor-of-kings",
+      "product": "80 Tokens",
+      "currentPrice": 0.94
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqial000gzde5jqnseqp3",
+      "game": "honor-of-kings",
+      "product": "240 Tokens",
+      "currentPrice": 2.64
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqiwe000kzde58ptb8sd0",
+      "game": "honor-of-kings",
+      "product": "400 Tokens",
+      "currentPrice": 4.49
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqj77000mzde5bqwcn2ux",
+      "game": "honor-of-kings",
+      "product": "560 Tokens",
+      "currentPrice": 6.48
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqjig000ozde5bv2ggwju",
+      "game": "honor-of-kings",
+      "product": "830 Tokens",
+      "currentPrice": 8.98
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5ut3000m3sbs2t3gwd8t",
+      "game": "free-fire-taiwan",
+      "product": "1060 Diamonds",
+      "currentPrice": 9.18,
+      "target": 9.18,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 9.2,
+        "label": "1060 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5tfg000c3sbsxf9g7l4p",
+      "game": "free-fire-taiwan",
+      "product": "350 Diamonds",
+      "currentPrice": 3.28,
+      "target": 3.76,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 310,
+          "price": 2.85,
+          "label": "310 Diamonds"
+        },
+        "upper": {
+          "total": 520,
+          "price": 4.69,
+          "label": "520 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h2itp000ax4xdrxwm9ygk",
+      "game": "free-fire-vietnam",
+      "product": "283 Diamonds",
+      "currentPrice": 1.89,
+      "target": 1.89,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 100,
+          "price": 0.95,
+          "label": "100 Diamonds"
+        },
+        "upper": {
+          "total": 310,
+          "price": 2.85,
+          "label": "310 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy8ca0004isrzsmgc7b7d",
+      "game": "zepeto",
+      "product": "4680 Coins",
+      "currentPrice": 0.84
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy8r50008isrzcm03ie6q",
+      "game": "zepeto",
+      "product": "10200 Coins",
+      "currentPrice": 2.16
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy9cz000eisrz59f3kv6c",
+      "game": "zepeto",
+      "product": "9700 Coins",
+      "currentPrice": 1.63
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy9ka000gisrz5ct8tu7g",
+      "game": "zepeto",
+      "product": "21000 Coins",
+      "currentPrice": 4.29
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy9yx000kisrzhwms1xvu",
+      "game": "zepeto",
+      "product": "Premium (1M)",
+      "currentPrice": 4.55
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyadl000oisrzhdhlai9d",
+      "game": "zepeto",
+      "product": "25200 Coins",
+      "currentPrice": 4.08
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyakx000qisrz5i1qxg4k",
+      "game": "zepeto",
+      "product": "38900 Coins",
+      "currentPrice": 7.65
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqkfm000uzde5sfv41ypu",
+      "game": "honor-of-kings",
+      "product": "4180 Tokens",
+      "currentPrice": 44.99
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyazj000uisrzg0bvhj46",
+      "game": "zepeto",
+      "product": "40700 Coins",
+      "currentPrice": 6.58
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hybe4000yisrzrl1ch0qv",
+      "game": "zepeto",
+      "product": "62800 Coins",
+      "currentPrice": 12.21
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hybss0012isrzo9xsellf",
+      "game": "zepeto",
+      "product": "110000 Coins",
+      "currentPrice": 17.28
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyc7k0016isrzwxy5wtoz",
+      "game": "zepeto",
+      "product": "234000 Coins",
+      "currentPrice": 43.07
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hycm8001aisrzdaqra7fj",
+      "game": "zepeto",
+      "product": "300000 Coins",
+      "currentPrice": 46.99
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqkqh000wzde5qv357eud",
+      "game": "honor-of-kings",
+      "product": "8360 Tokens",
+      "currentPrice": 87.99
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqjtj000qzde5ho02s8kv",
+      "game": "honor-of-kings",
+      "product": "1245 Tokens",
+      "currentPrice": 13.29
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy84s0002isrzjzm5fxkz",
+      "game": "zepeto",
+      "product": "7 ZEMS",
+      "currentPrice": 0.54
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy8jr0006isrzrhv7w7cr",
+      "game": "zepeto",
+      "product": "14 ZEMS",
+      "currentPrice": 1.04
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy8yc000aisrzza36jaco",
+      "game": "zepeto",
+      "product": "29 ZEMS",
+      "currentPrice": 1.98
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy95o000cisrzo8hmsuni",
+      "game": "zepeto",
+      "product": "28 ZEMS",
+      "currentPrice": 1.81
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hy9rm000iisrz6d0658ym",
+      "game": "zepeto",
+      "product": "60 ZEMS",
+      "currentPrice": 3.94
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hya6a000misrzaegww16l",
+      "game": "zepeto",
+      "product": "58 ZEMS",
+      "currentPrice": 3.56
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyble0010isrz09xyud5l",
+      "game": "zepeto",
+      "product": "196 ZEMS",
+      "currentPrice": 11.79
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyb6x000wisrzkoos3btl",
+      "game": "zepeto",
+      "product": "128 ZEMS",
+      "currentPrice": 8.79
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hycew0018isrzurr8lrv2",
+      "game": "zepeto",
+      "product": "770 ZEMS",
+      "currentPrice": 42.99
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyc060014isrzvh9q2nx4",
+      "game": "zepeto",
+      "product": "323 ZEMS",
+      "currentPrice": 19.85
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5vd6000q3sbs581lgasm",
+      "game": "free-fire-taiwan",
+      "product": "2180 Diamonds",
+      "currentPrice": 18.27,
+      "target": 18.27,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 18.29,
+        "label": "2180 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyctl001cisrzgu8oz2ef",
+      "game": "zepeto",
+      "product": "1000 ZEMS",
+      "currentPrice": 58.69
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0i53ph0002wntz0qygs2jd",
+      "game": "mobile-legends-singapore",
+      "product": "5 Diamonds",
+      "currentPrice": 0.13
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hqk4q000szde5vbabdjg6",
+      "game": "honor-of-kings",
+      "product": "2508 Tokens",
+      "currentPrice": 26.49
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0i54do0008wntz0jq44a31",
+      "game": "mobile-legends-singapore",
+      "product": "Weekly Elite Pack",
+      "currentPrice": 1.03
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0i54lp000awntzt850m1df",
+      "game": "mobile-legends-singapore",
+      "product": "50 + 5 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 1.03
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0i56lz000swntzna2leqfp",
+      "game": "mobile-legends-singapore",
+      "product": "383 + 46 Diamonds",
+      "currentPrice": 7.1,
+      "target": 8.24,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 408,
+          "price": 6.99,
+          "label": "408 Diamonds"
+        },
+        "upper": {
+          "total": 570,
+          "price": 9.5,
+          "label": "570 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0i551x000ewntzyfl9xoui",
+      "game": "mobile-legends-singapore",
+      "product": "Weekly Pass",
+      "currentPrice": 2.24
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0i55i4000iwntzmclceoyk",
+      "game": "mobile-legends-singapore",
+      "product": "150 + 15 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 3.06
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0i55q2000kwntza3suhf1q",
+      "game": "mobile-legends-singapore",
+      "product": "Monthly Elite Pack",
+      "currentPrice": 5.08
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0i565w000owntzce9i2f9n",
+      "game": "mobile-legends-singapore",
+      "product": "250 + 25 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 5.08
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0i56tw000uwntz8cvd1si3",
+      "game": "mobile-legends-singapore",
+      "product": "500 + 65 Diamonds (First Top-Up Bonus)",
+      "currentPrice": 10.35
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ih0o8000efavothkui0by",
+      "game": "genshin-impact-global",
+      "product": "Blessing of the Welkin Moon"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikc380002koqh3dp8ng0a",
+      "game": "growtopia",
+      "product": "1 - Year Subscription Token"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikcd40004koqhbzhe166s",
+      "game": "growtopia",
+      "product": "Bandages Value Pack"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikcn20006koqhxt4g816x",
+      "game": "growtopia",
+      "product": "Chest O' Gems"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikcx00008koqh6gqqca9o",
+      "game": "growtopia",
+      "product": "Dungeon Pass"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0i55a0000gwntzm2asn99u",
+      "game": "mobile-legends-singapore",
+      "product": "127 + 13 Diamonds",
+      "currentPrice": 2.58,
+      "target": 2.58,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 2.6,
+        "label": "140 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsmy"
+      }
+    },
+    {
+      "status": "cost-protected",
+      "productId": "cmx0i57ii0010wntzjkjxuo6d",
+      "game": "mobile-legends-singapore",
+      "product": "1252 + 194 Diamonds",
+      "currentPrice": 22.49,
+      "target": 21.74,
+      "cost": 22.71,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 1278,
+          "price": 20.5,
+          "label": "1278 Diamonds"
+        },
+        "upper": {
+          "total": 1470,
+          "price": 23,
+          "label": "1470 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "cost-protected",
+      "productId": "cmx0i57qr0012wntzl7gk95q0",
+      "game": "mobile-legends-singapore",
+      "product": "2501 + 475 Diamonds",
+      "currentPrice": 46.03,
+      "target": 42.24,
+      "cost": 45.55,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 2398,
+          "price": 38,
+          "label": "2398 Diamonds"
+        },
+        "upper": {
+          "total": 3005,
+          "price": 46.5,
+          "label": "3005 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0i56dw000qwntzp8rtq5r2",
+      "game": "mobile-legends-singapore",
+      "product": "317 + 38 Diamonds",
+      "currentPrice": 5.98,
+      "target": 5.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 6,
+        "label": "355 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsmy"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0i545n0006wntz85r8tqz8",
+      "game": "mobile-legends-singapore",
+      "product": "38 + 4 Diamonds",
+      "currentPrice": 0.81,
+      "target": 0.81,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 28,
+          "price": 0.69,
+          "label": "28 Diamonds"
+        },
+        "upper": {
+          "total": 55,
+          "price": 0.95,
+          "label": "55 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0igzae0004favo6iwbvdvq",
+      "game": "genshin-impact-global",
+      "product": "300 + 30 Genesis Crystals"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0igzke0006favo974t29g7",
+      "game": "genshin-impact-global",
+      "product": "980 + 110 Genesis Crystals"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0igz0e0002favojwrhojgp",
+      "game": "genshin-impact-global",
+      "product": "60 Genesis Crystals"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0igzub0008favoj4u6ahr6",
+      "game": "genshin-impact-global",
+      "product": "1980 + 260 Genesis Crystals"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ih04a000afavoc4kdhp0v",
+      "game": "genshin-impact-global",
+      "product": "3280 + 600 Genesis Crystals"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ih0e8000cfavojxilletz",
+      "game": "genshin-impact-global",
+      "product": "6480 + 1600 Genesis Crystals"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0i55y0000mwntzvymndsba",
+      "game": "mobile-legends-singapore",
+      "product": "254 + 30 Diamonds",
+      "currentPrice": 4.76,
+      "target": 5.43,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 279,
+          "price": 4.99,
+          "label": "279 Diamonds"
+        },
+        "upper": {
+          "total": 336,
+          "price": 5.89,
+          "label": "336 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0i57yw0014wntzui75o5g8",
+      "game": "mobile-legends-singapore",
+      "product": "6252 + 1250 Diamonds",
+      "currentPrice": 112.98,
+      "target": 112.98,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 113,
+        "label": "7502 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsmy"
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikd6y000akoqhvwg9epdq",
+      "game": "growtopia",
+      "product": "Gem Abundance"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikdgu000ckoqhmja5beyx",
+      "game": "growtopia",
+      "product": "Gem Bounty"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikdqr000ekoqhv3fg5942",
+      "game": "growtopia",
+      "product": "Gem Fountain"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ike0o000gkoqhcevj1d3p",
+      "game": "growtopia",
+      "product": "It's Rainin' Gems"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikeav000ikoqhhahgchz1",
+      "game": "growtopia",
+      "product": "Road to Glory"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikekw000kkoqh9n1df6q1",
+      "game": "growtopia",
+      "product": "Royal Grow Pass"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ikeut000mkoqh6v2gepsw",
+      "game": "growtopia",
+      "product": "Scrolls Value Pack"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ip9h100061237tk9rwun5",
+      "game": "honkai-impact-3rd-kh",
+      "product": "330 B-Chips"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ipa1k000a1237rnj3veqz",
+      "game": "honkai-impact-3rd-kh",
+      "product": "Monthly-Card"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ipb6u000i1237q3hm1x5h",
+      "game": "honkai-impact-3rd-kh",
+      "product": "1320 Crystals"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ipawf000g1237zpmao6qv",
+      "game": "honkai-impact-3rd-kh",
+      "product": "1320 B-Chips"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ipc1z000o1237e6vlrdff",
+      "game": "honkai-impact-3rd-kh",
+      "product": "3300 Crystals"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ipbh6000k1237r6v3tmsy",
+      "game": "honkai-impact-3rd-kh",
+      "product": "1980 B-Chips"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j5xwo000225xyrsica3pf",
+      "game": "telegram-stars",
+      "product": "50 Stars"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ipbrm000m1237fmumokch",
+      "game": "honkai-impact-3rd-kh",
+      "product": "3300 B-Chips"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ipcck000q12372fv8fg05",
+      "game": "honkai-impact-3rd-kh",
+      "product": "6600 B-Chips"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ip96j00041237mdqxtai5",
+      "game": "honkai-impact-3rd-kh",
+      "product": "65 Crystals"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ixdye00021krlvb68jvly",
+      "game": "sausage-man",
+      "product": "61 Candies"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ixe6x00041krlyk9p9m4o",
+      "game": "sausage-man",
+      "product": "186 Candies"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ixef800061krlu39vb433",
+      "game": "sausage-man",
+      "product": "318 Candies"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ixeng00081krl3fbqr1x1",
+      "game": "sausage-man",
+      "product": "686 Candies"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ixf3y000c1krl8bcarj0o",
+      "game": "sausage-man",
+      "product": "2118 Candies"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ixfch000e1krllj3spqt2",
+      "game": "sausage-man",
+      "product": "3548 Candies"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ixfkt000g1krl7t8hz53d",
+      "game": "sausage-man",
+      "product": "7108 Candies"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ip9rd00081237tflbd5vh",
+      "game": "honkai-impact-3rd-kh",
+      "product": "330 Crystals"
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx1fp1m70002r35ij1wdizfz",
+      "game": "free-fire-level-up-pass",
+      "product": "Level Up Package - Level 6",
+      "currentPrice": 0.34
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx1fp2230004r35io46qjcid",
+      "game": "free-fire-level-up-pass",
+      "product": "Level Up Package - Level 10",
+      "currentPrice": 0.7
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx1fp2hb0006r35i912n15g6",
+      "game": "free-fire-level-up-pass",
+      "product": "Level Up Package - Level 20",
+      "currentPrice": 0.7
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx1fp2wi0008r35ihh9wqkfv",
+      "game": "free-fire-level-up-pass",
+      "product": "Level Up Package - Level 25",
+      "currentPrice": 0.7
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx1fp3c4000ar35ijwmghwe1",
+      "game": "free-fire-level-up-pass",
+      "product": "Level Up Package - Level 15",
+      "currentPrice": 0.7
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx1fp3rd000cr35i9llt1hq2",
+      "game": "free-fire-level-up-pass",
+      "product": "Level Up Package - Level 30",
+      "currentPrice": 1.04
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gf95j000akop8fwl0j0fo",
+      "game": "league-of-legends-kh",
+      "product": "6500 RP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gf9fo000ckop8iqw6ugiq",
+      "game": "league-of-legends-kh",
+      "product": "13500 RP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gf8lt0006kop8ugz5q2sz",
+      "game": "league-of-legends-kh",
+      "product": "2800 RP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gf8bv0004kop8znh7k20z",
+      "game": "league-of-legends-kh",
+      "product": "1380 RP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j6279000x25xyaiz68p9h",
+      "game": "telegram-premium",
+      "product": "Premium 3 months"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gf8vn0008kop8p9s3rvng",
+      "game": "league-of-legends-kh",
+      "product": "4500 RP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j5y6p000425xy4gw757mm",
+      "game": "telegram-stars",
+      "product": "100 Stars"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j62r2001125xy74fziif0",
+      "game": "telegram-premium",
+      "product": "Premium 12 months"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j5yqq000825xyhztpiu31",
+      "game": "telegram-stars",
+      "product": "250 Stars"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j5z0m000a25xyd903addi",
+      "game": "telegram-stars",
+      "product": "500 Stars"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j5zkl000e25xybe23hjjt",
+      "game": "telegram-stars",
+      "product": "1000 Stars"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j60og000m25xy2vl2lhpx",
+      "game": "telegram-stars",
+      "product": "5000 Stars"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0j62h5000z25xyx9ftaeh0",
+      "game": "telegram-premium",
+      "product": "Premium 6 months"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1giu0r00041fcfn0pl83en",
+      "game": "stumble-guys",
+      "product": "800 Gems"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1giub200061fcf8fzjmwj1",
+      "game": "stumble-guys",
+      "product": "120 Tokens"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1giul800081fcfq1sxy3o6",
+      "game": "stumble-guys",
+      "product": "1600 Gems + 75 Tokens"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1giuvb000a1fcfhktcgxpj",
+      "game": "stumble-guys",
+      "product": "5000 Gems + 275 Tokens"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1giv5g000c1fcfqavhfzcx",
+      "game": "stumble-guys",
+      "product": "1300 Tokens"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gtsmo0002mt4w0zbc9mho",
+      "game": "minecraft-giftcard",
+      "product": "330 Minecoins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gtsy70004mt4w5vh7pdwe",
+      "game": "minecraft-giftcard",
+      "product": "1720 Minecoins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gtt960006mt4wgrw6liz3",
+      "game": "minecraft-giftcard",
+      "product": "3500 Minecoins"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nx3p002z4ll3f2n1r41c",
+      "game": "mobile-legends-indonesia",
+      "product": "25 + 3 Diamonds",
+      "currentPrice": 0.53,
+      "target": 0.53,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.55,
+        "label": "28 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsmy"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx08nx8n00314ll3nctl59kv",
+      "game": "mobile-legends-indonesia",
+      "product": "40 + 4 Diamonds",
+      "currentPrice": 0.81,
+      "target": 0.81,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 28,
+          "price": 0.69,
+          "label": "28 Diamonds"
+        },
+        "upper": {
+          "total": 55,
+          "price": 0.95,
+          "label": "55 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0afq1j0002k6736hgux2xx",
+      "game": "robux-giftcard",
+      "product": "279 Robux"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gnw7v0002qauxt7jvv61e",
+      "game": "wild-rift-kh",
+      "product": "425 Wild Cores"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gnwg80004qauxdmgexyhq",
+      "game": "wild-rift-kh",
+      "product": "1000 Wild Cores"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gnwol0006qauxczwzw6jr",
+      "game": "wild-rift-kh",
+      "product": "1850 Wild Cores"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gnwxn0008qauxbngyxu0n",
+      "game": "wild-rift-kh",
+      "product": "3275 Wild Cores"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gnx5r000aqauxqd78r4ni",
+      "game": "wild-rift-kh",
+      "product": "4800 Wild Cores"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gnxdt000cqaux2tm3z3jw",
+      "game": "wild-rift-kh",
+      "product": "10000 Wild Cores"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gitpy00021fcfidg7pshn",
+      "game": "stumble-guys",
+      "product": "250 Gems"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gttk10008mt4w52xo37hh",
+      "game": "minecraft-giftcard",
+      "product": "8800 Minecoins"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0i53xo0004wntzvqzmbbsz",
+      "game": "mobile-legends-singapore",
+      "product": "13 + 1 Diamonds",
+      "currentPrice": 0.36,
+      "target": 0.36,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 12,
+          "price": 0.29,
+          "label": "12 Diamonds"
+        },
+        "upper": {
+          "total": 22,
+          "price": 0.45,
+          "label": "22 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx1gf81r0002kop8yro20310",
+      "game": "league-of-legends-kh",
+      "product": "575 RP"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx08o118004g4ll3hl98pw13",
+      "game": "delta-force",
+      "product": "1480 Delta Coins"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0fkjpw0006zz84l83tjtwm",
+      "game": "valorant-kh",
+      "product": "2050 VP"
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h2ka0000kx4xdlyvgephx",
+      "game": "free-fire-vietnam",
+      "product": "2830 Diamonds",
+      "currentPrice": 20.1,
+      "target": 32.13,
+      "basis": {
+        "type": "average-neighbours",
+        "lower": {
+          "total": 2180,
+          "price": 18.29,
+          "label": "2180 Diamonds"
+        },
+        "upper": {
+          "total": 5600,
+          "price": 45.99,
+          "label": "5600 Diamonds"
+        }
+      }
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ip8w400021237a44ybe9r",
+      "game": "honkai-impact-3rd-kh",
+      "product": "65 B-Chips"
+    },
+    {
+      "status": "no-common-moon-game",
+      "productId": "cmx0ixevp000a1krl9fzsudfp",
+      "game": "sausage-man",
+      "product": "1378 Candies"
+    },
+    {
+      "status": "no-matching-moon-product",
+      "productId": "cmx0hyas7000sisrzenhpzcre",
+      "game": "zepeto",
+      "product": "125 ZEMS",
+      "currentPrice": 7.84
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h2hph0002x4xdk9eb3n0v",
+      "game": "free-fire-vietnam",
+      "product": "25 Diamonds",
+      "currentPrice": 0.24,
+      "target": 0.24,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.26,
+        "label": "25 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0i54u0000cwntz3b7vl5hj",
+      "game": "mobile-legends-singapore",
+      "product": "64 + 6 Diamonds",
+      "currentPrice": 1.28,
+      "target": 1.28,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 1.3,
+        "label": "70 Diamonds",
+        "url": "https://moonmlbb.com/game/mobile-legendsmy"
+      }
+    },
+    {
+      "status": "already-cheaper",
+      "productId": "cmx0h5s1d00023sbsfg71tu98",
+      "game": "free-fire-taiwan",
+      "product": "100 Diamonds",
+      "currentPrice": 0.93,
+      "target": 0.93,
+      "basis": {
+        "type": "exact",
+        "moonPrice": 0.95,
+        "label": "100 Diamonds",
+        "url": "https://moonmlbb.com/game/free-fire-sgkh1"
+      }
+    }
+  ]
+}

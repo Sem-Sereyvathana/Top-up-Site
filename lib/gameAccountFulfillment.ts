@@ -1,7 +1,10 @@
 import { prisma } from "./prisma";
-import { notifyTelegram, escapeHtml } from "./telegram";
+import { notifyTelegramTopic, escapeHtml } from "./telegram";
 import { isDemoMode } from "./simMode";
+import { queueGroupReceiptIfComplete } from "./groupReceipt";
+import { notifyCustomerOrder } from "./customerTelegram";
 import { NextResponse } from "next/server";
+import { commitAccountStock, releaseAccountStock } from "./marketplaceStock";
 
 // Webhook handling for Accounts marketplace orders — same pattern as
 // gameItemFulfillment.ts. On a confirmed payment, inside the same
@@ -66,7 +69,8 @@ export async function handleGameAccountOrderWebhook(
         data: { failureReason: `PAYMENT MISMATCH — ${reason}` },
       });
 
-      await notifyTelegram(
+      await notifyTelegramTopic(
+        "payment-review",
         `🚨 <b>Payment mismatch on Account order ${escapeHtml(order.orderNumber)}</b>\n` +
           `${escapeHtml(reason)}\n` +
           `Order NOT marked paid. Manual review required.`
@@ -104,13 +108,12 @@ export async function handleGameAccountOrderWebhook(
         }
 
         if (uniqueIds.length) {
-          // Also flip `active` off here — a sold unique-login account has
           // nothing left to sell, so it shouldn't keep showing as "Active"
           // in the admin table (see GET /api/admin/accounts, which now
           // hides sold+inactive accounts from the default list too).
           await tx.gameAccount.updateMany({
             where: { id: { in: uniqueIds } },
-            data: { sold: true, active: false },
+            data: { sold: true, active: false, reservedStock: { decrement: 1 } },
           });
         }
 
@@ -138,6 +141,10 @@ export async function handleGameAccountOrderWebhook(
             where: { id: it.gameAccountId },
             data: { stock: { decrement: it.quantity } },
           });
+          await tx.gameAccount.updateMany({
+            where: { id: it.gameAccountId, reservedStock: { gte: it.quantity } },
+            data: { reservedStock: { decrement: it.quantity } },
+          });
         }
       });
     } catch (err: any) {
@@ -151,8 +158,9 @@ export async function handleGameAccountOrderWebhook(
           where: { id: order.id },
           data: { status: "FAILED", failureReason: `Out of stock: ${title}` },
         });
-        await notifyTelegram(
-          `⚠️ <b>Paid order couldn't be fulfilled — out of stock</b>\n` +
+        await notifyTelegramTopic(
+          "reports",
+          `🚨 <b>Account order out of stock</b>\n` +
             `<b>#${escapeHtml(order.orderNumber)}</b>\n${escapeHtml(title)}\n` +
             `Payment was received but there wasn't enough stock to deliver. Refund the buyer or top up stock and resolve manually.`
         );
@@ -161,25 +169,20 @@ export async function handleGameAccountOrderWebhook(
       throw err;
     }
 
-    const baseUrl = process.env.PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || "";
-    const link = baseUrl
-      ? `\n<a href="${baseUrl}/admin/account-orders">Open in admin</a>`
-      : "";
-    const lines = order.items
-      .map((it) => (it.quantity > 1 ? `${it.title} ×${it.quantity}` : it.title))
-      .join(", ");
-
-    await notifyTelegram(
-      `🕹️ <b>New paid Account order</b>\n` +
-        `<b>#${escapeHtml(order.orderNumber)}</b>\n` +
-        `${escapeHtml(lines)}\n` +
-        `Delivery: ${order.deliveryMode}${order.customerContact ? ` · Contact: ${escapeHtml(order.customerContact)}` : ""}\n` +
-        `Amount: $${order.amountUsd.toFixed(2)}${link}`
-    );
+    // Account orders complete at payment (stock is handed over in the same
+    // transaction above) — so a combined checkout may now be fully complete.
+    if (order.paymentGroupId) {
+      await queueGroupReceiptIfComplete(order.paymentGroupId);
+    }
+    await notifyCustomerOrder(order, "COMPLETED", `/order/accounts?number=${encodeURIComponent(order.orderNumber)}`);
+    // Only failures above notify the Reports topic.
   } else if (event === "payment.expired" || event === "payment.failed") {
-    await prisma.gameAccountOrder.update({
-      where: { id: order.id },
-      data: { status: "FAILED", failureReason: `KHPay: ${event}` },
+    await prisma.$transaction(async (tx) => {
+      const current = await tx.gameAccountOrder.findUnique({ where: { id: order.id }, include: { items: true } });
+      if (current?.status === "PENDING") {
+        await releaseAccountStock(tx, current.items);
+        await tx.gameAccountOrder.update({ where: { id: order.id }, data: { status: "FAILED", failureReason: `KHPay: ${event}` } });
+      }
     });
   }
 

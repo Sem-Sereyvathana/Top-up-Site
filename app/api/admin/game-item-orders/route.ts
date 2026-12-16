@@ -17,8 +17,17 @@ export async function GET(req: NextRequest) {
   const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
   const pageSize = 20;
 
-  const where: any = {};
-  if (status !== "ALL") where.status = status;
+  const requestedStatus = status === "PROCESSING" ? "PAID" : status;
+  // Item Orders is the manual-delivery queue. Completed/refunded items are
+  // kept in the general Orders history instead.
+  const delivery = searchParams.get("delivery") || "ALL";
+  const where: any = { status: "PAID" };
+  if (delivery === "DIRECT" || delivery === "MANUAL") {
+    where.deliveryMode = delivery === "DIRECT" ? "DIRECT" : { not: "DIRECT" };
+  }
+  if (requestedStatus !== "ALL" && requestedStatus !== "PAID") {
+    return NextResponse.json({ orders: [], total: 0, totalPages: 1 });
+  }
   if (q) {
     where.OR = [
       { orderNumber: { contains: q, mode: "insensitive" } },

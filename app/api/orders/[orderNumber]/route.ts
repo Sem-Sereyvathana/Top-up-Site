@@ -46,20 +46,33 @@ export async function GET(
     return NextResponse.json({ error: "Too many requests. Please wait a bit and try again." }, { status: 429 });
   }
 
-  // Auto top-up still waiting on the supplier? Check on it now (no-op for
-  // every other order).
+  // Fetch only the identity needed for authorization before doing any supplier
+  // work. A guessed order number must not be able to trigger FazerCards sync.
   const pending = await prisma.order.findUnique({
     where: { orderNumber },
-    select: { id: true, status: true },
+    select: { id: true, status: true, userId: true },
   });
-  if (pending?.status === "PROCESSING") await syncSupplierOrder(pending.id);
+  if (!pending) {
+    return NextResponse.json({ error: "Order not found" }, { status: 404 });
+  }
+
+  // Owner-only: authorize before any side effect (including supplier sync).
+  // Keep the same generic 404 so order numbers cannot be enumerated.
+  const user = await getCurrentUserRecord();
+  if (!user || !pending.userId || user.id !== pending.userId) {
+    return NextResponse.json({ error: "Order not found" }, { status: 404 });
+  }
+
+  // Auto top-up still waiting on the supplier? Check on it now (no-op for
+  // every other order). This is intentionally after the ownership check.
+  if (pending.status === "PROCESSING") await syncSupplierOrder(pending.id);
 
   const order = await prisma.order.findUnique({
     where: { orderNumber },
     include: {
-      game: { select: { name: true, slug: true } },
+      game: { select: { name: true, slug: true, currencyName: true, giftcardTutorialUrl: true } },
       product: { select: { name: true } },
-      items: { select: { name: true, amount: true, bonus: true, quantity: true, unitPriceUsd: true } },
+      items: { select: { name: true, amount: true, bonus: true, quantity: true, unitPriceUsd: true, product: { select: { supplierOfferId: true } } } },
     },
   });
 
@@ -67,11 +80,10 @@ export async function GET(
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
-  // Owner-only: an order number alone (6 characters, guessable) must never
-  // reveal order details. Only the signed-in buyer who placed the order may
-  // see it — everyone else gets the same 404 as a non-existent order.
-  const user = await getCurrentUserRecord();
-  if (!user || !order.userId || user.id !== order.userId) {
+  // Owner-only: the identity check above happens before supplier sync; this
+  // second check uses the refreshed row for the response and preserves the
+  // generic 404 behavior if the order changed or was removed meanwhile.
+  if (!order.userId || user.id !== order.userId) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
@@ -114,12 +126,17 @@ export async function GET(
     status: order.status,
     gameName: order.game.name,
     gameSlug: order.game.slug,
+    currencyName: order.game.currencyName,
+    giftcardTutorialUrl: order.game.giftcardTutorialUrl,
     productName: order.product.name,
-    items: order.items,
+    items: order.items.map((item) => ({
+      ...item,
+      supplierOfferId: item.product.supplierOfferId,
+      product: undefined,
+    })),
     playerUid: order.playerUid,
     serverId: order.serverId,
     amountUsd: order.amountUsd,
-    amountKhr: order.amountKhr,
     paymentMethod: order.paymentMethod,
     paymentRef: order.paymentRef,
     paymentUrl: order.paymentUrl,

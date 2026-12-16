@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useCurrency } from "@/lib/currency";
+import { checkoutCurrencyTotal, checkoutLineLabel } from "@/lib/productDisplay";
 import {
   Clock,
   CheckCircle2,
@@ -23,12 +25,12 @@ interface OrderPayment {
   status: string;
   gameName: string;
   gameSlug: string;
+  currencyName: string;
   productName: string;
-  items?: { name: string; amount: number; bonus: number; quantity: number; unitPriceUsd: number }[];
+  items?: { name: string; amount: number; bonus: number; quantity: number; unitPriceUsd: number; supplierOfferId?: string | null }[];
   playerUid: string;
   serverId: string | null;
   amountUsd: number;
-  amountKhr: number | null;
   paymentMethod: string;
   paymentRef: string | null;
   paymentUrl: string | null;
@@ -264,9 +266,9 @@ export default function CheckoutPage() {
           <div className="rounded-xl border border-red-400/40 bg-red-400/10 p-6 text-center">
             <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-2" />
             <p className="text-red-300">{error}</p>
-            <a href="/" className="inline-block mt-4 btn-primary">
+            <Link href="/" className="inline-block mt-4 btn-primary">
               Back to home
-            </a>
+            </Link>
           </div>
         )}
 
@@ -317,6 +319,9 @@ export default function CheckoutPage() {
                   {/* QR / redirect panel */}
                   <div className="mx-auto rounded-2xl border-2 border-fox-primary/30 bg-white p-4 shadow-xl shadow-fox-primary/20">
                     {order.qrString ? (
+                      // External provider-generated QR must stay native; Next Image
+                      // cannot optimize this dynamic URL safely.
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={`https://api.qrserver.com/v1/create-qr-code/?size=280x280&ecc=M&margin=2&data=${encodeURIComponent(order.qrString)}`}
                         alt="KHQR code"
@@ -366,11 +371,6 @@ export default function CheckoutPage() {
                       <div className="font-display text-3xl font-bold text-fox-primary">
                         {format(order.amountUsd)}
                       </div>
-                      {order.amountKhr && (
-                        <div className="text-sm text-fox-muted mt-0.5">
-                          \u2248 {order.amountKhr.toLocaleString()} \u17DB
-                        </div>
-                      )}
                     </div>
 
                     {remainingMs !== null && (
@@ -425,23 +425,39 @@ export default function CheckoutPage() {
                       </button>
                     </Row>
                     <Row label="Game">{order.gameName}</Row>
-                    {order.items && order.items.length > 1 ? (
-                      <>
-                        <Row label="Package">
-                          {order.items.reduce((sum, it) => sum + Math.max(0, it.amount) * it.quantity, 0).toLocaleString()} Robux
-                        </Row>
-                        <div className="flex justify-between text-sm">
-                          <span className="text-fox-muted">Breakdown</span>
-                          <span className="text-right text-xs text-fox-muted space-y-0.5">
-                            {order.items.map((it, i) => (
-                              <div key={i}>
-                                {it.amount.toLocaleString()} Robux{it.quantity > 1 ? ` ×${it.quantity}` : ""}
-                              </div>
-                            ))}
-                          </span>
-                        </div>
-                      </>
-                    ) : (
+                    {order.items && order.items.length > 1 ? (() => {
+                      const total = checkoutCurrencyTotal(
+                        order.items.map((item) => ({ ...item, supplierOfferId: item.supplierOfferId })),
+                      );
+                      return (
+                        <>
+                          <Row label="Package">
+                            {total !== null
+                              ? `${total.toLocaleString()} ${order.currencyName}`
+                              : "Multiple packages"}
+                          </Row>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-fox-muted">Breakdown</span>
+                            <span className="space-y-0.5 text-right text-xs text-fox-muted">
+                              {order.items.map((it, i) => (
+                                <div key={i}>
+                                  {checkoutLineLabel(
+                                    {
+                                      name: it.name,
+                                      amount: it.amount,
+                                      bonus: it.bonus,
+                                      quantity: it.quantity,
+                                      supplierOfferId: it.supplierOfferId,
+                                    },
+                                    order.currencyName,
+                                  )}
+                                </div>
+                              ))}
+                            </span>
+                          </div>
+                        </>
+                      );
+                    })() : (
                       <Row label="Package">{order.productName}</Row>
                     )}
                     <Row label="Player UID">

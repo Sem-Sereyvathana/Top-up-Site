@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
-import { generateOrderNumber, calcKhr } from "@/lib/utils";
+import { generateOrderNumber } from "@/lib/utils";
 import { initiatePayment } from "@/lib/payment";
 import { resolveDeliveryMode } from "@/lib/deliveryMode";
 import { getCurrentUser } from "@/lib/userAuth";
@@ -9,6 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/clientIp";
+import { reserveAccountStock, releaseAccountStock } from "@/lib/marketplaceStock";
 
 // Accounts marketplace checkout. Same pattern as game-item-orders, kept on
 // its own GameAccountOrder/GameAccountOrderItem tables — never joined
@@ -47,7 +48,7 @@ const STALE_PENDING_FALLBACK_MS = 30 * 60 * 1000; // 30 minutes
 
 async function expireStaleAccountOrders() {
   const now = new Date();
-  await prisma.gameAccountOrder.updateMany({
+  const stale = await prisma.gameAccountOrder.findMany({
     where: {
       status: "PENDING",
       OR: [
@@ -55,8 +56,17 @@ async function expireStaleAccountOrders() {
         { paymentExpiresAt: null, createdAt: { lt: new Date(now.getTime() - STALE_PENDING_FALLBACK_MS) } },
       ],
     },
-    data: { status: "FAILED", failureReason: "Payment window expired" },
+    select: { id: true, items: true },
   });
+  for (const order of stale) {
+    await prisma.$transaction(async (tx) => {
+      const claimed = await tx.gameAccountOrder.updateMany({
+        where: { id: order.id, status: "PENDING" },
+        data: { status: "FAILED", failureReason: "Payment window expired" },
+      });
+      if (claimed.count === 1) await releaseAccountStock(tx, order.items);
+    });
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -219,7 +229,6 @@ export async function POST(req: NextRequest) {
       ) / 100;
 
     const settings = await prisma.settings.findUnique({ where: { id: 1 } });
-    const exchangeRate = settings?.exchangeRate ?? 4100;
     const orderNumber = generateOrderNumber("AC");
     const userAgent = req.headers.get("user-agent") ?? "unknown";
 
@@ -228,12 +237,13 @@ export async function POST(req: NextRequest) {
     // shows up in their account History.
     const session = await getCurrentUser();
 
-    const order = await prisma.gameAccountOrder.create({
+    const order = await prisma.$transaction(async (tx) => {
+      await reserveAccountStock(tx, ids.map((id) => ({ id, quantity: mergedItems.get(id)! })));
+      return tx.gameAccountOrder.create({
       data: {
         orderNumber,
         customerContact: data.customerContact?.trim() || undefined,
         amountUsd: subtotalUsd,
-        amountKhr: calcKhr(subtotalUsd, exchangeRate),
         paymentMethod: data.paymentMethod,
         deliveryMode,
         status: "PENDING",
@@ -245,10 +255,12 @@ export async function POST(req: NextRequest) {
             gameAccountId: id,
             title: byId.get(id)!.title,
             quantity: mergedItems.get(id)!,
+            reservedQuantity: mergedItems.get(id)!,
             unitPriceUsd: byId.get(id)!.priceUsd,
           })),
         },
       },
+      });
     });
 
     const requestOrigin = req.nextUrl.origin;

@@ -1,34 +1,46 @@
-import { prisma } from "@/lib/prisma";
+import { getPublicStorefrontCatalog } from "@/lib/publicCatalog";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GameFilterBar from "@/components/GameFilterBar";
 import HeroCarousel from "@/components/HeroCarousel";
+import { getGameIdConfig } from "@/lib/gameIdConfig";
+import WelcomeMarqueeItems from "@/components/WelcomeMarqueeItems";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [games, banners] = await Promise.all([
-    prisma.game.findMany({
-      orderBy: [{ active: "desc" }, { featured: "desc" }, { sortOrder: "asc" }],
-      include: { Group: true },
-    }),
-    prisma.heroBanner.findMany({
-      where: { active: true },
-      orderBy: { sortOrder: "asc" },
-    }),
-  ]);
+  const [games, banners] = await getPublicStorefrontCatalog();
 
-  const gamesForFilter = games.map((game) => ({
-    id: game.id,
-    slug: game.slug,
-    name: game.name,
-    groupName: game.Group?.name ?? null,
-    publisher: game.publisher,
-    currencyName: game.currencyName,
-    imageUrl: game.imageUrl,
-    featured: game.featured,
-    active: game.active,
-  }));
+  const telegramPremium = games.find((game) => game.slug === "telegram-premium");
+  const telegramStars = games.find((game) => game.slug === "telegram-stars");
+  const gamesForFilter = [
+    ...games
+      .filter((game) => game.slug !== "telegram-premium" && game.slug !== "telegram-stars")
+      .map((game) => ({
+        id: game.id,
+        slug: game.slug,
+        name: game.name,
+        publisher: game.publisher,
+        currencyName: game.currencyName,
+        imageUrl: game.imageUrl,
+        featured: game.featured,
+        active: game.active,
+        hasServer: !!getGameIdConfig(game.slug)?.needsServer,
+      })),
+    ...(telegramPremium && telegramStars
+      ? [{
+          id: "telegram-combined",
+          slug: "telegram",
+          name: telegramPremium.name,
+          publisher: telegramPremium.publisher || "Telegram",
+          currencyName: telegramPremium.currencyName,
+          imageUrl: telegramPremium.imageUrl,
+          featured: telegramPremium.featured || telegramStars.featured,
+          active: telegramPremium.active && telegramStars.active,
+          hasServer: false,
+        }]
+      : []),
+  ];
 
   return (
     <>
@@ -42,9 +54,7 @@ export default async function HomePage() {
         >
           {/* Short text, so it's repeated enough times to fill wide screens
               and loop seamlessly (the animation shifts by exactly half). */}
-          {Array.from({ length: 20 }).map((_, i) => (
-            <span key={i}>សូមស្វាគមន៍មកកាន់ Sharu Store 🙏</span>
-          ))}
+          <WelcomeMarqueeItems count={20} />
         </div>
       </div>
 

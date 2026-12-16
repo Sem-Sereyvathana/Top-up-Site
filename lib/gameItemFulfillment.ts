@@ -1,7 +1,8 @@
 import { prisma } from "./prisma";
-import { notifyTelegram, escapeHtml } from "./telegram";
+import { notifyTelegramTopic, escapeHtml } from "./telegram";
 import { isDemoMode } from "./simMode";
 import { NextResponse } from "next/server";
+import { releaseGameItemStock } from "./marketplaceStock";
 
 // Webhook handling for Game Items marketplace orders — mirrors the Top-up
 // webhook branch in app/api/payment/webhook/[method]/route.ts but writes to
@@ -51,7 +52,8 @@ export async function handleGameItemOrderWebhook(
         data: { failureReason: `PAYMENT MISMATCH — ${reason}` },
       });
 
-      await notifyTelegram(
+      await notifyTelegramTopic(
+        "payment-review",
         `🚨 <b>Payment mismatch on Game Item order ${escapeHtml(order.orderNumber)}</b>\n` +
           `${escapeHtml(reason)}\n` +
           `Order NOT marked paid. Manual review required.`
@@ -69,10 +71,8 @@ export async function handleGameItemOrderWebhook(
     const claimed = await prisma.gameItemOrder.updateMany({
       where: { id: order.id, status: "PENDING" },
       data: {
-        // Game Items always stop at PAID: even a DIRECT item needs a human
-        // (the admin) to hand it over, so the admin marks DELIVERED from the
-        // queue. Demo mode follows the same rule — it only fakes the
-        // payment, not the delivery, so the admin flow stays walkable.
+        // PAID is the internal post-payment/security state. The admin and
+        // customer UIs present it as Processing until manual delivery ends.
         status: "PAID",
         paidAt: now,
         ...(isDemoMode() ? { deliveryNote: "DEMO MODE — payment simulated. Hand these items over, then mark Delivered." } : {}),
@@ -83,24 +83,24 @@ export async function handleGameItemOrderWebhook(
       return NextResponse.json({ ok: true, skipped: true });
     }
 
-    const baseUrl = process.env.PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || "";
-    const link = baseUrl
-      ? `\n<a href="${baseUrl}/admin/game-item-orders">Open in admin</a>`
-      : "";
     const lines = order.items.map((it) => `${it.name} x${it.quantity}`).join(", ");
 
-    await notifyTelegram(
+    await notifyTelegramTopic(
+      "orders",
       `🎁 <b>New paid Game Item order</b>\n` +
         `<b>#${escapeHtml(order.orderNumber)}</b>\n` +
         `${escapeHtml(lines)}\n` +
         `Username: <code>${escapeHtml(order.buyerUsername)}</code>\n` +
         `Delivery: ${order.deliveryMode}${order.customerContact ? ` · Contact: ${escapeHtml(order.customerContact)}` : ""}\n` +
-        `Amount: $${order.amountUsd.toFixed(2)}${link}`
+        `Amount: $${order.amountUsd.toFixed(2)}`
     );
   } else if (event === "payment.expired" || event === "payment.failed") {
-    await prisma.gameItemOrder.update({
-      where: { id: order.id },
-      data: { status: "FAILED", failureReason: `KHPay: ${event}` },
+    await prisma.$transaction(async (tx) => {
+      const current = await tx.gameItemOrder.findUnique({ where: { id: order.id }, include: { items: true } });
+      if (current?.status === "PENDING") {
+        await releaseGameItemStock(tx, current.items);
+        await tx.gameItemOrder.update({ where: { id: order.id }, data: { status: "FAILED", failureReason: `KHPay: ${event}` } });
+      }
     });
   }
 

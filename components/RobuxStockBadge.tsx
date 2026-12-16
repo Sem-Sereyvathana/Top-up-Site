@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Activity, Coins, Sparkles } from "lucide-react";
+import { useLocalizedText } from "@/components/LanguageProvider";
 
 // Polls the public stock endpoint so this stays in sync with whatever the
 // admin sets on the Robux Stock page, without needing a page refresh.
@@ -9,6 +10,7 @@ const POLL_MS = 15000;
 
 export default function RobuxStockBadge({ compact = false, initialTotal = null, onTotalChange }: { compact?: boolean; initialTotal?: number | null; onTotalChange?: (total: number) => void }) {
   const [total, setTotal] = useState<number | null>(initialTotal);
+  const text = useLocalizedText();
 
   useEffect(() => {
     let cancelled = false;
@@ -53,9 +55,9 @@ export default function RobuxStockBadge({ compact = false, initialTotal = null, 
             <Coins className="h-3.5 w-3.5" strokeWidth={2.5} />
           </span>
           <div className="min-w-0">
-            <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-fox-muted">Robux stock</div>
+            <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-fox-muted">{text("Robux stock", "ស្តុក Robux")}</div>
             <div className="truncate text-sm font-bold text-fox-text">
-              {inStock ? `${total.toLocaleString()} available` : "អស់ហើយ"}
+              {inStock ? text(`${total.toLocaleString()} available`, `មាន ${total.toLocaleString()}`) : text("Out of stock", "អស់ហើយ")}
             </div>
           </div>
         </div>
@@ -85,7 +87,7 @@ export default function RobuxStockBadge({ compact = false, initialTotal = null, 
             </span>
             <span className="text-sm font-semibold text-fox-muted">Robux</span>
           </div>
-          <p className="mt-2 text-xs text-fox-muted">{inStock ? "Available for instant delivery" : "Currently unavailable"}</p>
+          <p className="mt-2 text-xs text-fox-muted">{inStock ? text("Available for instant delivery", "មានសម្រាប់ការបញ្ជូនភ្លាមៗ") : text("Currently unavailable", "បច្ចុប្បន្នមិនមាន")}</p>
         </div>
 
         <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${inStock ? "border-emerald-300/20 bg-emerald-300/10 text-emerald-300" : "border-red-300/20 bg-red-300/10 text-red-300"}`}>
@@ -96,9 +98,9 @@ export default function RobuxStockBadge({ compact = false, initialTotal = null, 
       <div className="relative mt-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider">
         <span className={`h-2 w-2 rounded-full ${inStock ? "bg-emerald-300 animate-pulse" : "bg-red-300"}`} />
         <span className={inStock ? "text-emerald-300" : "text-red-300"}>
-          {inStock ? "In stock now" : "អស់ហើយ"}
+          {inStock ? text("In stock now", "មានក្នុងស្តុក") : text("Out of stock", "អស់ហើយ")}
         </span>
-        <span className="text-fox-muted">• updated live</span>
+        <span className="text-fox-muted">• {text("updated live", "បានធ្វើបច្ចុប្បន្នភាពផ្ទាល់")}</span>
       </div>
     </div>
   );

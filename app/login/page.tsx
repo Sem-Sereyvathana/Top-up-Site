@@ -4,21 +4,20 @@ import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TelegramLoginButton from "@/components/TelegramLoginButton";
-import GoogleLoginButton from "@/components/GoogleLoginButton";
-import { useTelegramBotUsername } from "@/lib/useTelegramBotUsername";
+import { useTelegramBotUsername, useDemoMode } from "@/lib/useTelegramBotUsername";
 import { User } from "lucide-react";
 
-// Sign-in page. Telegram is the login (the site gets the customer's
-// telegram id/username for order handover), verified server-side against
-// the configured bot token. Google stays as a small fallback for customers
-// who prefer it. The bot username is resolved server-side from the bot
-// token (see lib/telegramLogin.ts) — the admin only has to paste the token
-// in Admin → Settings.
+// Sign-in page. Telegram is the only customer login (the site gets the
+// customer's telegram id/username for order handover), verified server-side
+// against the configured bot token. The bot username is resolved server-side
+// from the bot token (see lib/telegramLogin.ts) — the admin only has to paste
+// the token in Admin → Settings.
 export default function LoginPage() {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/account";
   const error = searchParams.get("error");
   const botUsername = useTelegramBotUsername();
+  const demoMode = useDemoMode();
 
   return (
     <>
@@ -49,14 +48,20 @@ export default function LoginPage() {
                 <span className="text-fox-text">Admin → Settings</span> to enable it.
               </p>
             )}
-
-            <div className="w-full rounded-lg border border-fox-border bg-fox-card/40 px-4 py-3 text-left">
-              <p className="text-sm font-medium text-fox-text">Having trouble with Telegram?</p>
-              <p className="mt-0.5 text-xs text-fox-muted mb-3">
-                You can also sign in with Google instead.
-              </p>
-              <GoogleLoginButton next={next} size="medium" label="Continue with Google" compactLabel="Continue with Google" />
-            </div>
+            {demoMode && (
+              <div className="w-full rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-left">
+                <p className="text-sm font-medium text-amber-200">Demo mode is on</p>
+                <p className="mt-0.5 mb-3 text-xs text-amber-200/80">
+                  Sign in as a demo user to test the full flow locally without Telegram domain setup.
+                </p>
+                <a
+                  href={`/api/auth/demo?next=${encodeURIComponent(next)}`}
+                  className="btn-primary inline-flex w-full justify-center text-sm px-5 py-2.5"
+                >
+                  Demo sign in
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </main>

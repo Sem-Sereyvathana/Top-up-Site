@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import MonthlyRevenueChart from "@/components/MonthlyRevenueChart";
+import { derivedCostUsd, getResellerRates } from "@/lib/resellerRates";
+import { productPricingKind } from "@/lib/reseller";
 import {
   ShoppingBag,
   DollarSign,
@@ -44,12 +46,9 @@ function startOfMonthUtc7(date: Date): Date {
 }
 
 // Statuses that represent money actually collected.
-const COLLECTED = ["PAID", "PROCESSING", "DELIVERED"];
-// Statuses the profit tile counts (everything except refunded/cancelled —
-// those never became a sale). Deliberately includes PENDING and FAILED per
-// the operator's request: this tile is a daily business overview, not a
-// ledger.
-const PROFIT_STATUSES = ["PENDING", "PAID", "PROCESSING", "DELIVERED", "FAILED"];
+const COLLECTED = ["DELIVERED"];
+// Only successfully completed orders contribute to revenue and profit.
+const PROFIT_STATUSES = ["DELIVERED"];
 
 export default async function AdminDashboard() {
   const now = new Date();
@@ -75,24 +74,31 @@ export default async function AdminDashboard() {
       where: {
         status: { in: COLLECTED },
         OR: [
-          { paidAt: { gte: dayStart, lt: dayEnd } },
-          { AND: [{ paidAt: null }, { createdAt: { gte: dayStart, lt: dayEnd } }] },
+          { deliveredAt: { gte: dayStart, lt: dayEnd } },
+          { AND: [{ deliveredAt: null }, { createdAt: { gte: dayStart, lt: dayEnd } }] },
         ],
       },
       _sum: { amountUsd: true },
     }),
-    // Profit tile: every order of today in PROFIT_STATUSES, with the columns
-    // needed to work out per-line profit.
+    // Profit tile: orders completed today, using delivery time rather than
+    // creation time. This keeps the tile consistent with the revenue report:
+    // an order created yesterday but delivered today belongs to today's profit.
     prisma.order.findMany({
       where: {
         status: { in: PROFIT_STATUSES },
-        createdAt: { gte: dayStart, lt: dayEnd },
+        OR: [
+          { deliveredAt: { gte: dayStart, lt: dayEnd } },
+          { AND: [{ deliveredAt: null }, { createdAt: { gte: dayStart, lt: dayEnd } }] },
+        ],
       },
       select: {
         amountUsd: true,
         costUsd: true,
         productId: true,
-        items: { select: { productId: true, quantity: true, unitPriceUsd: true } },
+        isResellerOrder: true,
+        game: { select: { slug: true, currencyName: true } },
+        product: { select: { amount: true } },
+        items: { select: { productId: true, amount: true, quantity: true, unitPriceUsd: true } },
       },
     }),
     prisma.order.findMany({
@@ -109,30 +115,36 @@ export default async function AdminDashboard() {
       where: {
         status: { in: PROFIT_STATUSES },
         OR: [
-          { paidAt: { gte: monthStart } },
-          { AND: [{ paidAt: null }, { createdAt: { gte: monthStart } }] },
+          { deliveredAt: { gte: monthStart } },
+          { AND: [{ deliveredAt: null }, { createdAt: { gte: monthStart } }] },
         ],
       },
       select: {
         amountUsd: true,
         costUsd: true,
+        deliveredAt: true,
         paidAt: true,
         createdAt: true,
         productId: true,
-        items: { select: { productId: true, quantity: true, unitPriceUsd: true } },
+        isResellerOrder: true,
+        game: { select: { slug: true, currencyName: true } },
+        product: { select: { amount: true } },
+        items: { select: { productId: true, amount: true, quantity: true, unitPriceUsd: true } },
       },
     }),
   ]);
 
-  // ── Profit: price paid − cost snapshot ──────────────────────────────
-  // Orders with no cost snapshot fall back to the product's CURRENT cost
-  // (marked "estimated"), matching the old Revenue tab's rule. Cart orders
-  // price per line; single-package orders use amountUsd directly.
+  const rates = await getResellerRates();
+
+  // ── Profit: actual amount paid − actual package cost ─────────────────
+  // For Robux Send / Quick Log-In, derive the historical package cost from
+  // the configured rate when older orders have no cost snapshot. This is
+  // essential: a missing cost is NOT zero profit and must never equal revenue.
   const missingCostIds = [
     ...new Set(
       todayProfitOrders
         .filter((o) => o.costUsd === null)
-        .map((o) => (o.items.length > 0 ? o.items[0].productId : o.productId))
+        .flatMap((o) => o.items.length > 0 ? o.items.map((i) => i.productId) : [o.productId])
     ),
   ];
   const costById = new Map<string, number | null>();
@@ -144,30 +156,46 @@ export default async function AdminDashboard() {
     for (const p of products) costById.set(p.id, p.costUsd);
   }
 
-  const profitFor = (o: {
+  type ProfitOrder = {
     amountUsd: number;
     costUsd: number | null;
     productId: string;
-    items: { productId: string; quantity: number; unitPriceUsd: number }[];
-  }): number | null => {
-    if (o.costUsd !== null && o.costUsd !== undefined) {
-      return o.amountUsd - o.costUsd;
+    isResellerOrder: boolean;
+    game: { slug: string; currencyName: string };
+    product: { amount: number };
+    items: { productId: string; amount: number; quantity: number; unitPriceUsd: number }[];
+  };
+
+  const costForLine = (o: ProfitOrder, productId: string, amount: number): number | null => {
+    const kind = productPricingKind({ gameId: productId }, o.game);
+    const rateCost = derivedCostUsd(kind, amount, rates);
+    if (rateCost !== null) return rateCost;
+    return costById.get(productId) ?? null;
+  };
+
+  const profitFor = (o: ProfitOrder): number | null => {
+    if (o.costUsd !== null && o.costUsd !== undefined) return o.amountUsd - o.costUsd;
+    const lines = o.items.length > 0
+      ? o.items
+      : [{ productId: o.productId, amount: o.product.amount, quantity: 1, unitPriceUsd: o.amountUsd }];
+    let cost = 0;
+    for (const line of lines) {
+      const unitCost = costForLine(o, line.productId, line.amount);
+      if (unitCost === null) return null;
+      cost += unitCost * line.quantity;
     }
-    // No snapshot → estimate from the current product cost.
-    const pid = o.items.length > 0 ? o.items[0].productId : o.productId;
-    const currentCost = costById.get(pid);
-    if (currentCost !== null && currentCost !== undefined && currentCost > 0) {
-      const units = o.items.reduce((n, it) => n + it.quantity, 0) || 1;
-      return o.amountUsd - currentCost * units;
-    }
-    return null; // completely unknown — excluded from the tile
+    return o.amountUsd - cost;
   };
 
   let todayProfit = 0;
-  for (const o of todayProfitOrders) {
+  let todayProfitEstimated = false;
+  let todayUnknownCost = 0;
+  for (const o of todayProfitOrders as ProfitOrder[]) {
     const p = profitFor(o);
-    if (p !== null) todayProfit += p;
+    if (p === null) todayUnknownCost += 1;
+    else todayProfit += p;
   }
+  todayProfitEstimated = todayUnknownCost > 0;
 
   // ── Monthly daily series ───────────────────────────────────────────
   // Same cost fallback, resolved in one query for the whole month.
@@ -196,14 +224,13 @@ export default async function AdminDashboard() {
     buckets.set(dayKey(d), { date: dayKey(d), revenue: 0, profit: 0, orders: 0 });
   }
   for (const o of monthOrders) {
-    const when = o.paidAt ?? o.createdAt;
+    const when = o.deliveredAt ?? o.createdAt;
     const b = buckets.get(dayKey(when));
     if (!b) continue;
     // Only collected orders add to revenue; profit counts the same statuses
     // as the tile.
     if (COLLECTED.includes((o as { status?: string }).status ?? "")) b.revenue += o.amountUsd;
-    const p = profitFor(o);
-    if (p !== null) b.profit += p;
+    b.profit += profitFor(o as ProfitOrder) ?? 0;
     b.orders += 1;
   }
   const monthly = Array.from(buckets.values());
@@ -229,10 +256,10 @@ export default async function AdminDashboard() {
     },
     {
       label: "Profit",
-      sub: "all packages today",
+      sub: todayProfitEstimated ? "all packages today (est., no cost set)" : "all packages today",
       // Negative profit is possible (cost > price) — show it in red.
       value: `${todayProfit < 0 ? "-" : ""}${money(Math.abs(todayProfit))}`,
-      color: todayProfit >= 0 ? "text-green-400" : "text-red-400",
+      color: todayProfitEstimated ? "text-amber-300" : todayProfit >= 0 ? "text-green-400" : "text-red-400",
       Icon: TrendingUp,
     },
   ];
@@ -370,7 +397,7 @@ function StatusPill({ status }: { status: string }) {
   };
   return (
     <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${colors[status] || ""}`}>
-      {status}
+      {status === "PAID" ? "PROCESSING" : status}
     </span>
   );
 }

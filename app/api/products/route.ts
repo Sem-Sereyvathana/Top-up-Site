@@ -11,12 +11,20 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "gameId or slug required" }, { status: 400 });
   }
 
+  const publicGameSlug = gameSlug ?? (await prisma.game.findUnique({
+    where: { id: gameId! },
+    select: { slug: true },
+  }))?.slug;
+
   const products = await prisma.product.findMany({
     where: {
       active: true,
-      ...(gameId
-        ? { gameId }
-        : { game: { slug: gameSlug! } }),
+      game: gameId ? { id: gameId } : { slug: gameSlug! },
+      // Keep PUBG public product listings UC-only. Admin product APIs remain
+      // unchanged, so hidden packages can still be managed or restored.
+      ...(publicGameSlug === "pubg-mobile"
+        ? { name: { contains: "UC", mode: "insensitive" as const } }
+        : {}),
     },
     orderBy: { sortOrder: "asc" },
   });

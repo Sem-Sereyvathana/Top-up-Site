@@ -200,10 +200,10 @@ test("receipt shows the normal price even when a reseller paid less", () => {
   const msg = buildReceiptMessage({
     orderNumber: "RT-ABC123",
     gameName: "Mobile Legends (KH)",
-    productName: "Weekly Pass X1",
     playerUid: "123456771",
+    lines: [{ productName: "Weekly Pass X1", quantity: 1, normalUnitPriceUsd: 0.9 }],
     normalPriceUsd: 0.9, // reseller may have paid 0.84 — receipt still shows 0.90
-    paidAt: new Date("2026-11-12T08:30:00Z"),
+    completedAt: new Date("2026-11-12T08:30:00Z"),
   });
   assert.ok(msg.includes("$0.90"), "receipt must show the normal price");
   assert.ok(!msg.includes("$0.84"), "receipt must never show the reseller price");
@@ -216,17 +216,17 @@ test("receipt contains the required format lines", () => {
   const msg = buildReceiptMessage({
     orderNumber: "RT-1",
     gameName: "G",
-    productName: "P",
     playerUid: "abcdef",
+    lines: [{ productName: "P", quantity: 1, normalUnitPriceUsd: 1.48 }],
     normalPriceUsd: 1.48,
-    paidAt: new Date("2026-11-12T08:30:00Z"),
+    completedAt: new Date("2026-11-12T08:30:00Z"),
   });
   for (const piece of [
     "✨ <b>SHARU STORE ✨</b>",
     "បង្កាន់ដៃ · Receipt",
     "──────────────",
-    "📦 ទំនិញ · Item",
-    "💰 តម្លៃ · Price",
+    "📦 ទំនិញ · Items",
+    "💰 តម្លៃ · Total",
     "🕒 ពេលវេលា · Time",
     "💬 មានបញ្ហា? ទាក់ទង: @Sharu_Game",
   ]) {
@@ -238,13 +238,33 @@ test("receipt escapes HTML in product names", () => {
   const msg = buildReceiptMessage({
     orderNumber: "RT-1",
     gameName: "<script>evil</script>",
-    productName: "P & Q",
     playerUid: "abcdef",
+    lines: [{ productName: "P & Q", quantity: 1, normalUnitPriceUsd: 1 }],
     normalPriceUsd: 1,
-    paidAt: new Date(),
+    completedAt: new Date(),
   });
   assert.ok(!msg.includes("<script>"));
   assert.ok(msg.includes("&lt;script&gt;"));
+});
+
+test("multi-pack receipt lists EVERY package, not just the first", () => {
+  // Regression: a 580-Robux cart (80 + 500) printed only "80 Robux" because
+  // the receipt used the order's primary product.
+  const msg = buildReceiptMessage({
+    orderNumber: "RT-RBPNU6",
+    gameName: "Roblox",
+    playerUid: "123456771",
+    lines: [
+      { productName: "80 Robux", quantity: 1, normalUnitPriceUsd: 0.9 },
+      { productName: "500 Robux", quantity: 1, normalUnitPriceUsd: 4.35 },
+    ],
+    normalPriceUsd: 5.25,
+    completedAt: new Date("2026-11-12T08:30:00Z"),
+  });
+  assert.ok(msg.includes("80 Robux"), "first package must appear");
+  assert.ok(msg.includes("500 Robux"), "second package must appear");
+  assert.ok(msg.includes("$5.25"), "total must be the full cart total");
+  assert.ok(msg.includes("$0.90") && msg.includes("$4.35"), "each line is priced");
 });
 
 // ─────────────────────────────────────────── 3. Profit / UTC+7 bounds

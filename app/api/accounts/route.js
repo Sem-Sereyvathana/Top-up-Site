@@ -17,11 +17,42 @@ import { NextResponse } from "next/server";
 
 export async function GET(req) {
   const gameId = req.nextUrl.searchParams.get("gameId");
+  // Keep the public projection explicit. Account credentials are sensitive, and
+  // omitting them after a broad read makes it too easy for a future field or
+  // relation change to accidentally expose them.
   const accounts = await prisma.gameAccount.findMany({
-    where: gameId ? { gameId } : undefined,
-    include: { Game: { select: { name: true, slug: true } } },
+    where: {
+      ...(gameId ? { gameId } : {}),
+      active: true,
+      archived: false,
+      OR: [
+        { stockMode: "UNIQUE", sold: false },
+        { stockMode: "MULTI", stock: { gt: 0 } },
+      ],
+    },
+    select: {
+      id: true,
+      gameId: true,
+      categoryId: true,
+      title: true,
+      rank: true,
+      description: true,
+      imageUrl: true,
+      priceUsd: true,
+      priceKhr: true,
+      sold: true,
+      archived: true,
+      stockMode: true,
+      stock: true,
+      reservedStock: true,
+      active: true,
+      sortOrder: true,
+      deliveryMode: true,
+      createdAt: true,
+      updatedAt: true,
+      Game: { select: { name: true, slug: true } },
+    },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
   });
-  const safe = accounts.map(({ credentials, ...rest }) => rest);
-  return NextResponse.json(safe);
+  return NextResponse.json(accounts);
 }

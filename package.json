@@ -6,15 +6,21 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
+    "start:production": "npm run db:migrate:deploy && npm run start",
     "lint": "next lint",
     "db:push": "prisma db push",
-    "test": "tsx tests/money.test.ts && tsx tests/pack-lines.test.ts",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:migrate:status": "prisma migrate status",
+    "test": "tsx tests/money.test.ts && tsx tests/pack-lines.test.ts && tsx tests/multipack-pricing.test.ts && tsx tests/product-display.test.ts && tsx tests/telegram-bot.test.ts && tsx tests/telegram-ref.test.ts",
     "db:seed": "tsx prisma/seed.ts",
     "db:backfill-item-categories": "tsx prisma/scripts/backfill-item-categories.ts",
     "db:backfill-account-deliverymode": "tsx prisma/scripts/backfill-account-deliverymode.ts",
     "db:backfill-account-stock-pool": "tsx prisma/scripts/backfill-account-stock-pool.ts",
     "db:migrate-images": "tsx prisma/scripts/migrate-images-to-cloudinary.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "prices:collect": "tsx prisma/scripts/collect-competitor-prices.ts",
+    "prices:reprice:dry": "tsx prisma/scripts/reprice-from-competitors.ts",
+    "prices:reprice:apply": "tsx prisma/scripts/reprice-from-competitors.ts --apply"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
@@ -32,6 +38,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.9.0",
     "@types/pdfkit": "^0.13.9",

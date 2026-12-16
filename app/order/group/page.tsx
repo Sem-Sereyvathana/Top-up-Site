@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GiftCodesCard from "@/components/GiftCodesCard";
 import GroupReceiptCard, { type ReceiptPart } from "@/components/GroupReceiptCard";
+import T from "@/components/LocalizedText";
 import { useShopCart, getGroupPendingOrder, clearGroupPendingOrder } from "@/lib/shopCart";
 import {
   Package,
@@ -60,7 +61,8 @@ const TERMINAL = new Set(["DELIVERED", "FAILED", "REFUNDED", "CANCELLED"]);
 
 const STATUS_META: Record<string, { label: string; color: string }> = {
   PENDING: { label: "Awaiting Payment", color: "text-yellow-400 border-yellow-400/40 bg-yellow-400/10" },
-  PAID: { label: "Payment Received", color: "text-blue-400 border-blue-400/40 bg-blue-400/10" },
+  // PAID is retained internally, but is presented as Processing to the buyer.
+  PAID: { label: "Processing", color: "text-blue-400 border-blue-400/40 bg-blue-400/10" },
   PROCESSING: { label: "Processing", color: "text-blue-400 border-blue-400/40 bg-blue-400/10" },
   DELIVERED: { label: "Delivered", color: "text-green-400 border-green-400/40 bg-green-400/10" },
   FAILED: { label: "Failed", color: "text-red-400 border-red-400/40 bg-red-400/10" },
@@ -117,14 +119,15 @@ function GroupTracker() {
   }, [load]);
 
   // Poll while the payment/delivery is still in flight.
+  const orderStatus = order?.status;
   useEffect(() => {
-    if (!order || TERMINAL.has(order.status)) return;
+    if (!orderStatus || TERMINAL.has(orderStatus)) return;
     if (pollRef.current) clearInterval(pollRef.current);
     pollRef.current = setInterval(load, 4000);
     return () => {
       if (pollRef.current) clearInterval(pollRef.current);
     };
-  }, [order?.status, load]);
+  }, [orderStatus, load]);
 
   // Once the group is actually paid, the combined cart that funded it can
   // be cleared — but ONLY if this group is the one the cart was for (the
@@ -187,7 +190,7 @@ function GroupTracker() {
               <div className="flex items-center">
                 {[
                   { key: "created", label: "Order Created", Icon: Package },
-                  { key: "paid", label: "Payment Received", Icon: CreditCard },
+                  { key: "paid", label: "Processing", Icon: CreditCard },
                   { key: "delivered", label: "Delivered", Icon: Truck },
                 ].map((step, i, arr) => {
                   const done =
@@ -290,7 +293,7 @@ function GroupTracker() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl border border-fox-primary/40 bg-fox-primary/10 py-3 text-sm font-semibold text-fox-primary transition-colors hover:bg-fox-primary/20"
                 >
                   <PlayCircle className="h-4 w-4" />
-                  ចុចទីនេះដើម្បីមើលរបៀបប្រើកូដ
+                  <T en="Tap here to see how to redeem your code" km="ចុចទីនេះដើម្បីមើលរបៀបប្រើកូដ" />
                 </button>
               </div>
             )}
@@ -304,7 +307,7 @@ function GroupTracker() {
           <div aria-hidden className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setRedeemOpen(false)} />
           <div className="relative w-full max-w-2xl rounded-2xl border border-fox-border bg-fox-card shadow-2xl">
             <div className="flex items-center justify-between border-b border-fox-border px-5 py-3">
-              <h2 className="font-display font-bold">របៀបប្រើកូដ</h2>
+              <h2 className="font-display font-bold"><T en="How to redeem your code" km="របៀបប្រើកូដ" /></h2>
               <button
                 type="button"
                 onClick={() => setRedeemOpen(false)}
@@ -329,7 +332,7 @@ function GroupTracker() {
                     <video src={redeemVideoUrl} controls autoPlay playsInline className="w-full rounded-lg border border-fox-border bg-black" />
                   )}
                   <p className="text-center text-[11px] text-fox-muted">
-                    ប្រសិនបើវីដេអូមិនដំណើរការ សូមអានការណែនាំខាងក្រោម។
+                    <T en="If the video doesn't play, read the steps below." km="ប្រសិនបើវីដេអូមិនដំណើរការ សូមអានការណែនាំខាងក្រោម។" />
                   </p>
                 </div>
               )}

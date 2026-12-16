@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import { useCurrency } from "@/lib/currency";
 import { useShopCart } from "@/lib/shopCart";
 import { ArrowLeft, Minus, Plus, ShoppingCart, Trash2, Gamepad2, Store } from "lucide-react";
+import { useLocalizedText } from "@/components/LanguageProvider";
 
 // COMBINED cart — every line the shopper has picked across the two
 // marketplace carts (Game Items + Accounts) in one list, checked out in a
@@ -16,14 +17,15 @@ import { ArrowLeft, Minus, Plus, ShoppingCart, Trash2, Gamepad2, Store } from "l
 // and paid from there, on their own separate checkout.
 export default function CombinedCartPage() {
   const router = useRouter();
+  const text = useLocalizedText();
   const { format } = useCurrency();
   const { linesFor, changeQty, removeLine } = useShopCart();
 
   const itemLines = linesFor("items");
   const accountLines = linesFor("accounts");
   const groups = [
-    { key: "items" as const, label: "Game Items", Icon: Gamepad2, lines: itemLines },
-    { key: "accounts" as const, label: "Accounts", Icon: Store, lines: accountLines },
+    { key: "items" as const, label: text("Game Items", "ទំនិញហ្គេម"), Icon: Gamepad2, lines: itemLines },
+    { key: "accounts" as const, label: text("Accounts", "គណនីហ្គេម"), Icon: Store, lines: accountLines },
   ].filter((g) => g.lines.length > 0);
 
   const total = [...itemLines, ...accountLines].reduce((s, l) => s + l.card.priceUsd * l.quantity, 0);
@@ -46,7 +48,7 @@ export default function CombinedCartPage() {
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <h1 className="font-display text-2xl font-bold sm:text-3xl">Cart</h1>
+          <h1 className="font-display text-2xl font-bold sm:text-3xl">{text("Cart", "កន្ត្រក")}</h1>
         </div>
 
         {groups.length === 0 ? (
@@ -54,9 +56,9 @@ export default function CombinedCartPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-fox-primary to-fox-accent shadow-lg shadow-fox-primary/30">
               <ShoppingCart className="h-6 w-6 text-black" />
             </div>
-            <h2 className="text-lg font-semibold text-fox-text">Your cart is empty</h2>
-            <p className="text-sm text-fox-muted">Pick something out first, then come back here to check out.</p>
-            <Link href="/" className="btn-primary mt-2">Continue shopping</Link>
+            <h2 className="text-lg font-semibold text-fox-text">{text("Your cart is empty", "កន្ត្រករបស់អ្នកទទេ")}</h2>
+            <p className="text-sm text-fox-muted">{text("Pick something out first, then come back here to check out.", "សូមជ្រើសរើសទំនិញជាមុន បន្ទាប់មកត្រឡប់មកទីនេះដើម្បីទូទាត់។")}</p>
+            <Link href="/" className="btn-primary mt-2">{text("Continue shopping", "បន្តទិញទំនិញ")}</Link>
           </div>
         ) : (
           <div className="space-y-6">
@@ -89,7 +91,7 @@ export default function CombinedCartPage() {
                             type="button"
                             onClick={() => changeQty(group.key, l.card.id, -1, l.card.maxQty)}
                             className="flex h-6 w-6 items-center justify-center rounded-md text-fox-text hover:bg-fox-card"
-                            aria-label="Decrease quantity"
+                            aria-label={text("Decrease quantity", "បន្ថយចំនួន")}
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -99,7 +101,7 @@ export default function CombinedCartPage() {
                             disabled={!!l.card.maxQty && l.quantity >= l.card.maxQty}
                             onClick={() => changeQty(group.key, l.card.id, 1, l.card.maxQty)}
                             className="flex h-6 w-6 items-center justify-center rounded-md text-fox-text hover:bg-fox-card disabled:opacity-30"
-                            aria-label="Increase quantity"
+                            aria-label={text("Increase quantity", "បង្កើនចំនួន")}
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -110,7 +112,7 @@ export default function CombinedCartPage() {
                           className="flex items-center gap-1 text-xs text-red-400 hover:underline"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
-                          Remove
+                          {text("Remove", "លុបចេញ")}
                         </button>
                       </div>
                     </div>
@@ -120,7 +122,7 @@ export default function CombinedCartPage() {
             ))}
 
             <div className="card flex items-center justify-between p-5 sm:p-6">
-              <span className="text-sm text-fox-muted">តម្លៃសរុប</span>
+              <span className="text-sm text-fox-muted">{text("Total", "តម្លៃសរុប")}</span>
               <span className="font-display text-xl font-bold text-fox-primary">{format(total)}</span>
             </div>
 
@@ -129,7 +131,7 @@ export default function CombinedCartPage() {
               onClick={() => router.push("/cart/checkout")}
               className="btn-primary w-full"
             >
-              ទិញឥឡូវនេះ
+              {text("Buy now", "ទិញឥឡូវនេះ")}
               <ShoppingCart className="h-5 w-5" />
             </button>
           </div>

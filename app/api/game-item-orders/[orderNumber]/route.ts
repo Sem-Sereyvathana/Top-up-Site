@@ -62,7 +62,6 @@ export async function GET(
     buyerUsername: order.buyerUsername,
     deliveryMode: order.deliveryMode,
     amountUsd: order.amountUsd,
-    amountKhr: order.amountKhr,
     paymentMethod: order.paymentMethod,
     paymentRef: order.paymentRef,
     paymentUrl: order.paymentUrl,

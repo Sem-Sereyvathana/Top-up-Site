@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { prisma } from "@/lib/prisma";
+import { getPublicSettings } from "@/lib/publicSettings";
 import { CurrencyProvider } from "@/lib/currency";
 import { ShopCartProvider } from "@/lib/shopCart";
 import RouteProgress from "@/components/RouteProgress";
@@ -9,6 +9,9 @@ import WelcomePopup from "@/components/WelcomePopup";
 import SignInPopup from "@/components/SignInPopup";
 import TelegramChatButton from "@/components/TelegramChatButton";
 import MobileBottomNav from "@/components/MobileBottomNav";
+import { PublicSettingsProvider } from "@/components/PublicSettingsProvider";
+import { DEFAULT_SITE_NAME } from "@/lib/siteBrand";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 export const metadata: Metadata = {
   title: "SHARUSTORE — Fast & Secure Game Top Up",
@@ -36,14 +39,23 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await prisma.settings.findUnique({ where: { id: 1 } }).catch(() => null);
-  const exchangeRate = settings?.exchangeRate ?? 4100;
+  const settings = await getPublicSettings();
+  const settingsValue = {
+    logoUrl: settings?.logoUrl ?? null,
+    siteName: settings?.siteName || DEFAULT_SITE_NAME,
+    supportTelegram: settings?.supportTelegram ?? null,
+    supportChannel: settings?.supportChannel ?? null,
+    announcement: settings?.announcement ?? null,
+    announcementTone: settings?.announcementTone ?? null,
+  };
 
   return (
     <html lang="en">
       <body>
         <RouteProgress />
-        <CurrencyProvider exchangeRate={exchangeRate}>
+        <PublicSettingsProvider value={settingsValue}>
+          <LanguageProvider>
+          <CurrencyProvider>
           <ShopCartProvider>
             <AnnouncementBar />
             <div className="site-shell flex min-h-screen flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">{children}</div>
@@ -52,7 +64,9 @@ export default async function RootLayout({
             <TelegramChatButton />
             <MobileBottomNav />
           </ShopCartProvider>
-        </CurrencyProvider>
+          </CurrencyProvider>
+          </LanguageProvider>
+        </PublicSettingsProvider>
       </body>
     </html>
   );

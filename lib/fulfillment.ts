@@ -1,10 +1,12 @@
 import { isSimulationMode, isDemoMode } from "./simMode";
 import { prisma } from "./prisma";
 import { isGiftcardGame } from "./utils";
-import { notifyTelegram, escapeHtml } from "./telegram";
+import { notifyTelegramTopic, escapeHtml } from "./telegram";
+import { notifyCustomerOrder } from "./customerTelegram";
 import { refundOrderToWallet } from "./wallet";
+import { queueTopupReceipt } from "./receipt";
 import {
-  isFazerConfigured, KEY_PREFIX, partsFor, fieldsFor, placeTopup, buyGiftcard,
+  isFazerConfigured, KEY_PREFIX, partsFor, fieldsFor, placeTopup, buyGiftcard, buyTelegram, getOrder,
   classifyError, type FzOrder, type FzPart,
 } from "./fazercards";
 
@@ -96,6 +98,11 @@ export async function finalizeOrderAfterPayment(
             deliveryNote: "DEMO MODE — payment simulated. This game is delivered by hand, so mark it Delivered when done.",
           },
     });
+    // Demo mode delivers automatic games immediately — that is its
+    // COMPLETED state, so it earns a receipt just like production.
+    if (claimed.count > 0 && autoInDemo) {
+      await queueTopupReceipt(order.id);
+    }
     return claimed.count === 0 ? null : autoInDemo ? "DELIVERED" : "PAID";
   }
 
@@ -181,7 +188,8 @@ function looksLikeRegionMismatch(reason: string | null | undefined): boolean {
 }
 
 async function alertSupplierProblem(orderNumber: string, uid: string, reason: string) {
-  await notifyTelegram(
+  await notifyTelegramTopic(
+    "reports",
     `⚠️ <b>Auto top-up needs attention</b>\n` +
       `<b>#${escapeHtml(orderNumber)}</b>\n` +
       `UID: <code>${escapeHtml(uid)}</code>\n` +
@@ -228,10 +236,74 @@ export async function syncSupplierOrder(orderId: string) {
   }
 }
 
-// ======================================================================
-// FazerCards delivery
-// ======================================================================
-// A pack is one or SEVERAL FazerCards orders (e.g. "234_23 + 78_8" or
+const TELEGRAM_CLAIM_PREFIX = "telegram-submitting:";
+const TELEGRAM_CLAIM_LEASE_MS = 30_000;
+
+function telegramClaimMarker(orderNumber: string, claimedAt = Date.now()): string {
+  return `${TELEGRAM_CLAIM_PREFIX}${claimedAt}:${orderNumber}`;
+}
+
+function isTelegramClaimMarker(value: string | null): boolean {
+  return !!value && value.startsWith(TELEGRAM_CLAIM_PREFIX);
+}
+
+function telegramClaimTime(value: string | null): number {
+  if (!value) return 0;
+  const match = /^telegram-submitting:(\d+):/.exec(value);
+  return match ? Number(match[1]) : 0;
+}
+
+function isTelegramKind(slug: string | null): slug is "telegram_stars" | "telegram_premium" {
+  return slug === "telegram_stars" || slug === "telegram_premium";
+}
+
+async function claimTelegramSubmission(orderId: string, orderNumber: string): Promise<boolean> {
+  const now = Date.now();
+  const marker = telegramClaimMarker(orderNumber, now);
+  const current = await prisma.order.findUnique({ where: { id: orderId }, select: { supplierOrderNumber: true } });
+  if (!current || current.supplierOrderNumber && !isTelegramClaimMarker(current.supplierOrderNumber)) return false;
+  const canClaim = !current.supplierOrderNumber || telegramClaimTime(current.supplierOrderNumber) < now - TELEGRAM_CLAIM_LEASE_MS;
+  if (!canClaim) return false;
+  const claimed = await prisma.order.updateMany({
+    where: {
+      id: orderId,
+      status: "PROCESSING",
+      supplierOrderNumber: current.supplierOrderNumber ?? null,
+    },
+    data: { supplierOrderNumber: marker },
+  });
+  return claimed.count === 1;
+}
+
+async function pollTelegramOrder(order: { id: string; status: string; supplierOrderNumber: string; orderNumber: string; playerUid: string; userId: string | null; game: { supplierSlug: string | null }; product: { name: string; supplierOfferId: string | null; costUsd: number | null } }) {
+  let supplier: FzOrder;
+  try {
+    supplier = await getOrder(order.supplierOrderNumber);
+  } catch (err) {
+    // A temporary status outage is not proof of failure or delivery.
+    console.warn("[telegram] status check unavailable", err);
+    return;
+  }
+  if (supplier.status === "completed") {
+    const moved = await prisma.order.updateMany({
+      where: { id: order.id, status: "PROCESSING", supplierOrderNumber: order.supplierOrderNumber },
+      data: { status: "DELIVERED", deliveredAt: new Date(), deliveryNote: "Telegram delivery completed." },
+    });
+    if (moved.count > 0) {
+      await queueTopupReceipt(order.id);
+      await notifyCustomerOrder(order, "COMPLETED", `/order?number=${encodeURIComponent(order.orderNumber)}`);
+    }
+    return;
+  }
+  if (supplier.status === "failed" || supplier.status === "refund") {
+    await prisma.order.updateMany({
+      where: { id: order.id, status: "PROCESSING", supplierOrderNumber: order.supplierOrderNumber },
+      data: { status: "PAID", failureReason: `Telegram delivery failed: ${(supplier.reason || "Supplier rejected the order").slice(0, 200)}` },
+    });
+  }
+}
+
+
 // "2x weekly_pass"), placed one after another for the same Player ID.
 // Each has a fixed idempotency key (site + order number + part), so calling
 // this again — page polling, the watcher, a webhook replay — can never buy
@@ -301,7 +373,9 @@ async function runFazerParts(order: {
       res =
         part.kind === "giftcard"
           ? await buyGiftcard(part.category, part.cardId, key)
-          : await placeTopup(part.category, part.offerId, fieldsFor(part.category, order.playerUid, order.serverId), key);
+          : order.game.supplierSlug === "telegram_stars" || order.game.supplierSlug === "telegram_premium"
+            ? await buyTelegram(order.game.supplierSlug, order.playerUid, part.offerId, key)
+            : await placeTopup(part.category, part.offerId, fieldsFor(part.category, order.playerUid, order.serverId), key);
     } catch (err: any) {
       const kind = classifyError(err);
       if (kind === "nofunds") return { state: "wait", ids, noFunds: true };
@@ -343,6 +417,29 @@ async function dispatchToFazer(orderId: string) {
     if (!order.game.supplierSlug) return;
     if (!order.product.supplierOfferId && (!order.items || order.items.length === 0)) return;
 
+    // Telegram fulfillment is asynchronous. Existing supplier IDs are polled
+    // privately; they are never included in customer responses.
+    if (isTelegramKind(order.game.supplierSlug) && order.supplierOrderNumber && !isTelegramClaimMarker(order.supplierOrderNumber)) {
+      await pollTelegramOrder({
+        id: order.id,
+        status: order.status,
+        supplierOrderNumber: order.supplierOrderNumber,
+        orderNumber: order.orderNumber,
+        playerUid: order.playerUid,
+        userId: order.userId,
+        game: order.game,
+        product: order.product,
+      });
+      return;
+    }
+
+    if (isTelegramKind(order.game.supplierSlug)) {
+      const claimed = await claimTelegramSubmission(order.id, order.orderNumber);
+      if (!claimed) return;
+      // The claim marker is intentionally not passed to the supplier. The
+      // deterministic key below is the durable idempotency identity.
+    }
+
     // Resolve every cart line's Product so each line's supplier offer is known.
     let productsById = new Map<string, { supplierOfferId: string | null }>([[order.product.id, order.product]]);
     if (order.items && order.items.length > 0) {
@@ -363,7 +460,7 @@ async function dispatchToFazer(orderId: string) {
 
     if (out.state === "delivered") {
       const giftcard = out.codes.length > 0;
-      await prisma.order.updateMany({
+      const delivered = await prisma.order.updateMany({
         where: { id: order.id, status: "PROCESSING" },
         data: {
           status: "DELIVERED",
@@ -372,9 +469,19 @@ async function dispatchToFazer(orderId: string) {
           ...(costSnapshot ?? {}),
           deliveryNote: giftcard
             ? `Giftcard code: ${out.codes.join(", ")}`
-            : `Auto top-up delivered (FazerCards ${out.ids.join(", ")})`,
+            : isTelegramKind(order.game.supplierSlug)
+              ? "Telegram delivery completed."
+              : `Auto top-up delivered (FazerCards ${out.ids.join(", ")})`,
         },
       });
+      // The order is COMPLETE — post its public proof receipt now. Only
+      // when this call is the one that flipped the row, so a concurrent
+      // poller can't queue twice (the dedupe key covers the rest anyway).
+      // Never blocks delivery: queueTopupReceipt swallows its own errors.
+      if (delivered.count > 0) {
+        await queueTopupReceipt(order.id);
+        await notifyCustomerOrder(order, "COMPLETED", `/order?number=${encodeURIComponent(order.orderNumber)}`);
+      }
       return;
     }
 
@@ -398,7 +505,7 @@ async function dispatchToFazer(orderId: string) {
         data: {
           status: "PAID",
           failureReason: reason,
-          supplierOrderNumber: supplierIds,
+          supplierOrderNumber: isTelegramKind(order.game.supplierSlug) ? null : supplierIds,
           ...(costSnapshot ?? {}),
         },
       });
@@ -422,7 +529,9 @@ async function dispatchToFazer(orderId: string) {
         if (!partial && (order.paymentMethod === "WALLET" || regionMismatch)) {
           const refunded = await refundOrderToWallet(order);
           if (refunded) {
-            await notifyTelegram(
+            await notifyCustomerOrder(order, "REFUNDED", `/order?number=${encodeURIComponent(order.orderNumber)}`);
+            await notifyTelegramTopic(
+              "reports",
               `↩️ <b>Wallet refunded</b>\n<b>#${escapeHtml(order.orderNumber)}</b> — $${order.amountUsd.toFixed(2)} back to the buyer's wallet` +
                 ` (${regionMismatch ? "the pack doesn't match the account's region" : "supplier delivered nothing"}).`
             ).catch(() => {});
@@ -443,7 +552,8 @@ async function dispatchToFazer(orderId: string) {
       const note = "FazerCards balance too low — waiting, will retry automatically once topped up.";
       if (order.deliveryNote !== note) {
         await prisma.order.updateMany({ where: { id: order.id, status: "PROCESSING" }, data: { deliveryNote: note } });
-        await notifyTelegram(
+        await notifyTelegramTopic(
+          "reports",
           `🚨 <b>FazerCards balance too low</b>\n<b>#${escapeHtml(order.orderNumber)}</b> is waiting. Please top up your FazerCards balance.`
         ).catch(() => {});
       }

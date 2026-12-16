@@ -24,6 +24,7 @@ interface HistoryOrder {
   imageUrl: string | null;
   amountUsd: number;
   createdAt: string;
+  reason: string | null;
   viewHref: string;
 }
 
@@ -31,7 +32,8 @@ type FilterKey = "ALL" | HistoryOrder["type"];
 
 const STATUS_META: Record<string, { label: string; color: string }> = {
   PENDING: { label: "Awaiting Payment", color: "text-yellow-400 border-yellow-400/40 bg-yellow-400/10" },
-  PAID: { label: "Payment Received", color: "text-blue-400 border-blue-400/40 bg-blue-400/10" },
+  // PAID remains an internal/payment-tracking value; customers see it as Processing.
+  PAID: { label: "Processing", color: "text-blue-400 border-blue-400/40 bg-blue-400/10" },
   PROCESSING: { label: "Processing", color: "text-blue-400 border-blue-400/40 bg-blue-400/10" },
   DELIVERED: { label: "Delivered", color: "text-green-400 border-green-400/40 bg-green-400/10" },
   FAILED: { label: "Failed", color: "text-red-400 border-red-400/40 bg-red-400/10" },
@@ -61,6 +63,7 @@ const PAGE_SIZE = 6;
 export default function HistoryPage() {
   const { user, loading: userLoading } = useCurrentUser();
   const [orders, setOrders] = useState<HistoryOrder[] | null>(null);
+  const [hasMore, setHasMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<FilterKey>("ALL");
   const [page, setPage] = useState(1);
@@ -70,27 +73,25 @@ export default function HistoryPage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/account/orders", { cache: "no-store" });
+        const res = await fetch(`/api/account/orders?page=${page}&limit=${PAGE_SIZE}&type=${filter}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Failed to load your order history");
         const data = await res.json();
-        if (!cancelled) setOrders(data.orders);
+        if (!cancelled) {
+          setOrders(data.orders ?? []);
+          setHasMore(Boolean(data.hasMore));
+        }
       } catch (err: any) {
         if (!cancelled) setError(err.message);
       }
     })();
-    return () => {
-      cancelled = true;
-    };
-  }, [user]);
+    return () => { cancelled = true; };
+  }, [user, page, filter]);
 
-  const filteredOrders = useMemo(() => {
-    if (!orders) return [];
-    return filter === "ALL" ? orders : orders.filter((o) => o.type === filter);
-  }, [orders, filter]);
+  const filteredOrders = orders ?? [];
+  const totalPages = Math.max(1, page + (hasMore ? 1 : 0));
+  const currentPage = page;
+  const pageOrders = filteredOrders;
 
-  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const pageOrders = filteredOrders.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   function selectFilter(key: FilterKey) {
     setFilter(key);
@@ -192,6 +193,7 @@ export default function HistoryPage() {
                           <div className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold ${meta.color}`}>
                             {meta.label}
                           </div>
+                          {order.reason && <p className="mt-1 max-w-44 text-[10px] text-fox-muted">{order.reason}</p>}
                           <p className="text-xs font-bold text-fox-primary mt-0.5">${order.amountUsd.toFixed(2)}</p>
                         </div>
                         <Link
@@ -219,7 +221,7 @@ export default function HistoryPage() {
                 >
                   <ChevronLeft className="h-4 w-4" strokeWidth={2.5} />
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                {Array.from({ length: totalPages }, (_, i) => i + 1).slice(0, 5).map((p) => (
                   <button
                     key={p}
                     type="button"
@@ -236,7 +238,7 @@ export default function HistoryPage() {
                 <button
                   type="button"
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  disabled={currentPage === totalPages}
+                  disabled={!hasMore}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-fox-border bg-fox-card/80 text-fox-text disabled:opacity-30 hover:border-fox-primary/60 hover:text-fox-primary transition-all"
                   aria-label="Next page"
                 >

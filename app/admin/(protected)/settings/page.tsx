@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import TwoFactorSettings from "@/components/admin/TwoFactorSettings";
+import ProductImage from "@/components/ProductImage";
 
 export default function AdminSettingsPage() {
   const [form, setForm] = useState<any>(null);
@@ -9,6 +10,9 @@ export default function AdminSettingsPage() {
   const [saved, setSaved] = useState(false);
   const [logoUploading, setLogoUploading] = useState(false);
   const [redeemUploading, setRedeemUploading] = useState(false);
+  const [botWebhook, setBotWebhook] = useState<any>(null);
+  const [botBusy, setBotBusy] = useState(false);
+  const [botMsg, setBotMsg] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/admin/settings")
@@ -16,16 +20,66 @@ export default function AdminSettingsPage() {
       .then(setForm);
   }, []);
 
+  // Telegram bot webhook status (only meaningful once a bot token is saved).
+  function loadBotWebhook() {
+    setBotMsg(null);
+    fetch("/api/admin/telegram/webhook")
+      .then(async (r) => {
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          setBotWebhook(null);
+          setBotMsg(data.error || null);
+          return;
+        }
+        setBotWebhook(data.webhook ?? null);
+      })
+      .catch(() => setBotWebhook(null));
+  }
+  // Poll it after the form loads (the token may have just been saved).
+  useEffect(() => {
+    if (form) loadBotWebhook();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [!!form]);
+
+  function describeWebhook(w: any): { on: boolean; label: string } {
+    if (!w) return { on: false, label: "Checking…" };
+    if (w.url) return { on: true, label: w.url };
+    return { on: false, label: "Not enabled — the bot does not answer commands yet." };
+  }
+
+  async function botWebhookAction(method: "POST" | "DELETE") {
+    setBotBusy(true);
+    setBotMsg(null);
+    try {
+      const res = await fetch("/api/admin/telegram/webhook", { method });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setBotMsg(data.error || "Request failed");
+      } else {
+        setBotMsg(method === "POST" ? "Webhook enabled — try /start in your bot chat." : "Webhook removed.");
+      }
+    } finally {
+      setBotBusy(false);
+      loadBotWebhook();
+    }
+  }
+
   async function uploadLogo(file: File) {
     setLogoUploading(true);
     const fd = new FormData();
     fd.append("file", file);
     const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+    const data = await res.json().catch(() => ({}));
     if (res.ok) {
-      const data = await res.json();
       setForm((f: any) => ({ ...f, logoUrl: data.url }));
+    } else {
+      alert(data.error || "Logo upload failed");
     }
     setLogoUploading(false);
+  }
+
+  function setLogoFromUrl(value: string) {
+    setForm((f: any) => ({ ...f, logoUrl: value }));
   }
 
   // The redeem clip goes through the same Cloudinary
@@ -48,13 +102,12 @@ export default function AdminSettingsPage() {
     e.preventDefault();
     setSaving(true);
     setSaved(false);
-    await fetch("/api/admin/settings", {
+    const res = await fetch("/api/admin/settings", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         siteName: form.siteName,
         logoUrl: form.logoUrl || null,
-        exchangeRate: Number(form.exchangeRate),
         supportTelegram: form.supportTelegram,
         supportChannel: form.supportChannel || null,
         supportEmail: form.supportEmail,
@@ -65,6 +118,7 @@ export default function AdminSettingsPage() {
         // Empty token = "leave the saved one unchanged" (the API never sends
         // the stored token back, so resending the old value is impossible).
         telegramBotToken: form.telegramBotToken || "",
+        // "@username" is resolved to a numeric chat id server-side.
         telegramChatId: form.telegramChatId || null,
         receiptTelegramChatId: form.receiptTelegramChatId || null,
         redeemVideoUrl: form.redeemVideoUrl || null,
@@ -73,6 +127,17 @@ export default function AdminSettingsPage() {
         minRedeemPoints: Number(form.minRedeemPoints),
       }),
     });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      alert(data.error || "Could not save settings");
+      setSaving(false);
+      return;
+    }
+    // Re-read so the chat fields show whatever was actually stored (a
+    // @username is replaced by the numeric id the bot resolved).
+    const fresh = await res.json().catch(() => null);
+    if (fresh) setForm(fresh);
+    else setForm({ ...form, telegramBotToken: "" });
     setSaving(false);
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
@@ -95,7 +160,14 @@ export default function AdminSettingsPage() {
           <label className="label">Site Logo</label>
           <div className="flex items-center gap-4">
             {form.logoUrl ? (
-              <img src={form.logoUrl} alt="Logo" loading="lazy" decoding="async" className="h-12 w-12 rounded-lg object-contain bg-fox-surface border border-fox-border" />
+              <ProductImage
+                src={form.logoUrl}
+                alt="Logo"
+                width={48}
+                height={48}
+                sizes="48px"
+                className="h-12 w-12 rounded-lg object-contain bg-fox-surface border border-fox-border"
+              />
             ) : (
               <div className="h-12 w-12 rounded-lg border border-dashed border-fox-border flex items-center justify-center text-[10px] text-fox-muted text-center">
                 No logo
@@ -120,13 +192,15 @@ export default function AdminSettingsPage() {
               </button>
             )}
           </div>
-          <p className="text-xs text-fox-muted mt-1">Shown in the header in place of the default icon. Leave empty to use the default.</p>
-        </div>
-
-        <div>
-          <label className="label">Exchange Rate (KHR per 1 USD)</label>
-          <input className="input" type="number" value={form.exchangeRate || 4100} onChange={(e) => setForm({ ...form, exchangeRate: e.target.value })} />
-          <p className="text-xs text-fox-muted mt-1">Used to show KHR equivalents alongside USD prices.</p>
+          <input
+            className="input mt-3"
+            type="url"
+            value={form.logoUrl || ""}
+            onChange={(e) => setLogoFromUrl(e.target.value)}
+            placeholder="https://example.com/logo.png"
+            aria-label="Logo image URL"
+          />
+          <p className="text-xs text-fox-muted mt-1">Upload an image or paste a direct HTTPS image URL. Leave empty to use the default.</p>
         </div>
 
         <div>
@@ -259,26 +333,84 @@ export default function AdminSettingsPage() {
               </p>
             </div>
             <div>
-              <label className="label">Chat ID</label>
+              <label className="label">Alert chat — @username or Chat ID</label>
               <input
                 className="input font-mono text-xs"
                 value={form.telegramChatId || ""}
                 onChange={(e) => setForm({ ...form, telegramChatId: e.target.value })}
-                placeholder="-1001234567890"
+                placeholder="@myalertchannel or -1001234567890"
               />
+              <p className="text-[11px] text-fox-muted mt-1">
+                Type the channel/group username (e.g. <span className="font-mono">@sharu_alerts</span>) or your
+                personal username — it is converted to a chat ID on save. The bot must already be a member (or
+                admin) of that channel, or message you first if it is your own account.
+              </p>
             </div>
           </div>
           <div className="mt-3">
-            <label className="label">Receipt channel Chat ID (public proof channel)</label>
+            <label className="label">Receipt channel — @username or Chat ID (public proof channel)</label>
             <input
               className="input font-mono text-xs"
               value={form.receiptTelegramChatId || ""}
               onChange={(e) => setForm({ ...form, receiptTelegramChatId: e.target.value })}
-              placeholder="-1001234567890"
+              placeholder="@sharustore_proof or -1001234567890"
             />
             <p className="text-[11px] text-fox-muted mt-1">
               Completed orders post a receipt here (same bot token, silent mode, normal customer price
-              only — never the reseller price). Leave empty to disable receipts.
+              only — never the reseller price). Type the channel username and it is resolved on save. Leave
+              empty to disable receipts.
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-4 border-t border-fox-border">
+          <h2 className="font-semibold mb-1">Bot commands &amp; buttons</h2>
+          <p className="text-xs text-fox-muted mb-3">
+            Let the bot answer customers in chat. When enabled, <span className="font-mono">/start</span> shows
+            a welcome with <em>Visit site</em> and <em>Join channel</em> buttons (channel comes from the
+            &#34;Telegram Channel&#34; field above), <span className="font-mono">/myid</span> shows a customer
+            their Telegram ID. Uses the same bot token — nothing extra to configure.
+          </p>
+
+          <div className="rounded-xl border border-fox-border p-4 space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span
+                className={`inline-block h-2.5 w-2.5 rounded-full ${
+                  botWebhook?.url ? "bg-green-400" : "bg-fox-muted/50"
+                }`}
+              />
+              <span className="text-sm flex-1 min-w-0 truncate font-mono">
+                {describeWebhook(botWebhook).label}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn-primary text-sm"
+                disabled={botBusy}
+                onClick={() => botWebhookAction("POST")}
+              >
+                {botBusy ? "Working…" : botWebhook?.url ? "Re-register webhook" : "Enable bot"}
+              </button>
+              {botWebhook?.url && (
+                <button
+                  type="button"
+                  className="btn-ghost text-sm"
+                  disabled={botBusy}
+                  onClick={() => botWebhookAction("DELETE")}
+                >
+                  Disable
+                </button>
+              )}
+              <button type="button" className="btn-ghost text-sm" disabled={botBusy} onClick={loadBotWebhook}>
+                Refresh
+              </button>
+            </div>
+            {botMsg && <p className="text-xs text-fox-muted break-words">{botMsg}</p>}
+            <p className="text-[11px] text-fox-muted">
+              Requires a saved bot token and a public https site URL (your Render domain). The webhook is
+              secured automatically with a key derived from JWT_SECRET — if you ever rotate that secret,
+              press Enable again once.
             </p>
           </div>
         </div>
@@ -288,13 +420,13 @@ export default function AdminSettingsPage() {
           <p className="text-xs text-fox-muted mb-3">Controls how customers earn and redeem points. Guest checkout is unaffected.</p>
           <div className="grid sm:grid-cols-3 gap-3">
             <div>
-              <label className="label">Points per $1 paid</label>
+              <label className="label">Points per $1 profit</label>
               <input
                 className="input"
                 type="number"
                 step="0.1"
                 min="0"
-                value={form.pointsPerUsd ?? 1}
+                value={form.pointsPerUsd ?? 20}
                 onChange={(e) => setForm({ ...form, pointsPerUsd: e.target.value })}
               />
             </div>

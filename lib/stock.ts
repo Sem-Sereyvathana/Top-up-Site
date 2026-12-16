@@ -33,13 +33,9 @@ function robuxAmountForOrder(
   return p ? Math.max(0, p.amount) : 0;
 }
 
-// Called once an order transitions into PAID.
-//
-// Returns null on success, or a short human-readable reason when this order
-// PAID but the stock it needed was already gone (two checkouts for the last
-// unit, both paid). The caller (payment webhook) must NOT silently ignore
-// that: the customer's money was taken, so the order stays PAID for manual
-// handling and an alert is raised. Stock itself can never go negative.
+// Called after payment for ordinary product stock. Robux reservations are
+// created during checkout and are committed separately only when delivery is
+// complete (see commitRobuxReservationForOrder).
 export async function decrementStockForOrder(orderId: string): Promise<string | null> {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
@@ -47,19 +43,60 @@ export async function decrementStockForOrder(orderId: string): Promise<string | 
   });
   if (!order) return null;
 
-  // RACE-SAFE claim: flip stockDecremented false -> true atomically BEFORE
-  // touching any stock. Only the caller whose updateMany matches 1 row may
-  // decrement — concurrent callers (webhook + recovery job + admin route)
-  // match 0 rows and return, so stock can never be double-decremented.
+  const robuxGame = usesRobuxStock(order.game);
+  const reservedRobux = Math.max(0, order.robuxReserved ?? 0);
+
+  // Robux reservations are deliberately independent of stockDecremented.
+  // PAID keeps the reservation; DELIVERED commits it exactly once.
+  if (robuxGame && reservedRobux > 0) {
+    if (order.status !== "DELIVERED" || order.robuxCommitted) return null;
+    const commitResult = await prisma.$transaction(async (tx) => {
+      // Claim the reservation state inside the same transaction as the stock
+      // counters. A duplicate completion request therefore cannot decrement
+      // totalRobux twice.
+      const claimed = await tx.order.updateMany({
+        where: {
+          id: order.id,
+          robuxReserved: { gt: 0 },
+          robuxCommitted: false,
+          status: "DELIVERED",
+        },
+        data: { robuxCommitted: true },
+      });
+      if (claimed.count === 0) return "already-completed" as const;
+
+      const committed = await tx.robuxStock.updateMany({
+        where: {
+          id: 1,
+          totalRobux: { gte: reservedRobux },
+          reservedRobux: { gte: reservedRobux },
+        },
+        data: {
+          totalRobux: { decrement: reservedRobux },
+          reservedRobux: { decrement: reservedRobux },
+        },
+      });
+      if (committed.count !== 1) return "stock-short" as const;
+
+      await tx.order.update({
+        where: { id: order.id },
+        data: { robuxReserved: 0 },
+      });
+      return "committed" as const;
+    });
+    if (commitResult === "stock-short") {
+      return `Robux stock is short by ${reservedRobux}`;
+    }
+    return null;
+  }
+
+  // RACE-SAFE claim for ordinary product stock and legacy Robux orders.
   const claimed = await prisma.order.updateMany({
     where: { id: orderId, stockDecremented: false },
     data: { stockDecremented: true },
   });
   if (claimed.count === 0) return null;
 
-  const robuxGame = usesRobuxStock(order.game);
-  // Stock problems hit during the guarded decrements below; each is a
-  // conditional updateMany so two orders can never drive a counter below 0.
   let problem: string | null = null;
 
   if (order.items.length > 0) {
@@ -85,12 +122,16 @@ export async function decrementStockForOrder(orderId: string): Promise<string | 
     }
 
     if (robuxAmount > 0) {
-      const res = await prisma.robuxStock.updateMany({
-        where: { id: 1, totalRobux: { gte: robuxAmount } },
-        data: { totalRobux: { decrement: robuxAmount } },
-      });
-      if (res.count !== 1) {
-        problem = problem ?? `Robux stock is short by ${robuxAmount}`;
+      // Cart Robux reservations are committed above when the order is DELIVERED.
+      // Legacy carts without a reservation still use the guarded deduction.
+      if (reservedRobux === 0) {
+        const res = await prisma.robuxStock.updateMany({
+          where: { id: 1, totalRobux: { gte: robuxAmount } },
+          data: { totalRobux: { decrement: robuxAmount } },
+        });
+        if (res.count !== 1) {
+          problem = problem ?? `Robux stock is short by ${robuxAmount}`;
+        }
       }
     }
 
@@ -131,14 +172,26 @@ export async function restoreStockForOrder(orderId: string) {
   });
   if (!order) return;
 
-  // RACE-SAFE claim: only the caller that flips stockDecremented true ->
-  // false gets to give the stock back.
-  const claimed = await prisma.order.updateMany({
-    where: { id: orderId, stockDecremented: true },
-    data: { stockDecremented: false },
-  });
-  if (claimed.count === 0) return;
+  const reservedRobux = Math.max(0, order.robuxReserved ?? 0);
+  if (reservedRobux > 0 && !order.robuxCommitted) {
+    const released = await prisma.$transaction(async (tx) => {
+      const claimed = await tx.order.updateMany({
+        where: { id: orderId, robuxReserved: { gt: 0 }, robuxCommitted: false },
+        data: { robuxReserved: 0 },
+      });
+      if (claimed.count === 0) return false;
+      const stock = await tx.robuxStock.updateMany({
+        where: { id: 1, reservedRobux: { gte: reservedRobux } },
+        data: { reservedRobux: { decrement: reservedRobux } },
+      });
+      if (stock.count !== 1) throw new Error("ROBUX_RESERVATION_MISMATCH");
+      return true;
+    });
+    if (released) return;
+  }
 
+  // Legacy orders used stockDecremented for ordinary product stock (and older
+  // Robux orders that had no reservation).
   const robuxGame = usesRobuxStock(order.game);
 
   if (order.items.length > 0) {

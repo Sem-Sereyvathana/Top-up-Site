@@ -1,0 +1,4 @@
+import { PrismaClient } from "@prisma/client";
+const p=new PrismaClient();
+async function main(){const source=await p.game.findUnique({where:{slug:"mobile-legends-global"}});if(!source)throw new Error("mobile-legends-global missing");const g=await p.game.upsert({where:{slug:"full-ticket"},update:{name:'Full "Ticket"',description:"Event packages for Mobile Legends Global",imageUrl:source.imageUrl,currencyName:"Diamonds",uidLabel:source.uidLabel,supplierSlug:"mobile_legends_global",active:true},create:{slug:"full-ticket",name:'Full "Ticket"',description:"Event packages for Mobile Legends Global",imageUrl:source.imageUrl,currencyName:"Diamonds",uidLabel:source.uidLabel,uidExample:source.uidExample,supplierSlug:"mobile_legends_global",active:true,featured:false,sortOrder:125,deliveryMode:"DIRECT"}});console.log(JSON.stringify({id:g.id,slug:g.slug,name:g.name},null,2));}
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>p.$disconnect());

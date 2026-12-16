@@ -1,0 +1,4 @@
+import { PrismaClient } from "@prisma/client";
+import { readOffers, partsFor } from "../../lib/fazercards";
+const p=new PrismaClient();
+(async()=>{const g=await p.game.findUnique({where:{slug:"magic-chess-go-go-global"},select:{id:true,supplierSlug:true}});if(!g?.supplierSlug)throw Error("missing game");const ps=await p.product.findMany({where:{gameId:g.id,name:{contains:"pass",mode:"insensitive"}},select:{name:true,priceUsd:true,active:true,stock:true,supplierOfferId:true}});const os=await readOffers(g.supplierSlug,"topup");for(const x of ps){let c=0,ok=true;for(const part of partsFor(g.supplierSlug,x.supplierOfferId||"")){if(part.kind!=="topup")continue;const o=os.get(part.offerId);if(!o){ok=false;break}c+=o.cost}console.log(JSON.stringify({name:x.name,price:x.priceUsd,active:x.active,stock:x.stock,cost:ok?c:null,offer:x.supplierOfferId}))}await p.$disconnect()})().catch(e=>{console.error(e);process.exit(1)})

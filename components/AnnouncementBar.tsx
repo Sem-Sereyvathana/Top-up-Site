@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { getPublicSettings } from "@/lib/publicSettings";
 
 const TONES: Record<string, string> = {
   info: "bg-fox-primary/15 border-fox-primary/30 text-fox-primary",
@@ -7,7 +7,7 @@ const TONES: Record<string, string> = {
 };
 
 export default async function AnnouncementBar() {
-  const settings = await prisma.settings.findUnique({ where: { id: 1 } }).catch(() => null);
+  const settings = await getPublicSettings();
   if (!settings?.announcement || !settings.announcement.trim()) return null;
 
   const tone = TONES[settings.announcementTone || "info"] || TONES.info;

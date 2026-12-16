@@ -3,16 +3,20 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
   isValidUid,
+  isValidRiotId,
   formatUsd,
   isRobuxGame,
   isGiftcardGame,
   isQuickLoginGame,
+  normalizeTelegramUsername,
+  isValidTelegramUsername,
 } from "@/lib/utils";
 import { useCurrency } from "@/lib/currency";
 import DualPrice from "@/components/DualPrice";
+import ProductImage from "@/components/ProductImage";
 import { useCurrentUser } from "@/lib/useCurrentUser";
 import { getGameIdConfig } from "@/lib/gameIdConfig";
-import { requireLogin, isLoginRequired, GOOGLE_LOGIN_REQUIRED } from "@/lib/loginGate";
+import { requireLogin, isLoginRequired, LOGIN_REQUIRED } from "@/lib/loginGate";
 import { saveDraft, loadDraft, clearDraft } from "@/lib/formDraft";
 import {
   ArrowRight,
@@ -29,12 +33,16 @@ import {
   X,
 } from "lucide-react";
 import RobuxStockBadge from "@/components/RobuxStockBadge";
+import { useLocalizedText, useLocalizedApiError } from "@/components/LanguageProvider";
+import { isNonCurrencyPackage } from "@/lib/productDisplay";
 
 // Which games have a nickname check / a separate Zone ID box lives in
 // lib/gameIdConfig.ts (one entry per game).
 
 interface Product {
   id: string;
+  gameId?: string;
+  category?: string;
   name: string;
   amount: number;
   bonus: number;
@@ -42,9 +50,11 @@ interface Product {
   badge: string | null;
   imageUrl?: string | null;
   stock?: number | null;
+  sortOrder?: number;
   // "First Top-Up Bonus" pack: only pays double on an account's very first
   // recharge. Selecting one confirms with the buyer before continuing.
   isFirstTopUp?: boolean;
+  supplierOfferId?: string | null;
 }
 
 interface Game {
@@ -54,6 +64,12 @@ interface Game {
   currencyName: string;
   uidLabel: string;
   uidExample: string | null;
+  supplierSlug?: string | null;
+  manualPaused?: boolean;
+}
+
+function isValidPlayerId(game: Game, value: string): boolean {
+  return game.uidLabel.toLowerCase().includes("riot") ? isValidRiotId(value) : isValidUid(value);
 }
 
 function isOutOfStock(product: Product): boolean {
@@ -93,7 +109,16 @@ function isFirstTopUpPack(product: Product): boolean {
 
 /** "50 + 50 Diamonds" for first-top-up packs, "86 Diamonds", or "" for passes. */
 function amountLabel(product: Product, currency: string): string {
+  // Passes, memberships, bundles, and event packages can carry a supplier
+  // quantity in `amount`, but that quantity is not game currency.
+  if (isNonCurrencyPackage(product)) return "";
   const base = Math.max(0, product.amount);
+  // Telegram has two different product currencies on one page. Never render
+  // the shell label "Stars & Premium" as if it were a real currency.
+  if (currency === "Stars & Premium") {
+    if (product.category === "Stars") return `${totalAmount(product).toLocaleString()} Stars`;
+    return "";
+  }
   if (isFirstTopUpPack(product)) {
     return `${base.toLocaleString()} + ${base.toLocaleString()} ${currency}`;
   }
@@ -110,15 +135,9 @@ function amountLabel(product: Product, currency: string): string {
  *   "50 + 50 Diamonds (First Top-Up Bonus)"        -> "" (badge says FIRST TOP UP)
  * Real labels ("Weekly Pass", "First Recharge 100 (50 + 50 Bonus)") stay.
  */
+/** Always show the catalog's product name so every package is identifiable. */
 function displayName(product: Product): string {
-  const name = product.name.trim();
-
-  // "<amount> [+ <amount>] <currency>" with an optional trailing "( ... )".
-  const bareAmount =
-    /^[\d,\s]+(?:\+\s*[\d,\s]+)?\s*(diamonds?|vp|robux|silver|fc\s*points|points)?\s*(\([^)]*\))?$/i;
-
-  if (bareAmount.test(name)) return "";
-  return name;
+  return product.name.trim();
 }
 
 function isRobuxProductAvailable(
@@ -147,33 +166,54 @@ export default function TopUpForm({
   robuxStock?: number | null;
 }) {
   const { format } = useCurrency();
+  const text = useLocalizedText();
+  const apiError = useLocalizedApiError();
   const { user } = useCurrentUser();
+  const manualPaused = !!game.manualPaused;
 
   const robuxGame = isRobuxGame(game);
+  const scalableRobuxGame = game.slug === "robux-send" || isQuickLoginGame(game);
+  const telegramGame = game.slug === "telegram" || game.slug === "telegram-premium" || game.slug === "telegram-stars";
   // Gift card packs need no account ID at all (see lib/utils.ts).
   const giftcardGame = isGiftcardGame(game);
-  // Games with the multi-package cart (pick several packs, per-pack quantity
-  // controls): the Roblox-style Robux games AND the Robux Giftcard page.
-  // The orders API accepts an `items` cart for exactly the same set, so the
-  // client and server can't drift apart.
-  const cartMode = robuxGame || giftcardGame;
-  // Packages with an admin-set badge (Hot, Best Selling, ...) are also
-  // shown in a compact "Popular" section above the full list. Cart games
-  // are excluded because their cards have quantity controls.
-  const popularProducts = cartMode
-    ? []
-    : products.filter((p) => !!p.badge?.trim());
+  // Full Ticket products already contain the admin-selected fixed quantity in
+  // their supplierOfferId (for example, "3x weekly_ticket"). They must stay
+  // single-selection so buyers cannot turn 3 tickets into 6.
+  const fixedQuantityGame = game.slug === "full-ticket";
+  // Every game top-up uses an isolated per-game cart. Full Ticket remains
+  // quantity-one per selected offer because its supplier offers are fixed
+  // quantities, but users can still choose multiple different offers.
+  const cartMode = !!game.supplierSlug || robuxGame || giftcardGame;
+  // Packages with an admin-set badge (Hot, Best Selling, ...) go in a compact
+  // "Recommendation" section at the top and are REMOVED from "All Packages"
+  // (so a labeled item appears in exactly one place). Each section keeps its
+  // own independent order: the Recommendation grid follows the product's
+  // sortOrder, so you can arrange labeled items separately from the rest by
+  // editing sortOrder in the admin panel. Cart games are excluded because
+  // their cards have quantity controls.
+  // Labeled products always get their own Recommendation section. Cart-mode
+  // games still use the cart quantity UI for unlabeled products; recommended
+  // products use the same one-click add/remove behavior as a package tile.
+  const labeledProducts = products
+    .filter((p) => !!p.badge?.trim())
+    .slice()
+    .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const unlabeledProducts = products.filter((p) => !p.badge?.trim());
 
-  // Compact package tile used by the Popular section (large) and the
+  // Compact package tile used by the Recommendation section (large) and the
   // All Packages grid (compact) on every non-Roblox game.
   const renderTile = (
     product: Product,
     size: "large" | "compact",
-    keyPrefix: string
+    keyPrefix: string,
+    priority = false,
   ) => {
     const large = size === "large";
-    const unavailable = isOutOfStock(product);
-    const isSelected = selected === product.id;
+    const unavailable = cartMode
+      ? isRobuxProductAvailable(product, currentRobuxStock) === false
+      : isOutOfStock(product);
+    const inCart = cartMode && !!cart[product.id];
+    const isSelected = cartMode ? inCart : selected === product.id;
     const hasBadge = !!product.badge?.trim();
 
     return (
@@ -181,7 +221,7 @@ export default function TopUpForm({
         key={`${keyPrefix}-${product.id}`}
         type="button"
         disabled={unavailable}
-        onClick={() => pickProduct(product)}
+        onClick={() => (cartMode ? toggleCartCard(product.id) : pickProduct(product))}
         className={`card relative overflow-hidden text-left transition-all ${
           large ? "p-4" : "p-3"
         } ${hasBadge ? (large ? "pb-11" : "pb-9") : ""} ${
@@ -196,43 +236,38 @@ export default function TopUpForm({
           </div>
         )}
 
-        <div className={`flex items-center ${large ? "gap-4" : "gap-3"}`}>
+        <div className={`flex flex-col ${large ? "gap-3" : "gap-2"}`}>
           {product.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <ProductImage
               src={product.imageUrl}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className={`shrink-0 rounded-lg object-cover ${
-                large ? "h-16 w-16" : "h-14 w-14"
-              }`}
+              alt={displayName(product) || amountLabel(product, game.currencyName) || product.name}
+              width={256}
+              height={256}
+              sizes="(max-width: 640px) 100px, 128px"
+              priority={priority}
+              className={`mx-auto rounded-lg object-contain ${large ? "h-20 w-20" : "h-24 w-24"}`}
             />
           )}
           <div className="min-w-0">
-            <div
-              className={`font-display font-bold leading-tight ${
-                large ? "text-lg" : "text-base"
-              }`}
-            >
-              <DualPrice usd={product.priceUsd} stacked />
-            </div>
             {amountLabel(product, game.currencyName) ? (
-              <div
-                className={`font-display font-bold mt-1 ${
-                  large ? "text-sm" : "text-xs"
-                }`}
-              >
+              <div className="font-display text-base font-bold leading-tight">
                 {amountLabel(product, game.currencyName)}
               </div>
             ) : null}
             {displayName(product) ? (
-              <div
-                className={`mt-1 truncate text-fox-muted ${
-                  large ? "text-sm" : "text-xs"
-                }`}
-              >
+              <div className="mt-1 line-clamp-2 min-h-[2.5rem] whitespace-normal break-words text-sm text-fox-muted">
                 {displayName(product)}
+              </div>
+            ) : (
+              <div className="min-h-[2.5rem]" />
+            )}
+            <div className="font-display text-lg font-bold">
+              <DualPrice usd={product.priceUsd} stacked />
+            </div>
+            {product.category ? (
+              <div className="mt-2 text-[10px] font-bold uppercase tracking-wider text-fox-primary">
+                {product.category}
               </div>
             ) : null}
           </div>
@@ -250,7 +285,7 @@ export default function TopUpForm({
 
         {unavailable && (
           <span className="absolute bottom-1 right-2 text-[10px] text-red-400">
-            អស់ហើយ
+            {text("Sold out", "អស់ហើយ")}
           </span>
         )}
       </button>
@@ -472,7 +507,7 @@ export default function TopUpForm({
         setNicknameStatus("unavailable");
       }
     }
-  }, [uid, serverId, game.slug]);
+  }, [uid, serverId, game]);
 
   // Nickname lookup (auto, after the person stops typing)
   useEffect(() => {
@@ -486,7 +521,7 @@ export default function TopUpForm({
       abortRef.current.abort();
     }
 
-    const uidValid = isValidUid(uid);
+    const uidValid = isValidPlayerId(game, uid);
 
     const serverValid =
       !useZoneField ||
@@ -505,14 +540,7 @@ export default function TopUpForm({
         clearTimeout(debounceRef.current);
       }
     };
-  }, [
-    uid,
-    serverId,
-    game.slug,
-    supportsLookup,
-    useZoneField,
-    runLookup,
-  ]);
+  }, [uid, serverId, game, supportsLookup, useZoneField, runLookup]);
 
   const selectedProduct =
     products.find(
@@ -546,6 +574,12 @@ export default function TopUpForm({
     0
   );
 
+  const cartCurrencyTotal = cartLines.length > 0 && cartLines.every((line) => !isNonCurrencyPackage(line.product))
+    ? cartLines.reduce((sum, line) => sum + (Math.max(0, line.product.amount) + Math.max(0, line.product.bonus)) * line.quantity, 0)
+    : 0;
+
+  const cartCurrencyLabel = cartCurrencyTotal > 0 ? game.currencyName : null;
+
   const cartRobuxTotal = cartLines.reduce(
     (sum, line) =>
       sum +
@@ -564,17 +598,21 @@ export default function TopUpForm({
 
   // Cart functions
   function toggleCartCard(productId: string) {
+    const product = products.find((item) => item.id === productId);
+    if (!product) return;
+    if (product.isFirstTopUp) {
+      setFirstTopUpCandidate(product);
+      return;
+    }
+    // Every cart-enabled game supports multiple different packages. The cart
+    // is local to this game page, so products from different games cannot mix.
     setCart((previous) => {
       if (previous[productId]) {
         const next = { ...previous };
         delete next[productId];
         return next;
       }
-
-      return {
-        ...previous,
-        [productId]: 1,
-      };
+      return { ...previous, [productId]: 1 };
     });
   }
 
@@ -595,12 +633,11 @@ export default function TopUpForm({
         return next;
       }
 
+      const product = products.find((item) => item.id === productId);
+      const maxQty = product?.isFirstTopUp || fixedQuantityGame ? 1 : 10;
       return {
         ...previous,
-        [productId]: Math.min(
-          nextQty,
-          20
-        ),
+        [productId]: Math.min(nextQty, maxQty),
       };
     });
   }
@@ -668,8 +705,9 @@ export default function TopUpForm({
   const regionBlocked = regionVerdict.allowed === false;
 
   const canSubmit =
+    !manualPaused &&
     packageReady &&
-    (giftcardGame || isValidUid(uid)) &&
+    (giftcardGame || (telegramGame ? isValidTelegramUsername(uid) : isValidPlayerId(game, uid))) &&
     robloxAvatarConfirmed &&
     !regionBlocked &&
     (
@@ -705,7 +743,7 @@ export default function TopUpForm({
   function goToCheck() {
     step1Ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     const zoneOk = !useZoneField || serverId.trim().length > 0;
-    if (isValidUid(uid) && zoneOk) {
+    if (isValidPlayerId(game, uid) && zoneOk) {
       if (debounceRef.current) clearTimeout(debounceRef.current);
       if (nicknameStatus !== "checking") runLookup();
     } else {
@@ -734,7 +772,9 @@ export default function TopUpForm({
         for (const [id, qty] of Object.entries(draft.cart)) {
           if (validIds.has(id) && qty > 0) restored[id] = qty;
         }
-        if (Object.keys(restored).length > 0) setCart(restored);
+        if (Object.keys(restored).length > 0) {
+          setCart(restored);
+        }
       }
     } else if (draft.selected) {
       setSelected(draft.selected);
@@ -774,7 +814,7 @@ export default function TopUpForm({
     if (
       !robuxGame ||
       !uid.trim() ||
-      !isValidUid(uid)
+      !isValidPlayerId(game, uid)
     ) {
       return;
     }
@@ -803,7 +843,7 @@ export default function TopUpForm({
       if (!res.ok) {
         throw new Error(
           data.error ||
-            "Roblox account not found"
+            text("Roblox account not found", "រកមិនឃើញអាខោន Roblox ទេ")
         );
       }
 
@@ -864,7 +904,7 @@ export default function TopUpForm({
       if (!res.ok) {
         throw new Error(
           data.error ||
-            "Invalid promo code"
+            text("Invalid promo code", "កូដ promo មិនត្រឹមត្រូវ")
         );
       }
 
@@ -979,7 +1019,7 @@ export default function TopUpForm({
 
     if (!canSubmit || submitting) return;
 
-    if (!user && GOOGLE_LOGIN_REQUIRED) {
+    if (!user && LOGIN_REQUIRED) {
       // Keep what they've filled in so it's still here once they're back
       // from signing in, then send them there instead of submitting.
       saveDraft(draftKey, {
@@ -996,12 +1036,7 @@ export default function TopUpForm({
     setError(null);
 
     try {
-      const usesCart =
-        cartMode &&
-        (
-          cartLines.length > 1 ||
-          (cartLines[0]?.quantity ?? 0) > 1
-        );
+      const usesCart = cartMode;
 
       const res = await fetch(
         "/api/orders",
@@ -1014,30 +1049,32 @@ export default function TopUpForm({
           },
 
           body: JSON.stringify({
-            gameId: game.id,
+            gameId: cartMode
+              ? game.id
+              : selectedProduct?.gameId || game.id,
 
             ...(usesCart
               ? {
                   items: cartLines.map(
                     (line) => ({
-                      productId:
-                        line.product.id,
-                      quantity:
-                        line.quantity,
+                      productId: line.product.id,
+                      quantity: line.quantity,
                     })
                   ),
                 }
               : {
-                  productId: cartMode
-                    ? cartLines[0]?.product.id
-                    : selected,
+                  productId: selected,
                 }),
 
-            playerUid: giftcardGame ? "giftcard" : uid.trim(),
+            ...(giftcardGame ? {} : { playerUid: telegramGame ? normalizeTelegramUsername(uid) : uid.trim() }),
 
             serverId: needsServer
               ? serverId.trim()
-              : undefined,
+              : telegramGame
+                ? undefined
+                : game.slug === "genshin-impact-global"
+                  ? "asia"
+                  : undefined,
 
             paymentMethod: method,
 
@@ -1074,8 +1111,7 @@ export default function TopUpForm({
           return;
         }
         throw new Error(
-          data.error ||
-            "Failed to create order"
+          apiError(data, "Failed to create order", "មិនអាចបង្កើតការបញ្ជាទិញបានទេ")
         );
       }
 
@@ -1093,21 +1129,21 @@ export default function TopUpForm({
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className="lg:grid lg:grid-cols-[1fr_340px] lg:gap-8">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-8">
 
         {/* LEFT COLUMN */}
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
 
           {/* STEP 1 (hidden for gift cards) */}
           {!giftcardGame && (
           <div className="fade-up scroll-mt-24" ref={step1Ref}>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-fox-primary to-fox-accent font-display font-bold text-black shadow-lg shadow-fox-primary/40">
+            <div className="mb-3 flex items-center gap-3 rounded-2xl border border-fox-border/70 bg-fox-card/50 p-3 sm:mb-4 sm:border-0 sm:bg-transparent sm:p-0">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fox-primary to-fox-accent font-display font-bold text-black shadow-lg shadow-fox-primary/40">
                 1
               </div>
 
-              <h2 className="font-display text-xl font-bold">
-                បញ្ចូលអាខោនរបស់អ្នក
+              <h2 className="font-display text-lg font-bold sm:text-xl">
+                {text("Enter your account", "បញ្ចូលអាខោនរបស់អ្នក")}
               </h2>
             </div>
 
@@ -1136,7 +1172,10 @@ export default function TopUpForm({
                     type="text"
                     value={uid}
                     onChange={(e) => {
-                      setUid(e.target.value);
+                      const value = telegramGame
+                        ? `@${normalizeTelegramUsername(e.target.value)}`
+                        : e.target.value;
+                      setUid(value);
 
                       if (robuxGame) {
                         setRobloxAccount(null);
@@ -1146,21 +1185,27 @@ export default function TopUpForm({
                       resetLookup();
                     }}
                     placeholder={
-                      robuxGame
-                        ? "Enter your Roblox username"
-                        : game.uidExample ||
-                          "Enter your player ID"
+                      telegramGame
+                        ? "@Sharu_Game"
+                        : robuxGame
+                          ? "Enter your Roblox username"
+                          : game.uidExample ||
+                            "Enter your player ID"
                     }
                     className="input font-mono text-lg py-3.5"
                     required
                   />
 
-                  {uid &&
-                    !isValidUid(uid) && (
-                      <p className="text-xs text-red-400 mt-1">
-                        Must be 3–20 characters.
-                      </p>
-                    )}
+                  {telegramGame && uid.trim() && !isValidTelegramUsername(uid) && (
+                    <p className="text-xs text-red-400 mt-1">
+                      Use a Telegram username like @Sharu_Game (5–32 characters).
+                    </p>
+                  )}
+                  {!telegramGame && uid && !isValidPlayerId(game, uid) && (
+                    <p className="text-xs text-red-400 mt-1">
+                      Must be 3–20 characters.
+                    </p>
+                  )}
                 </div>
 
                 {useZoneField && (
@@ -1170,18 +1215,28 @@ export default function TopUpForm({
                       <span className="text-red-400"> *</span>
                     </label>
 
-                    <input
-                      type="text"
-                      value={serverId}
-                      onChange={(e) =>
-                        setServerId(
-                          e.target.value
-                        )
-                      }
-                      placeholder={idConfig?.serverPlaceholder ?? "1234"}
-                      className="input font-mono text-lg py-3.5"
-                      required
-                    />
+                    {idConfig?.serverOptions ? (
+                      <select
+                        value={serverId}
+                        onChange={(e) => setServerId(e.target.value)}
+                        className="input text-lg py-3.5"
+                        required
+                      >
+                        <option value="">Select server</option>
+                        {idConfig.serverOptions.map((option) => (
+                          <option key={option.value} value={option.value}>{option.label}</option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input
+                        type="text"
+                        value={serverId}
+                        onChange={(e) => setServerId(e.target.value)}
+                        placeholder={idConfig?.serverPlaceholder ?? "1234"}
+                        className="input font-mono text-lg py-3.5"
+                        required
+                      />
+                    )}
                   </div>
                 )}
               </div>
@@ -1231,7 +1286,7 @@ export default function TopUpForm({
                       runLookup();
                     }}
                     disabled={
-                      !isValidUid(uid) ||
+                      !isValidPlayerId(game, uid) ||
                       (useZoneField && serverId.trim().length === 0) ||
                       nicknameStatus === "checking"
                     }
@@ -1242,7 +1297,7 @@ export default function TopUpForm({
                     ) : (
                       <UserRoundCheck className="h-4 w-4" />
                     )}
-                    ពិនិត្យមើលអាខោន
+                    {text("Check account", "ពិនិត្យមើលអាខោន")}
                   </button>
                 </div>
               )}
@@ -1256,7 +1311,7 @@ export default function TopUpForm({
                     onClick={checkRobloxAvatar}
                     disabled={
                       robloxChecking ||
-                      !isValidUid(uid)
+                      !isValidPlayerId(game, uid)
                     }
                     className="btn-ghost w-full sm:w-auto self-start text-sm disabled:opacity-50"
                   >
@@ -1266,20 +1321,19 @@ export default function TopUpForm({
                         Checking…
                       </>
                     ) : (
-                      "ពិនិត្យមើលអាខោន"
+                      text("Check account", "ពិនិត្យមើលអាខោន")
                     )}
                   </button>
 
                   {robloxAccount && (
                     <div className="rounded-xl border border-green-500/40 bg-green-500/10 p-4 flex items-center gap-4">
 
-                      <img
-                        src={
-                          robloxAccount.avatarUrl
-                        }
+                      <ProductImage
+                        src={robloxAccount.avatarUrl}
                         alt="Roblox avatar"
-                        loading="lazy"
-                        decoding="async"
+                        width={80}
+                        height={80}
+                        sizes="80px"
                         className="h-20 w-20 rounded-xl border border-fox-border object-cover bg-fox-bg"
                       />
 
@@ -1349,17 +1403,20 @@ export default function TopUpForm({
 
           {/* STEP 2 — PACKAGES */}
           <div className="fade-up">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-fox-primary to-fox-accent font-display font-bold text-black shadow-lg shadow-fox-primary/40">
+            <div className="mb-3 flex items-center gap-3 rounded-2xl border border-fox-border/70 bg-fox-card/50 p-3 sm:mb-4 sm:border-0 sm:bg-transparent sm:p-0">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fox-primary to-fox-accent font-display font-bold text-black shadow-lg shadow-fox-primary/40">
                 {giftcardGame ? 1 : 2}
               </div>
 
-              <h2 className="font-display text-xl font-bold">
-                {robuxGame
-                  ? "ជ្រើសរើសកញ្ចប់ដែរអ្នកចង់បាន"
-                  : "ជ្រើសរើសកញ្ចប់ដែរអ្នកចង់បាន"}
+              <h2 className="font-display text-lg font-bold sm:text-xl">
+                {scalableRobuxGame ? text("Build your Robux package", "បង្កើតកញ្ចប់ Robux របស់អ្នក") : text("Choose a package", "ជ្រើសរើសកញ្ចប់ដែរអ្នកចង់បាន")}
               </h2>
             </div>
+            {scalableRobuxGame && (
+              <p className="mb-4 text-sm text-fox-muted">
+                Select any packages to combine them into one Robux delivery.
+              </p>
+            )}
 
             {robuxGame && !isQuickLoginGame(game) && (
               <div className="mb-4">
@@ -1367,41 +1424,68 @@ export default function TopUpForm({
               </div>
             )}
 
-            {!cartMode && popularProducts.length > 0 && (
+            {labeledProducts.length > 0 && (
               <div className="mb-6">
                 <div className="mb-3 flex items-center gap-2">
                   <Star className="h-5 w-5 text-fox-primary" fill="currentColor" />
                   <h3 className="font-display text-lg font-bold text-fox-primary">
-                    Popular
+                    Recommendation
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-                  {popularProducts.map((product) =>
-                    renderTile(product, "large", "popular")
+                  {labeledProducts.map((product, index) =>
+                    renderTile(product, "large", "popular", index < 4)
                   )}
                 </div>
 
-                <h3 className="mt-6 font-display text-lg font-bold">
-                  All Packages
-                </h3>
+                {unlabeledProducts.length > 0 && (
+                  <h3 className="mt-6 font-display text-lg font-bold">
+                    All Packages
+                  </h3>
+                )}
               </div>
             )}
 
             {!cartMode && (
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-                {products.map((product) =>
-                  renderTile(product, "compact", "all")
+              <div className="space-y-6">
+                {Array.from(new Set(unlabeledProducts.map((p) => p.category).filter(Boolean))).map((category) => (
+                  <div key={category}>
+                    <h3 className="mb-3 font-display text-lg font-bold text-fox-text">{category}</h3>
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+                      {unlabeledProducts
+                    .filter((product) => product.category === category)
+                    .map((product, index) =>
+                      renderTile(product, "compact", `all-${category}`, index < 4)
+                    )}
+                    </div>
+                  </div>
+                ))}
+                {unlabeledProducts.filter((product) => !product.category).length > 0 && (
+                  <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+                    {unlabeledProducts
+                      .filter((product) => !product.category)
+                      .map((product, index) =>
+                        renderTile(product, "compact", "all", index < 4)
+                      )}
+                  </div>
                 )}
               </div>
             )}
 
             {/* Cart games (Roblox / Quick Login / Robux Giftcard) get the
                 original cards with quantity controls */}
-            {cartMode && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {cartMode && unlabeledProducts.length > 0 && (
+            <div>
+              {Array.from(new Set(products.map((p) => p.category || "__uncategorized"))).map((category) => {
+                const categoryLabel = category === "__uncategorized" ? null : category;
+                const categoryProducts = unlabeledProducts.filter((product) => (product.category || "__uncategorized") === category);
+                return (
+                <div key={category} className="mb-6 last:mb-0">
+                  {categoryLabel && <h3 className="mb-3 font-display text-lg font-bold text-fox-text">{categoryLabel}</h3>}
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4">
 
-              {products.map((product) => {
+              {categoryProducts.map((product, index) => {
                 const inCart =
                   !!cart[product.id];
 
@@ -1413,11 +1497,13 @@ export default function TopUpForm({
                 const isSelected = inCart;
 
                 return (
-                  <button
+                  <div
                     key={product.id}
-                    type="button"
-                    disabled={unavailable}
+                    role="button"
+                    tabIndex={unavailable ? -1 : 0}
+                    aria-disabled={unavailable}
                     onClick={() => {
+                      if (unavailable) return;
                       if (cartMode) {
                         toggleCartCard(
                           product.id
@@ -1426,8 +1512,20 @@ export default function TopUpForm({
                         pickProduct(product);
                       }
                     }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        if (unavailable) return;
+                        if (cartMode) {
+                          toggleCartCard(product.id);
+                        } else {
+                          pickProduct(product);
+                        }
+                      }
+                    }}
                     className={`
-                      card relative p-5 text-left transition-all
+                      card relative p-3 sm:p-5 text-left transition-all cursor-pointer
+                      focus:outline-none focus-visible:ring-1 focus-visible:ring-fox-primary/50
                       ${
                         isSelected
                           ? "border-fox-primary ring-1 ring-fox-primary/50"
@@ -1448,20 +1546,28 @@ export default function TopUpForm({
                       </div>
                     )}
 
-                    {/* Phone: image on top. sm+: image on the right, text on the left. */}
-                    <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:justify-between">
+                    {/* Compact two-column package card on phones; larger detail card on desktop. */}
+                    <div className="flex flex-col gap-2.5 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-3">
                       {product.imageUrl && (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <ProductImage
                           src={product.imageUrl}
                           alt=""
-                          loading="lazy"
-                          decoding="async"
-                          className="h-12 w-12 shrink-0 rounded-lg object-cover sm:h-28 sm:w-28"
+                          width={320}
+                          height={320}
+                          sizes="(max-width: 640px) 42px, 112px"
+                          priority={index < 4}
+                          className="h-10 w-10 shrink-0 rounded-lg object-cover sm:h-28 sm:w-28"
                         />
                       )}
 
-                    <div className={product.imageUrl ? "min-w-0 pr-8 sm:flex-1 sm:pr-0" : "min-w-0 pr-8 sm:flex-1"}>
+                    <div className={product.imageUrl ? "min-w-0 pr-6 sm:flex-1 sm:pr-0" : "min-w-0 pr-6 sm:flex-1"}>
+
+                      {product.category && (
+                        <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-fox-primary">
+                          {product.category}
+                        </div>
+                      )}
 
                       {product.badge && (
                         <div className="inline-block text-xs px-2 py-1 rounded-full bg-fox-primary/10 text-fox-primary mb-3">
@@ -1469,23 +1575,23 @@ export default function TopUpForm({
                         </div>
                       )}
 
-                      <div className="font-display text-xl font-bold">
+                      <div className="font-display text-base sm:text-xl font-bold">
                         {amountLabel(product, game.currencyName) || product.name}
                       </div>
 
                       {amountLabel(product, game.currencyName) && displayName(product) ? (
-                        <div className="text-fox-muted text-sm mt-2">
+                        <div className="text-fox-muted text-xs sm:text-sm mt-1 sm:mt-2">
                           {displayName(product)}
                         </div>
                       ) : null}
 
-                      <div className="font-display text-xl font-bold mt-4">
+                      <div className="font-display text-base sm:text-xl font-bold mt-2 sm:mt-4">
                         <DualPrice usd={product.priceUsd} />
                       </div>
 
                       {unavailable && (
                         <div className="text-xs text-red-400 mt-2">
-                          អស់ហើយ
+                          {text("Sold out", "អស់ហើយ")}
                         </div>
                       )}
 
@@ -1494,7 +1600,7 @@ export default function TopUpForm({
                         inCart &&
                         !unavailable && (
                           <div
-                            className="flex items-center gap-3 mt-4"
+                            className="flex items-center gap-2 mt-2 sm:mt-4"
                             onClick={(e) =>
                               e.stopPropagation()
                             }
@@ -1518,12 +1624,12 @@ export default function TopUpForm({
 
                             <button
                               type="button"
-                              onClick={() =>
-                                changeQty(
-                                  product.id,
-                                  1
-                                )
-                              }
+                              onClick={() => {
+                                const maxQty = product.isFirstTopUp ? 1 : 10;
+                                if ((cart[product.id] ?? 0) < maxQty) {
+                                  changeQty(product.id, 1);
+                                }
+                              }}
                               className="flex h-8 w-8 items-center justify-center rounded-lg border border-fox-border hover:border-fox-primary"
                             >
                               <Plus className="h-4 w-4" />
@@ -1532,13 +1638,17 @@ export default function TopUpForm({
                         )}
                     </div>
                     </div>
-                  </button>
+                  </div>
+                );
+              })}
+                  </div>
+                </div>
                 );
               })}
             </div>
             )}
 
-            {cartExceedsStock && (
+            {cartExceedsStock && robuxGame && (
               <div className="mt-4 rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-300">
                 Your selected packages require{" "}
                 {cartRobuxTotal.toLocaleString()} Robux,
@@ -1779,10 +1889,10 @@ export default function TopUpForm({
                     Creating Order…
                   </>
                 ) : !accountChecked ? (
-                  <>សូមចុចពិនិត្យមើលអាខោនរបស់អ្នកសិន</>
+                  <> {text("Please check your account first", "សូមចុចពិនិត្យមើលអាខោនរបស់អ្នកសិន")} </>
                 ) : (
                   <>
-                    ទិញឥឡូវនេះ
+                    {text("Buy Now", "ទិញឥឡូវនេះ")}
                     <ArrowRight className="h-5 w-5" />
                   </>
                 )}
@@ -1819,9 +1929,9 @@ export default function TopUpForm({
                         >
                           <div>
                             <div>
-                              {giftcardGame
+                              {giftcardGame || isNonCurrencyPackage(line.product)
                                 ? line.product.name
-                                : `${line.product.amount} ${game.currencyName}`}
+                                : `${line.product.amount + Math.max(0, line.product.bonus)} ${game.currencyName}`}
                             </div>
 
                             <div className="text-xs text-fox-muted">
@@ -1840,32 +1950,39 @@ export default function TopUpForm({
                       )
                     )}
 
-                    {!giftcardGame && (
-                      <div className="border-t border-fox-border pt-4">
-
-                        <div className="flex justify-between text-sm">
-                          <span className="text-fox-muted">
-                            Total Robux
-                          </span>
-
-                          <span>
-                            {cartRobuxTotal.toLocaleString()}
-                          </span>
-                        </div>
-
-                        {uid && (
-                          <div className="flex justify-between text-sm mt-3">
-                            <span className="text-fox-muted">
-                              Username
-                            </span>
-
-                            <span className="font-mono text-xs">
-                              {uid}
-                            </span>
+                        {cartCurrencyLabel && (
+                          <div className="border-t border-fox-border pt-4 text-sm">
+                            <span className="text-fox-muted">Total {cartCurrencyLabel}</span>
+                            <span className="float-right font-semibold">{cartCurrencyTotal.toLocaleString()}</span>
                           </div>
                         )}
-                      </div>
-                    )}
+
+                        {robuxGame && (
+                          <div className="border-t border-fox-border pt-4">
+
+                            <div className="flex justify-between text-sm">
+                              <span className="text-fox-muted">
+                                Total Robux
+                              </span>
+
+                              <span>
+                                {cartRobuxTotal.toLocaleString()}
+                              </span>
+                            </div>
+
+                            {uid && (
+                              <div className="flex justify-between text-sm mt-3">
+                                <span className="text-fox-muted">
+                                  Username
+                                </span>
+
+                                <span className="font-mono text-xs">
+                                  {uid}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        )}
                   </div>
                 ) : (
                   <p className="text-sm text-fox-muted">
@@ -1998,7 +2115,7 @@ export default function TopUpForm({
                     id="first-topup-title"
                     className="font-display text-lg font-bold leading-snug"
                   >
-                    បញ្ជាក់កញ្ចប់បញ្ចូលលើកដំបូង
+                    {text("Confirm first top-up package", "បញ្ជាក់កញ្ចប់បញ្ចូលលើកដំបូង")}
                   </h3>
                   <p className="mt-0.5 text-xs text-fox-muted">
                     First Top-Up Bonus
@@ -2009,7 +2126,7 @@ export default function TopUpForm({
                 type="button"
                 onClick={() => setFirstTopUpCandidate(null)}
                 className="absolute right-3 top-3 rounded-lg p-1.5 text-fox-muted hover:bg-white/5 hover:text-fox-text"
-                aria-label="បិទ"
+                aria-label={text("Close", "បិទ")}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -2019,21 +2136,24 @@ export default function TopUpForm({
             <div className="px-5 py-4 space-y-4">
               <div className="rounded-xl border border-amber-400/20 bg-amber-500/10 p-3.5">
                 <p className="text-sm leading-relaxed text-amber-100/90">
-                  សូមបញ្ជាក់ថា អ្នក{" "}
-                  <strong className="text-amber-200">មិនធ្លាប់</strong> បញ្ចូលកញ្ចប់នេះ
-                  ទៅលើគណនី{" "}
+                  {text("Please confirm that you have never topped up this package on account", "សូមបញ្ជាក់ថា អ្នកមិនធ្លាប់បញ្ចូលកញ្ចប់នេះទៅលើគណនី")}{" "}
                   <strong className="text-amber-200">
-                    {uid.trim() || "របស់អ្នក"}
+                    {uid.trim() || text("your account", "របស់អ្នក")}
                   </strong>{" "}
-                  ពីមុនទេ។
+                  {text("before.", "ពីមុនទេ។")}
                 </p>
               </div>
 
               <p className="text-sm leading-relaxed text-fox-muted">
-                កញ្ចប់ <strong className="text-fox-text">បញ្ចូលលើកដំបូង</strong> នឹងផ្តល់{" "}
-                <strong className="text-fox-text">{game.currencyName}</strong> បន្ថែម
-                តែពេលបញ្ចូលលើកដំបូងប៉ុណ្ណោះ។ ប្រសិនបើគណនីនេះ
-                ធ្លាប់បញ្ចូលកញ្ចប់នេះរួចហើយ ប្រព័ន្ធនឹងបដិសេធការបញ្ជាទិញ។
+                {text(
+                  "The First Top-Up package grants extra ",
+                  "កញ្ចប់ បញ្ចូលលើកដំបូង នឹងផ្តល់ "
+                )}
+                <strong className="text-fox-text">{game.currencyName}</strong>
+                {text(
+                  " only on the first top-up. If this account has already topped up this package, the system will reject the order.",
+                  " បន្ថែមតែពេលបញ្ចូលលើកដំបូងប៉ុណ្ណោះ។ ប្រសិនបើគណនីនេះធ្លាប់បញ្ចូលកញ្ចប់នេះរួចហើយ ប្រព័ន្ធនឹងបដិសេធការបញ្ជាទិញ។"
+                )}
               </p>
 
               <div className="rounded-xl border border-fox-border bg-fox-bg/60 p-3.5 flex items-center justify-between gap-3">
@@ -2058,17 +2178,21 @@ export default function TopUpForm({
                 onClick={() => setFirstTopUpCandidate(null)}
                 className="btn-ghost flex-1 !py-2.5 text-sm justify-center"
               >
-                ត្រឡប់ក្រោយ
+                {text("Back", "ត្រឡប់ក្រោយ")}
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  setSelected(firstTopUpCandidate.id);
+                  if (cartMode) {
+                    setCart((previous) => ({ ...previous, [firstTopUpCandidate.id]: 1 }));
+                  } else {
+                    setSelected(firstTopUpCandidate.id);
+                  }
                   setFirstTopUpCandidate(null);
                 }}
                 className="btn-primary flex-1 !py-2.5 text-sm justify-center"
               >
-                បញ្ជាក់
+                {text("Confirm", "បញ្ជាក់")}
               </button>
             </div>
           </div>

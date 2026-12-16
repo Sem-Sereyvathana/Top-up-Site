@@ -6,6 +6,7 @@ import { useCurrency } from "@/lib/currency";
 import { useShopCart } from "@/lib/shopCart";
 import type { ShopCartCard } from "@/components/ShopCartBrowser";
 import { Plus, Minus, ShoppingCart } from "lucide-react";
+import { useLocalizedText } from "@/components/LanguageProvider";
 
 // Mirrors the Add/quantity controls on the Game Items grid (ShopCartBrowser)
 // but for a single card on its dedicated details page. Modeled directly on
@@ -17,6 +18,7 @@ import { Plus, Minus, ShoppingCart } from "lucide-react";
 export default function GameItemAddToCart({ card }: { card: ShopCartCard }) {
   const { format } = useCurrency();
   const router = useRouter();
+  const text = useLocalizedText();
   const { linesFor, toggleCard, changeQty, removeLine } = useShopCart();
 
   const qty = useMemo(() => {
@@ -42,7 +44,7 @@ export default function GameItemAddToCart({ card }: { card: ShopCartCard }) {
   if (card.soldOut) {
     return (
       <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-300">
-        អស់ហើយ
+        {text("Sold out", "អស់ហើយ")}
       </div>
     );
   }
@@ -75,7 +77,7 @@ export default function GameItemAddToCart({ card }: { card: ShopCartCard }) {
             onClick={() => toggleCard("items", card)}
             className="btn-primary w-full"
           >
-            <Plus className="h-4 w-4" /> ដាក់ចូលកន្ត្រក
+            <Plus className="h-4 w-4" /> {text("Add to cart", "ដាក់ចូលកន្ត្រក")}
           </button>
         )
       ) : inCart ? (
@@ -92,7 +94,7 @@ export default function GameItemAddToCart({ card }: { card: ShopCartCard }) {
           onClick={() => toggleCard("items", card)}
           className="btn-primary w-full"
         >
-          <Plus className="h-4 w-4" /> ដាក់ចូលកន្ត្រក
+          <Plus className="h-4 w-4" /> {text("Add to cart", "ដាក់ចូលកន្ត្រក")}
         </button>
       )}
 
@@ -103,7 +105,7 @@ export default function GameItemAddToCart({ card }: { card: ShopCartCard }) {
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fox-primary to-fox-accent py-3 text-sm font-bold text-black hover:opacity-90"
         >
           <ShoppingCart className="h-4 w-4" strokeWidth={2.5} />
-          ទិញឥឡូវនេះ · {format(cartTotal)}
+          {text("Buy now", "ទិញឥឡូវនេះ")} · {format(cartTotal)}
         </button>
       )}
     </div>

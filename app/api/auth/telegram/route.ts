@@ -16,7 +16,7 @@ const telegramAuthSchema = z.object({
   username: z.string().optional(),
   photo_url: z.string().optional(),
   auth_date: z.number(),
-  hash: z.string(),
+  hash: z.string().regex(/^[a-f0-9]{64}$/i),
 });
 
 export async function POST(req: NextRequest) {
@@ -46,6 +46,15 @@ export async function POST(req: NextRequest) {
   const { valid } = verifyTelegramAuth(payload, botToken);
   if (!valid) {
     return NextResponse.json({ error: "Could not verify Telegram login" }, { status: 401 });
+  }
+
+  // Telegram's hash authenticates the payload but does not make it one-time.
+  // Consume the exact signed payload hash in the shared DB-backed limiter so a
+  // captured assertion cannot create another session on a later request. The
+  // short fixed window matches the verifier's max auth age; fail closed if the
+  // replay store is unavailable.
+  if (!(await checkRateLimit(`telegram-auth-replay:${payload.hash.toLowerCase()}`, 1, 5 * 60 * 1000, { failClosed: true }))) {
+    return NextResponse.json({ error: "This Telegram login has already been used" }, { status: 401 });
   }
 
   const telegramId = String(payload.id);
@@ -89,6 +98,6 @@ export async function POST(req: NextRequest) {
   await setUserSessionCookie(token);
 
   return NextResponse.json({
-    user: { id: user.id, email: user.email, phone: user.phone, name: user.name, points: user.points },
+    user: { id: user.id, email: user.email, phone: user.phone, name: user.name, points: Number(user.points) },
   });
 }

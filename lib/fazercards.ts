@@ -134,9 +134,20 @@ export function partsFor(supplierSlug: string, supplierOfferId: string): FzPart[
 /** Form-field keys FazerCards expects per game (first = Player ID, second = Server/Zone ID). */
 const FIELD_KEYS: Record<string, string[]> = {
   valorant_kh: ["riot_id"],
+  lol_kh: ["riot_id"],
+  wild_rift_kh: ["riot_id"],
+  stumble_guys: ["user_id"],
+  sausage_man: ["character_id"],
+  genshin_impact_global: ["player_id", "server"],
+  honkai_star_rail_global: ["player_id", "server"],
+  "8_ball_pool": ["user_id"],
+  growtopia: ["grow_id"],
 };
 
 export function fieldsFor(category: string, playerId: string, serverId?: string | null): Record<string, string> {
+  // Telegram Stars/Premium offers returned by FazerCards have no required
+  // recipient fields. Do not send the game's player_id/server_id fields.
+  if (category === "telegram_stars" || category === "telegram_premium") return {};
   const keys = FIELD_KEYS[category] || ["player_id", "server_id"];
   const values = [playerId, serverId || ""];
   const out: Record<string, string> = {};
@@ -202,6 +213,41 @@ export async function placeTopup(
   const order = toOrder(data?.order);
   if (!order.id) throw new FzError(0, "no_id", "Supplier reply had no order id");
   return settle(order, waitMs);
+}
+
+export async function buyTelegram(
+  kind: "telegram_stars" | "telegram_premium",
+  username: string,
+  offerId: string,
+  idempotencyKey: string,
+): Promise<FzOrder> {
+  const cleanUsername = username.trim().replace(/^@+/, "");
+  if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(cleanUsername)) {
+    throw new FzError(400, "invalid_username", "Invalid Telegram username");
+  }
+
+  const isStars = kind === "telegram_stars";
+  const pattern = isStars ? /^tg_star_(\d+)$/ : /^tg_prem_(\d+)m$/;
+  const match = pattern.exec(offerId);
+  const amount = match ? Number(match[1]) : 0;
+  if (!Number.isInteger(amount) || amount <= 0) {
+    throw new FzError(400, "invalid_offer", "Invalid Telegram offer");
+  }
+
+  const data = await fz("POST", isStars ? "/telegram/stars/buy" : "/telegram/premium/buy", {
+    body: isStars
+      ? { telegram_username: cleanUsername, quantity: amount }
+      : { telegram_username: cleanUsername, months: amount },
+    // Retries after a timeout must replay the same supplier purchase.
+    idempotencyKey,
+  });
+  const raw = data?.order ?? data?.result ?? data;
+  const id = String(raw?.id ?? raw?.order_id ?? raw?.orderNumber ?? "");
+  if (!id) throw new FzError(0, "no_id", "Telegram supplier reply had no order id");
+
+  // Telegram fulfillment is asynchronous. The caller must poll the returned
+  // order ID and must not claim delivery from acceptance alone.
+  return { id, status: "pending", codes: [], reason: "Accepted asynchronously" };
 }
 
 export async function buyGiftcard(
