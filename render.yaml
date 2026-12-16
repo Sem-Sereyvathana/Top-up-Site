@@ -119,7 +119,7 @@ services:
     runtime: node
     schedule: "* * * * *" # every minute (Render minimum)
     region: singapore
-    command: >-
+    startCommand: >-
       sh -eu -c '
       curl -fsS --max-time 25 -H "Authorization: Bearer $WATCHER_SECRET" "$WEB_SERVICE_URL/api/cron/fazer-watch";
       curl -fsS --max-time 25 -H "Authorization: Bearer $WATCHER_SECRET" "$WEB_SERVICE_URL/api/cron/order-recovery"'
