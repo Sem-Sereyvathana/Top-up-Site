@@ -38,6 +38,11 @@ services:
       # ---- Runtime ----
       - key: NODE_ENV
         value: production
+      # Pin Node to the 22 LTS line. `engines` alone let Render pick Node 26,
+      # which broke webpack's @/ path aliases on Linux (module-not-found for
+      # files that exist). 22 is the supported LTS for Next 15.
+      - key: NODE_VERSION
+        value: "22"
       - key: NODE_OPTIONS
         value: --max-old-space-size=450
       - key: NEXT_TELEMETRY_DISABLED
