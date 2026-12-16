@@ -15,6 +15,12 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  // Render's $7 Starter plan has 512 MB RAM — running ESLint + the TypeScript
+  // checker inside `next build` OOMs the heap after webpack compiles. Both
+  // run locally (npx tsc --noEmit, npx next lint) and types are enforced on
+  // push by CI, so the deploy build only compiles.
+  eslint: { ignoreDuringBuilds: true },
+  typescript: { ignoreBuildErrors: true },
   images: {
     // Only these hosts may be proxied through /_next/image. A wildcard here
     // would let anyone use your server as a free image proxy.
