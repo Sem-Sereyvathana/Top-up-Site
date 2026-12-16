@@ -16,7 +16,7 @@ import DualPrice from "@/components/DualPrice";
 import ProductImage from "@/components/ProductImage";
 import { useCurrentUser } from "@/lib/useCurrentUser";
 import { getGameIdConfig } from "@/lib/gameIdConfig";
-import { requireLogin, isLoginRequired, LOGIN_REQUIRED } from "@/lib/loginGate";
+import { requireLogin, isLoginRequired, LOGIN_REQUIRED, waitForGuestContinue } from "@/lib/loginGate";
 import { saveDraft, loadDraft, clearDraft } from "@/lib/formDraft";
 import {
   ArrowRight,
@@ -66,6 +66,9 @@ interface Game {
   uidExample: string | null;
   supplierSlug?: string | null;
   manualPaused?: boolean;
+  // Set server-side from Game.allowGuestCheckout. Only supplier-backed
+  // instant top-ups get true — see guestCheckoutAllowedFor in the orders API.
+  allowGuestCheckout?: boolean;
 }
 
 function isValidPlayerId(game: Game, value: string): boolean {
@@ -1019,17 +1022,37 @@ export default function TopUpForm({
 
     if (!canSubmit || submitting) return;
 
+    // Guest-checkout-able games (supplier-backed instant top-ups) let an
+    // unsigned-in visitor buy straight away; the popup asks once with a
+    // "Continue as guest" option. Everything else requires sign-in as before.
     if (!user && LOGIN_REQUIRED) {
-      // Keep what they've filled in so it's still here once they're back
-      // from signing in, then send them there instead of submitting.
-      saveDraft(draftKey, {
-        uid,
-        serverId,
-        selected,
-        cart: cartMode ? cart : undefined,
-      });
-      requireLogin();
-      return;
+      const guestOk = !!game.allowGuestCheckout;
+      if (guestOk) {
+        // Keep what they've filled in so it's still here once they're back
+        // from signing in, then wait for the popup's choice.
+        saveDraft(draftKey, {
+          uid,
+          serverId,
+          selected,
+          cart: cartMode ? cart : undefined,
+        });
+        requireLogin({ allowGuest: true });
+        const choseGuest = await waitForGuestContinue();
+        // Dismissed without choosing — stop; the form stays filled.
+        if (!choseGuest) return;
+        // Chose "Continue as guest" — fall through and submit for real.
+        // (If they signed in instead, the page reloaded, so this code path
+        // never continues.)
+      } else {
+        saveDraft(draftKey, {
+          uid,
+          serverId,
+          selected,
+          cart: cartMode ? cart : undefined,
+        });
+        requireLogin();
+        return;
+      }
     }
 
     setSubmitting(true);

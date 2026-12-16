@@ -54,6 +54,8 @@ export interface RecoverySummary {
   stockCompleted: number;
   pointsCompleted: number;
   receiptsAttempted: number;
+  // Unclaimed guest orders whose retention window passed and were deleted.
+  expiredGuestOrders: number;
   errors: number;
 }
 
@@ -70,6 +72,7 @@ export async function runOrderRecovery(
     stockCompleted: 0,
     pointsCompleted: 0,
     receiptsAttempted: 0,
+    expiredGuestOrders: 0,
     errors: 0,
   };
 
@@ -83,6 +86,7 @@ export async function runOrderRecovery(
     await alertStuckOrders(summary, dryRun);
     await finishPostPaymentSteps(summary, dryRun);
     await retryPendingReceipts(summary, dryRun);
+    await deleteExpiredGuestOrders(summary, dryRun);
   } finally {
     running = false;
   }
@@ -254,5 +258,29 @@ export async function retryPendingReceipts(summary: RecoverySummary, dryRun: boo
   } catch (err) {
     summary.errors++;
     console.error("[order-recovery] receipt retry failed:", err);
+  }
+}
+
+// Unclaimed guest orders expire after their retention window (7 days unpaid,
+// 30 days paid — see lib/guestOrders.ts). Once expired, the order is deleted
+// with its OrderItems. Only orders that were never linked to an account are
+// eligible — linked orders are normal customer history and are never touched.
+async function deleteExpiredGuestOrders(summary: RecoverySummary, dryRun: boolean) {
+  try {
+    const cutoff = new Date();
+    const expired = await prisma.order.findMany({
+      where: { userId: null, guestToken: { not: null }, guestExpiresAt: { lt: cutoff } },
+      select: { id: true },
+      take: BATCH,
+    });
+    if (expired.length === 0) return;
+    summary.expiredGuestOrders = expired.length;
+    if (dryRun) return;
+    await prisma.order.deleteMany({
+      where: { id: { in: expired.map((o) => o.id) }, userId: null },
+    });
+  } catch (err) {
+    summary.errors++;
+    console.error("[order-recovery] guest cleanup failed:", err);
   }
 }

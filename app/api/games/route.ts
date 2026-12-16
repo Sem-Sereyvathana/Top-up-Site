@@ -17,10 +17,15 @@ export async function GET() {
       imageUrl: true,
       featured: true,
       manualPaused: true,
+      allowGuestCheckout: true,
       manualPauseReason: true,
       manualReopenAt: true,
       manualReminderSent: true,
     },
   });
-  return NextResponse.json(games);
+  // Short shared cache so catalog floods and normal browsing mostly hit the
+  // cache instead of Prisma; a minute of staleness is fine for a storefront.
+  return NextResponse.json(games, {
+    headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+  });
 }

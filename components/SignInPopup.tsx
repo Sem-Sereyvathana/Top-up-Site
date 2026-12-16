@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import TelegramLoginButton from "./TelegramLoginButton";
 import { useTelegramBotUsername } from "@/lib/useTelegramBotUsername";
-import { LOGIN_REQUIRED_EVENT } from "@/lib/loginGate";
+import { LOGIN_REQUIRED_EVENT, GUEST_CONTINUE_EVENT, GUEST_CANCEL_EVENT } from "@/lib/loginGate";
 
 // Telegram-only sign-in buttons. The Telegram widget is the only action
 // (shown when a bot token is configured); otherwise a link to /login.
@@ -51,6 +51,7 @@ export default function SignInPopup() {
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
   const [next, setNext] = useState("/account");
+  const [allowGuest, setAllowGuest] = useState(false);
   const [content, setContent] = useState<PopupContent>(DEFAULT_CONTENT);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -60,8 +61,9 @@ export default function SignInPopup() {
   // actually need to show something, not on every page load.
   useEffect(() => {
     function onRequired(e: Event) {
-      const detail = (e as CustomEvent<{ next?: string }>).detail;
+      const detail = (e as CustomEvent<{ next?: string; allowGuest?: boolean }>).detail;
       setNext(detail?.next || "/account");
+      setAllowGuest(!!detail?.allowGuest);
 
       fetch("/api/signin-popup")
         .then((r) => (r.ok ? r.json() : null))
@@ -77,10 +79,21 @@ export default function SignInPopup() {
   }, []);
 
   const dismiss = useCallback(() => {
+    // A waiting guest-checkout form resolves as "cancelled" so it stops
+    // instead of hanging on the popup's choice.
+    window.dispatchEvent(new Event(GUEST_CANCEL_EVENT));
     setVisible(false);
     setOpen(false);
     setContent(DEFAULT_CONTENT);
+    setAllowGuest(false);
   }, []);
+
+  // "Continue as guest" — tell the form that opened this popup to resume
+  // its submit without an account, then close.
+  const continueAsGuest = useCallback(() => {
+    window.dispatchEvent(new Event(GUEST_CONTINUE_EVENT));
+    dismiss();
+  }, [dismiss]);
 
   useEffect(() => {
     if (!open) return;
@@ -172,16 +185,32 @@ export default function SignInPopup() {
             </ul>
           )}
 
-          <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={dismiss}
-              className="btn-ghost !px-5 !py-2.5 text-sm"
-            >
-              {content.closeLabel}
-            </button>
+          <div className="mt-6 flex flex-col items-stretch gap-3">
             <SignInNextButtons next={next} />
+            {allowGuest && (
+              <div>
+                <button
+                  type="button"
+                  onClick={continueAsGuest}
+                  className="btn-ghost w-full !px-5 !py-2.5 text-sm"
+                >
+                  Continue as guest →
+                </button>
+                <p className="mt-1.5 text-center text-xs text-fox-muted/80">
+                  Sign in later — orders from this device link to your account for 30 days.
+                </p>
+              </div>
+            )}
+            {!allowGuest && (
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={dismiss}
+                className="btn-ghost !px-5 !py-2.5 text-sm"
+              >
+                {content.closeLabel}
+              </button>
+            )}
           </div>
         </div>
       </div>

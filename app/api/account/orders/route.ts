@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 import { getCurrentUser } from "@/lib/userAuth";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { getClientIp } from "@/lib/clientIp";
 import { NextRequest, NextResponse } from "next/server";
 
 const VISIBLE_TO_USER = ["PAID", "PROCESSING", "DELIVERED", "REFUNDED", "FAILED", "CANCELLED"];
@@ -12,6 +14,17 @@ type HistoryType = (typeof TYPES)[number];
 export async function GET(req: NextRequest) {
   const session = await getCurrentUser();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  // History reads four tables and sorts in memory — cheap for one user but
+  // worth a floor under a flood. Keyed by account (the caller is signed in),
+  // with an IP fallback. Generous: paging through history stays smooth.
+  const ip = getClientIp(req);
+  if (
+    !(await checkRateLimit(`history:user:${session.userId}`, 120, 60 * 1000)) ||
+    !(await checkRateLimit(`history:ip:${ip}`, 240, 60 * 1000))
+  ) {
+    return NextResponse.json({ error: "Too many requests. Please slow down." }, { status: 429 });
+  }
 
   const page = Math.max(1, Number(req.nextUrl.searchParams.get("page") || "1"));
   const limit = Math.min(20, Math.max(1, Number(req.nextUrl.searchParams.get("limit") || "6")));

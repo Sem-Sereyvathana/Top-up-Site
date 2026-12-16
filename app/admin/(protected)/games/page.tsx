@@ -240,6 +240,7 @@ function GameForm({ initial, onCancel, onSaved }: { initial: any; onCancel: () =
     sortOrder: initial?.sortOrder || 0,
     supplierSlug: initial?.supplierSlug || "",
     giftcardTutorialUrl: initial?.giftcardTutorialUrl || "",
+    allowGuestCheckout: initial?.allowGuestCheckout || false,
     // Only matters for the Accounts marketplace — see app/accounts.
     deliveryMode: initial?.deliveryMode || "DIRECT",
   });
@@ -427,6 +428,10 @@ function GameForm({ initial, onCancel, onSaved }: { initial: any; onCancel: () =
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} />
           Active
+        </label>
+        <label className="flex items-center gap-2 text-sm" title="Guests can buy this game's top-ups without an account. Only for instant auto-delivery games — gift cards, Robux Send and Telegram stay login-only.">
+          <input type="checkbox" checked={form.allowGuestCheckout} onChange={(e) => setForm({ ...form, allowGuestCheckout: e.target.checked })} />
+          Allow guest checkout
         </label>
       </div>
 

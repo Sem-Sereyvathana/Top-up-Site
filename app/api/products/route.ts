@@ -29,5 +29,8 @@ export async function GET(req: NextRequest) {
     orderBy: { sortOrder: "asc" },
   });
 
-  return NextResponse.json(products);
+  return NextResponse.json(products, {
+    // Same short shared cache as the games catalog — absorbs flood traffic.
+    headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+  });
 }

@@ -138,6 +138,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
             uidExample: game.uidExample,
             supplierSlug: game.supplierSlug,
             manualPaused: game.manualPaused,
+            allowGuestCheckout: game.allowGuestCheckout,
           }}
           robuxStock={robuxStock}
           products={game.products.map((p) => ({

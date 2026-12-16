@@ -28,6 +28,9 @@ const updateSchema = z.object({
   featured: z.boolean().optional(),
   active: z.boolean().optional(),
   sortOrder: z.number().int().optional(),
+  // Guest checkout for supplier-backed instant top-ups. The orders API still
+  // refuses guests for gift cards, manual Robux products and Telegram.
+  allowGuestCheckout: z.boolean().optional(),
   manualPaused: z.boolean().optional(),
   manualPauseReason: z.string().max(300).nullable().optional(),
   manualReopenAt: z.string().datetime().nullable().optional(),

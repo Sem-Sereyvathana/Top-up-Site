@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 import { createUserSession, setUserSessionCookie } from "@/lib/userAuth";
+import { linkGuestOrdersAfterLogin } from "@/lib/guestOrders";
 import { verifyTelegramAuth, TelegramAuthPayload } from "@/lib/telegramAuth";
 import { getTelegramBotToken } from "@/lib/telegramLogin";
 import { NextRequest, NextResponse } from "next/server";
@@ -96,6 +97,7 @@ export async function POST(req: NextRequest) {
     name: user.name,
   });
   await setUserSessionCookie(token);
+  await linkGuestOrdersAfterLogin(user.id);
 
   return NextResponse.json({
     user: { id: user.id, email: user.email, phone: user.phone, name: user.name, points: Number(user.points) },

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { linkGuestOrdersAfterLogin } from "@/lib/guestOrders";
 export const dynamic = "force-dynamic";
 
 import {
@@ -98,6 +99,7 @@ export async function POST(req: NextRequest) {
     name: user.name,
   });
   await setUserSessionCookie(token);
+  await linkGuestOrdersAfterLogin(user.id);
 
   return NextResponse.json({
     user: { id: user.id, email: user.email, phone: user.phone, name: user.name, points: Number(user.points) },

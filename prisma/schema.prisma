@@ -41,6 +41,10 @@ model Game {
   // FazerCards category id for this game. When set, paid orders for this
   // game are topped up automatically through the supplier API.
   supplierSlug   String?
+  // When true, guests (no account) may buy this game's top-ups directly.
+  // Only safe for supplier-backed instant delivery: the server still rejects
+  // guest orders for gift cards, Robux Send / Quick Login and Telegram.
+  allowGuestCheckout Boolean     @default(false)
   // Optional redemption tutorial shown only for gift-card games.
   giftcardTutorialUrl String?
   createdAt      DateTime      @default(now())
@@ -303,6 +307,19 @@ model Order {
   // Set when this order was paid as part of a combined multi-store
   // checkout (see PaymentGroup). Null for the normal single-store flow.
   paymentGroupId      String?
+  // Guest checkout: a random one-time token stored in an httpOnly cookie.
+  // The order stays unclaimed (userId null) until the visitor signs in on
+  // this device — then all orders matching the token attach to that user.
+  // Unique + indexed so linking is one cheap lookup.
+  guestToken          String?     @unique
+  // Optional contact the guest typed at checkout (never required). Used as a
+  // secondary link handle after sign-in, and lets admin reach them.
+  guestEmail          String?
+  guestPhone          String?
+  // When this unclaimed guest order becomes unfindable for the buyer
+  // (order tracker + /order?number= link). Paid orders get 30 days,
+  // unpaid ones 7 days. Linking to an account cancels this.
+  guestExpiresAt      DateTime?
 
   @@index([status])
   @@index([createdAt])

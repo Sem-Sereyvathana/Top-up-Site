@@ -1,7 +1,8 @@
 import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
-import { generateOrderNumber, isValidUid, isValidRiotId, isRobuxGame, isGiftcardGame, usesRobuxStock, normalizeTelegramUsername, isValidTelegramUsername, isFirstTopUpOffer } from "@/lib/utils";
+import { randomBytes } from "crypto";
+import { generateOrderNumber, isValidUid, isValidRiotId, isRobuxGame, isGiftcardGame, usesRobuxStock, normalizeTelegramUsername, isValidTelegramUsername, isFirstTopUpOffer, isManualTopupGame } from "@/lib/utils";
 import { initiatePayment } from "@/lib/payment";
 import { getCurrentUser, clearUserSessionCookie } from "@/lib/userAuth";
 import { getPointsSettings } from "@/lib/loyalty";
@@ -20,6 +21,7 @@ import { decrementStockForOrder } from "@/lib/stock";
 import { notifyTelegramTopic, escapeHtml } from "@/lib/telegram";
 import { lookupGameId } from "@/lib/uidLookup";
 import { regionRuleFor, regionAllowed, regionScopeDescription } from "@/lib/regionRules";
+import { GUEST_COOKIE_TTL, GUEST_PAID_RETENTION_DAYS, GUEST_UNPAID_RETENTION_DAYS, guestExpiresAt, setGuestCookie } from "@/lib/guestOrders";
 
 // A single line in a quantity cart order. The client sends one selected
 // package only; quantity is capped at 10 for every supplier-backed game.
@@ -52,37 +54,76 @@ const createOrderSchema = z
     message: "productId or items is required",
   });
 
+// Guest checkout cookie + retention constants live in lib/guestOrders.ts.
+
+// Guest checkout is only safe for instant, supplier-backed top-ups the
+// server can fulfil without knowing who the buyer is. Manual Robux
+// deliveries, gift cards (code custody) and Telegram products (contact by
+// definition) always require an account, no matter what the game flag says.
+function guestCheckoutAllowedFor(game: {
+  allowGuestCheckout: boolean;
+  slug: string;
+  supplierSlug: string | null;
+}): boolean {
+  if (!game.allowGuestCheckout) return false;
+  if (isGiftcardGame(game)) return false;
+  if (isManualTopupGame(game)) return false;
+  if (game.slug.startsWith("telegram")) return false;
+  // Supplier-backed instant delivery (or any non-manual, non-giftcard
+  // game the operator whitelisted) may proceed as guest.
+  return true;
+}
+
 export async function POST(req: NextRequest) {
   try {
-    // Sign-in is required to place any order. The browser also checks this
-    // first (and opens the sign-in popup), but this is the real lock.
+    // Guest checkout: sign-in is only required when the game does not allow
+    // it. The game lookup has to happen before the 401, so fetch it now.
+    // The browser also checks this first (and opens the sign-in popup), but
+    // this is the real lock.
+    const bodyPreview = await req.json().catch(() => ({}));
+    const requestedGameId =
+      typeof bodyPreview?.gameId === "string" ? bodyPreview.gameId : null;
+    const guestGame = requestedGameId
+      ? await prisma.game.findUnique({
+          where: { id: requestedGameId },
+          select: { id: true, slug: true, supplierSlug: true, allowGuestCheckout: true },
+        })
+      : null;
+
     const currentUser = await getCurrentUser();
     if (!currentUser) {
-      return NextResponse.json(
-        { error: "Please sign in to continue.", code: "LOGIN_REQUIRED" },
-        { status: 401 }
-      );
+      const guestOk = guestGame ? guestCheckoutAllowedFor(guestGame) : false;
+      if (!guestOk) {
+        return NextResponse.json(
+          { error: "Please sign in to continue.", code: "LOGIN_REQUIRED" },
+          { status: 401 }
+        );
+      }
     }
 
     // A signed JWT can outlive the database user it references (for example
     // after a database restore). Verify the FK target before doing any order
     // work, and clear the stale cookie instead of allowing a P2003 500 later.
-    const liveUser = await prisma.user.findUnique({
-      where: { id: currentUser.userId },
-      select: { id: true, active: true },
-    });
-    if (!liveUser || !liveUser.active) {
-      await clearUserSessionCookie();
-      return NextResponse.json(
-        { error: "Your session expired. Please sign in again.", code: "LOGIN_REQUIRED" },
-        { status: 401 }
-      );
+    const isGuest = !currentUser;
+    if (!isGuest) {
+      const liveUser = await prisma.user.findUnique({
+        where: { id: currentUser.userId },
+        select: { id: true, active: true },
+      });
+      if (!liveUser || !liveUser.active) {
+        await clearUserSessionCookie();
+        return NextResponse.json(
+          { error: "Your session expired. Please sign in again.", code: "LOGIN_REQUIRED" },
+          { status: 401 }
+        );
+      }
     }
 
-    // Keyed by account, not IP — a real shopper doesn't place more than a
-    // handful of orders in 10 minutes, and this is what stops a signed-in
-    // bot from spamming pending orders / payment-initiation calls.
-    if (!(await checkRateLimit(`create-order:topup:${currentUser.userId}`, 10, 10 * 60 * 1000, { failClosed: true }))) {
+    // Rate limit: by account when signed in, by IP for guests (an anonymous
+    // bot has no account to key on — the IP is the only signal left).
+    const ipAddress = getClientIp(req);
+    const rateKey = currentUser ? currentUser.userId : `ip:${ipAddress}`;
+    if (!(await checkRateLimit(`create-order:topup:${rateKey}`, 10, 10 * 60 * 1000, { failClosed: true }))) {
       return NextResponse.json(
         { error: "Too many orders placed. Please wait a bit and try again." },
         { status: 429 }
@@ -95,8 +136,9 @@ export async function POST(req: NextRequest) {
       return !/^https?:\/\/(localhost|127\.|0\.0\.0\.0|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(value);
     };
 
-    const body = await req.json();
-    const parsed = createOrderSchema.safeParse(body);
+    // bodyPreview was already parsed for the guest check; reuse it rather
+    // than reading the stream twice.
+    const parsed = createOrderSchema.safeParse(bodyPreview);
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid request", details: parsed.error.flatten() },
@@ -148,7 +190,6 @@ export async function POST(req: NextRequest) {
     }
 
     // Banlist: block orders from flagged emails, phones, IPs or UIDs.
-    const ipAddress = getClientIp(req);
     const banCandidates = [
       { type: "email", value: data.customerEmail?.toLowerCase() },
       { type: "phone", value: data.customerPhone?.toLowerCase() },
@@ -551,6 +592,7 @@ export async function POST(req: NextRequest) {
         }
       }
 
+      const guestToken = isGuest ? randomBytes(24).toString("hex") : null;
       const created = await tx.order.create({
         data: {
           orderNumber,
@@ -561,6 +603,12 @@ export async function POST(req: NextRequest) {
           playerNickname: data.playerNickname,
           customerEmail: data.customerEmail,
           customerPhone: data.customerPhone,
+          // Guest checkout: no account yet. The token cookie links these
+          // orders to the buyer if they sign in within the retention window.
+          guestToken,
+          guestEmail: isGuest ? data.customerEmail ?? null : null,
+          guestPhone: isGuest ? data.customerPhone ?? null : null,
+          guestExpiresAt: isGuest ? guestExpiresAt(false) : null,
           amountUsd: finalPrice,
           paymentMethod: payWithWallet ? "WALLET" : data.paymentMethod,
           // Keep wallet-paid orders PENDING until the shared post-payment
@@ -687,10 +735,12 @@ export async function POST(req: NextRequest) {
       // undelivered order never appears in the public channel.
       void finalStatus;
 
-      return NextResponse.json({
+      const res = NextResponse.json({
         orderNumber: order.orderNumber,
         redirectUrl: isCartOrder && lineItems.length > 1 ? `${baseUrl}/history` : `${baseUrl}/order?number=${order.orderNumber}`,
       });
+      if (isGuest) setGuestCookie(res, order.guestToken!, true);
+      return res;
     }
 
     // For a multi-package cart, describe every line instead of just the
@@ -741,10 +791,12 @@ export async function POST(req: NextRequest) {
 
     // If KHPay returned a hosted payment page, redirect there directly.
     // Otherwise fall back to our checkout page (client-side widget).
-    return NextResponse.json({
+    const res = NextResponse.json({
       orderNumber: order.orderNumber,
       redirectUrl: khpayPageUrl || `${baseUrl}/checkout/${order.orderNumber}`,
     });
+    if (isGuest) setGuestCookie(res, order.guestToken!, false);
+    return res;
   } catch (err) {
     // Race guards from the order transaction — the requested points or the
     // promo's last use were taken by a parallel request. Nothing was created

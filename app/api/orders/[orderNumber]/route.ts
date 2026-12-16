@@ -8,6 +8,7 @@ import { syncSupplierOrder } from "@/lib/fulfillment";
 import { getCurrentUserRecord } from "@/lib/userAuth";
 import { isGiftcardGame } from "@/lib/utils";
 import { getClientIp } from "@/lib/clientIp";
+import { GUEST_COOKIE } from "@/lib/guestOrders";
 
 // Customer-facing order status endpoint — polled by the checkout page while
 // a payment is pending. (Invoice PDF generation lives separately at
@@ -50,16 +51,25 @@ export async function GET(
   // work. A guessed order number must not be able to trigger FazerCards sync.
   const pending = await prisma.order.findUnique({
     where: { orderNumber },
-    select: { id: true, status: true, userId: true },
+    select: { id: true, status: true, userId: true, guestToken: true, guestExpiresAt: true },
   });
   if (!pending) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
   // Owner-only: authorize before any side effect (including supplier sync).
+  // Guests authorize with the guestToken cookie set at checkout — the cookie
+  // is httpOnly and unguessable, so a guessed order number alone still 404s.
   // Keep the same generic 404 so order numbers cannot be enumerated.
   const user = await getCurrentUserRecord();
-  if (!user || !pending.userId || user.id !== pending.userId) {
+  const guestCookie = req.cookies.get(GUEST_COOKIE)?.value ?? null;
+  const guestMatch =
+    !pending.userId &&
+    !!pending.guestToken &&
+    !!guestCookie &&
+    guestCookie === pending.guestToken &&
+    (!pending.guestExpiresAt || pending.guestExpiresAt > new Date());
+  if (!guestMatch && (!user || !pending.userId || user.id !== pending.userId)) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
@@ -83,7 +93,7 @@ export async function GET(
   // Owner-only: the identity check above happens before supplier sync; this
   // second check uses the refreshed row for the response and preserves the
   // generic 404 behavior if the order changed or was removed meanwhile.
-  if (!order.userId || user.id !== order.userId) {
+  if (!guestMatch && (!order.userId || !user || user.id !== order.userId)) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 

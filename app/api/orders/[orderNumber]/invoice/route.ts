@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import PDFDocument from "pdfkit";
 import { getCurrentUserRecord } from "@/lib/userAuth";
 import { getCurrentActiveAdmin } from "@/lib/auth";
+import { GUEST_COOKIE } from "@/lib/guestOrders";
 
 // pdfkit needs the Node runtime (fs, Buffer); it will not work on edge.
 export const runtime = "nodejs";
@@ -378,7 +379,7 @@ function renderPdf(order: {
 }
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{  orderNumber: string  }> }
 ) {
   const { orderNumber } = await params;
@@ -398,12 +399,21 @@ export async function GET(
   }
 
   // Owner-only OR admin: invoices contain the buyer's email/phone and player
-  // UID, so only the signed-in buyer may download their own. Admins keep
-  // full access (the admin panel links to this route). Everyone else gets
-  // the same 404 as a non-existent order.
+  // UID, so only the signed-in buyer may download their own. Guests authorize
+  // with the guestToken cookie set at checkout. Admins keep full access (the
+  // admin panel links to this route). Everyone else gets the same 404 as a
+  // non-existent order.
   const user = await getCurrentUserRecord();
   const admin = await getCurrentActiveAdmin();
-  const isBuyer = user && order.userId && user.id === order.userId;
+  const guestCookie = req.cookies.get(GUEST_COOKIE)?.value ?? null;
+  const guestMatch =
+    !order.userId &&
+    !!order.guestToken &&
+    !!guestCookie &&
+    guestCookie === order.guestToken &&
+    (!order.guestExpiresAt || order.guestExpiresAt > new Date());
+  const isBuyer =
+    (user && order.userId && user.id === order.userId) || guestMatch;
   if (!isBuyer && !admin) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }

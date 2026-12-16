@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 import { createUserSession, setUserSessionCookie } from "@/lib/userAuth";
+import { linkGuestOrdersAfterLogin } from "@/lib/guestOrders";
 import { exchangeGoogleCode } from "@/lib/googleAuth";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rateLimit";
@@ -126,6 +127,7 @@ export async function GET(req: NextRequest) {
     name: user.name,
   });
   await setUserSessionCookie(token);
+  await linkGuestOrdersAfterLogin(user.id);
 
   return clearOauthCookies(NextResponse.redirect(new URL(next, origin)));
 }

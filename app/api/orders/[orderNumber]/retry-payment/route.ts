@@ -7,6 +7,7 @@ import { resolvePublicUrl } from "@/lib/utils";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getCurrentUserRecord } from "@/lib/userAuth";
 import { getClientIp } from "@/lib/clientIp";
+import { GUEST_COOKIE } from "@/lib/guestOrders";
 
 // Server-side fallback for when the KHPay call made at order-creation time
 // failed (e.g. blocked by Cloudflare). Previously the checkout page handled
@@ -33,10 +34,19 @@ export async function POST(
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
-  // Owner-only: only the signed-in buyer may (re)start payment on their own
-  // order — and this MUST be checked before any KHPay API call is made.
+  // Owner-only: only the buyer may (re)start payment on their own order —
+  // and this MUST be checked before any KHPay API call is made. Guests
+  // authorize with the guestToken cookie set at checkout.
   const user = await getCurrentUserRecord();
-  if (!user || !order.userId || user.id !== order.userId) {
+  const guestCookie = req.cookies.get(GUEST_COOKIE)?.value ?? null;
+  const guestMatch =
+    !order.userId &&
+    !!order.guestToken &&
+    !!guestCookie &&
+    guestCookie === order.guestToken &&
+    (!order.guestExpiresAt || order.guestExpiresAt > new Date());
+  const isOwner = (user && order.userId && user.id === order.userId) || guestMatch;
+  if (!isOwner) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
