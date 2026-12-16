@@ -19,7 +19,11 @@ services:
     plan: starter
     region: singapore        # closest Render region to Cambodia/SEA
     branch: main             # change to upgrade/next-15 if deploying that branch
-    buildCommand: npm ci && npm run build
+    # --include=dev is REQUIRED: NODE_ENV=production is already set during
+    # build, and plain `npm ci` then skips devDependencies — including
+    # TypeScript, without which Next.js ignores tsconfig paths and every
+    # `@/` import fails with module-not-found.
+    buildCommand: npm ci --include=dev && npm run build
     # Apply committed Prisma migrations before the new deploy receives traffic.
     # This is non-destructive; do not replace it with `prisma db push`.
     # Until the repository has its first migration, leave the schema setup to
