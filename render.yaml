@@ -110,11 +110,10 @@ services:
       - key: DEMO_MODE
         value: "false"
 
-# ---- Scheduled operations ----
-# One Render cron job invokes both idempotent maintenance endpoints. Keep the
-# secret identical to the web service; Render does not copy env vars between
-# services automatically. The job fails if either request returns an error.
-jobs:
+  # ---- Scheduled operations ----
+  # One Render cron job invokes both idempotent maintenance endpoints. Keep the
+  # secret identical to the web service; Render does not copy env vars between
+  # services automatically. The job fails if either request returns an error.
   - type: cron
     name: store-maintenance
     runtime: node
