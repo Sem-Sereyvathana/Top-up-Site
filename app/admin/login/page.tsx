@@ -4,6 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
+// The middleware CSP nonce is per-request, so this page's HTML must be
+// rendered per-request too. Any full-route caching (ISR/static shell) serves
+// HTML stamped with an old nonce while the header carries a fresh one —
+// every script is then blocked, hydration never runs, and the Sign In
+// button does nothing.
+export const dynamic = "force-dynamic";
+
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");

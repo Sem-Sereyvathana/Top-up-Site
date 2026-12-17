@@ -8,6 +8,9 @@ import Footer from "@/components/Footer";
 import { useCurrency } from "@/lib/currency";
 import { useShopCart, setGroupPendingOrder, clearGroupPendingOrder, getGroupPendingOrder } from "@/lib/shopCart";
 import { useCurrentUser } from "@/lib/useCurrentUser";
+
+// Per-request rendering: see the CSP nonce note in app/admin/login/page.tsx.
+export const dynamic = "force-dynamic";
 import { useLocalizedText, useLocalizedApiError } from "@/components/LanguageProvider";
 import { requireLogin, isLoginRequired, LOGIN_REQUIRED } from "@/lib/loginGate";
 import {

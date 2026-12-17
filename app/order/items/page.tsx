@@ -2,6 +2,9 @@
 
 import MarketplaceOrderTracker from "@/components/MarketplaceOrderTracker";
 
+// Per-request rendering: see the CSP nonce note in app/admin/login/page.tsx.
+export const dynamic = "force-dynamic";
+
 export default function ItemsOrderTrackerPage() {
   return (
     <MarketplaceOrderTracker

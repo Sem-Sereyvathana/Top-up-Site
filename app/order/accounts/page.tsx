@@ -4,6 +4,9 @@ import MarketplaceOrderTracker from "@/components/MarketplaceOrderTracker";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 
+// Per-request rendering: see the CSP nonce note in app/admin/login/page.tsx.
+export const dynamic = "force-dynamic";
+
 // Accounts are stocked with a structured "Username/Email: ...\nPassword:
 // ...\nNotes: ..." string (set from the admin's Accounts form). Parsing it
 // back out lets this receipt show clearly labeled Username/Email + Password

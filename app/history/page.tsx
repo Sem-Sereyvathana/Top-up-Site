@@ -5,6 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useCurrentUser } from "@/lib/useCurrentUser";
+
+// Per-request rendering: see the CSP nonce note in app/admin/login/page.tsx.
+export const dynamic = "force-dynamic";
 import {
   Zap,
   ShoppingBag,

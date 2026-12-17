@@ -7,6 +7,9 @@ import TelegramLoginButton from "@/components/TelegramLoginButton";
 import { useTelegramBotUsername, useDemoMode } from "@/lib/useTelegramBotUsername";
 import { User } from "lucide-react";
 
+// Per-request rendering: see the CSP nonce note in app/admin/login/page.tsx.
+export const dynamic = "force-dynamic";
+
 // Sign-in page. Telegram is the only customer login (the site gets the
 // customer's telegram id/username for order handover), verified server-side
 // against the configured bot token. The bot username is resolved server-side

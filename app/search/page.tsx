@@ -7,6 +7,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Search as SearchIcon, Loader2 } from "lucide-react";
 
+// Per-request rendering: see the CSP nonce note in app/admin/login/page.tsx.
+export const dynamic = "force-dynamic";
+
 interface Result {
   kind: "game" | "item" | "account";
   id: string;

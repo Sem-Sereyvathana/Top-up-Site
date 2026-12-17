@@ -13,6 +13,15 @@ import { PublicSettingsProvider } from "@/components/PublicSettingsProvider";
 import { DEFAULT_SITE_NAME } from "@/lib/siteBrand";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
+// The middleware CSP nonce is per-request, so NO route in this app may be
+// served from a full-route cache: cached HTML carries the nonce from whenever
+// it was prerendered while the header always has a fresh one, the two never
+// match, and the browser blocks every script (dead buttons, no hydration).
+// Root-level switch: every page renders per-request and gets a matching
+// nonce. The unstable_cache() inside getPublicSettings() still caches the
+// settings *data* for 30s, so this does not add a DB query per request.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "SHARUSTORE — Fast & Secure Game Top Up",
   description:

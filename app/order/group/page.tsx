@@ -9,6 +9,9 @@ import GiftCodesCard from "@/components/GiftCodesCard";
 import GroupReceiptCard, { type ReceiptPart } from "@/components/GroupReceiptCard";
 import T from "@/components/LocalizedText";
 import { useShopCart, getGroupPendingOrder, clearGroupPendingOrder } from "@/lib/shopCart";
+
+// Per-request rendering: see the CSP nonce note in app/admin/login/page.tsx.
+export const dynamic = "force-dynamic";
 import {
   Package,
   CheckCircle2,

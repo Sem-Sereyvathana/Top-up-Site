@@ -10,6 +10,9 @@ import { Package, CheckCircle2, XCircle, Truck, CreditCard, History, PlayCircle,
 import { isGiftcardGame, isQuickLoginGame } from "@/lib/utils";
 import { isNonCurrencyPackage } from "@/lib/productDisplay";
 import { usePublicSettings } from "@/components/PublicSettingsProvider";
+
+// Per-request rendering: see the CSP nonce note in app/admin/login/page.tsx.
+export const dynamic = "force-dynamic";
 import { toTelegramUrlWithText } from "@/lib/telegramLink";
 import T from "@/components/LocalizedText";
 
