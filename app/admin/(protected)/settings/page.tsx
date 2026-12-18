@@ -42,6 +42,9 @@ export default function AdminSettingsPage() {
   }, [!!form]);
 
   function describeWebhook(w: any): { on: boolean; label: string } {
+    // null = the status call failed (usually "no bot token saved yet"), so
+    // show that instead of an eternal "Checking…".
+    if (w === null) return { on: false, label: botMsg || "Not configured — save a bot token first." };
     if (!w) return { on: false, label: "Checking…" };
     if (w.url) return { on: true, label: w.url };
     return { on: false, label: "Not enabled — the bot does not answer commands yet." };
@@ -376,7 +379,11 @@ export default function AdminSettingsPage() {
             <div className="flex flex-wrap items-center gap-3">
               <span
                 className={`inline-block h-2.5 w-2.5 rounded-full ${
-                  botWebhook?.url ? "bg-green-400" : "bg-fox-muted/50"
+                  botWebhook?.url
+                    ? "bg-green-400"
+                    : botWebhook === null
+                      ? "bg-yellow-400/70"
+                      : "bg-fox-muted/50"
                 }`}
               />
               <span className="text-sm flex-1 min-w-0 truncate font-mono">

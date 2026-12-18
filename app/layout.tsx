@@ -24,6 +24,11 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "SHARUSTORE — Fast & Secure Game Top Up",
+  // app/icon.png and public/apple-touch-icon.png are picked up automatically
+  // by the Next.js file convention — no favicon.ico needed.
+  icons: {
+    apple: "/apple-touch-icon.png",
+  },
   description:
     "Top up Mobile Legends, Free Fire, PUBG, and more. Instant delivery, secure KHQR payment. 24/7 service in Cambodia.",
   keywords: [

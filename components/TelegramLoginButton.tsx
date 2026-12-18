@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 // Telegram Login Widget button.
 //
-// Renders Telegram's official login widget in an iframe; the widget calls
-// our global callback with the signed payload, which POSTs it to
-// /api/auth/telegram (server verifies hash + auth_date against the bot
-// token) and sets the session cookie. Telegram only renders the widget for
-// the domain it's configured for — add the site domain in the bot's
-// /setdomain command via @BotFather.
+// Renders Telegram's official login widget in an iframe. Uses data-auth-url
+// (redirect flow) instead of data-onauth: the widget script builds its
+// onauth callback with eval(), which the site's CSP (correctly) forbids —
+// without 'unsafe-eval' the script dies mid-init and the button renders as
+// blank. data-auth-url needs no eval: Telegram redirects the browser to
+// /api/auth/telegram/callback with the signed payload as query params, which
+// the server verifies the same way and sets the session cookie. Telegram
+// only renders the widget for the domain it's configured for — add the site
+// domain via /setdomain in @BotFather.
 //
 // Env needed:
 //   NEXT_PUBLIC_TELEGRAM_BOT_USERNAME — bot username WITHOUT the @, e.g.
@@ -18,6 +22,8 @@ import { useEffect, useRef, useState } from "react";
 
 declare global {
   interface Window {
+    // Kept optional: no longer set by this component (data-auth-url flow),
+    // but old cached bundles may still reference it briefly.
     OnTelegramAuth?: (user: Record<string, unknown>) => void;
   }
 }
@@ -34,30 +40,33 @@ export default function TelegramLoginButton({
   label?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [error, setError] = useState<string | null>(null);
-  const mountedRef = useRef(true);
+  const [widgetFailed, setWidgetFailed] = useState(false);
+
+  // Telegram's widget renders its button only on domains the bot owner has
+  // registered via BotFather (/setdomain). On an unregistered domain it
+  // renders NOTHING — no iframe, no error — which used to leave the header
+  // with an invisible sign-in button. Watch the container: if Telegram hasn't
+  // injected its iframe within a few seconds, fall back to a plain /login
+  // link so guests always have a way to sign in.
+  const pathname = usePathname();
+  useEffect(() => {
+    setWidgetFailed(false);
+    const host = containerRef.current;
+    if (!host) return;
+    const timer = setTimeout(() => {
+      const drew = host.querySelector("iframe") !== null;
+      if (!drew) setWidgetFailed(true);
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, [pathname, botUsername]);
 
   useEffect(() => {
-    mountedRef.current = true;
     const host = containerRef.current;
 
-    // Global callback the widget invokes with the signed user object.
-    window.OnTelegramAuth = async (user: Record<string, unknown>) => {
-      try {
-        const res = await fetch("/api/auth/telegram", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(user),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || "Telegram sign-in failed");
-        // Full reload so server components (header, account menu) re-render
-        // with the new session.
-        window.location.href = next.startsWith("/") ? next : "/account";
-      } catch (err: any) {
-        if (mountedRef.current) setError(err.message || "Telegram sign-in failed");
-      }
-    };
+    // The auth URL Telegram redirects back to after the user approves. The
+    // callback route verifies the signed payload server-side, creates the
+    // session, links guest orders and returns to `next`.
+    const authUrl = `/api/auth/telegram/callback?next=${encodeURIComponent(next)}`;
 
     // Telegram's widget script (only loaded once).
     if (!document.getElementById("telegram-login-script")) {
@@ -68,7 +77,8 @@ export default function TelegramLoginButton({
       document.head.appendChild(script);
     }
 
-    // Render the widget button into our container.
+    // Render the widget button into our container. data-auth-url instead of
+    // data-onauth — onauth needs eval() which CSP blocks (see file header).
     const el = containerRef.current;
     // Captured for the cleanup below (Telegram writes its iframe straight
     // into this element, so React can't remove it for us).
@@ -80,13 +90,12 @@ export default function TelegramLoginButton({
       widget.setAttribute("data-telegram-login", botUsername);
       widget.setAttribute("data-size", sizePx);
       widget.setAttribute("data-radius", "8");
-      widget.setAttribute("data-onauth", "OnTelegramAuth(user)");
+      widget.setAttribute("data-auth-url", authUrl);
       widget.setAttribute("data-request-access", "write");
       el.appendChild(widget);
     }
 
     return () => {
-      mountedRef.current = false;
       // Drop the iframe Telegram rendered. React never managed this DOM
       // (we wrote it imperatively), so without this the button lingers when
       // the header unmounts/rebuilds it — e.g. after navigating pages.
@@ -97,12 +106,25 @@ export default function TelegramLoginButton({
   return (
     <div>
       <div ref={containerRef} className="flex justify-center min-h-[40px]" />
+      {widgetFailed && (
+        <div className="flex flex-col items-center gap-2">
+          <a
+            href={`/login?next=${encodeURIComponent(next)}`}
+            className="btn-primary inline-flex items-center justify-center px-5 py-2.5 text-sm whitespace-nowrap"
+          >
+            Sign in with Telegram
+          </a>
+          <p className="text-[11px] text-fox-muted text-center">
+            The Telegram button can&apos;t load here — the bot&apos;s /setdomain in @BotFather must
+            include this domain.
+          </p>
+        </div>
+      )}
       {!botUsername && (
         <p className="text-xs text-red-400 text-center mt-2">
           Telegram login is not configured (missing bot username).
         </p>
       )}
-      {error && <p className="text-xs text-red-400 text-center mt-2">{error}</p>}
       <noscript>Enable JavaScript to sign in with Telegram.</noscript>
     </div>
   );
