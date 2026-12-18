@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { useCurrentUser } from "@/lib/useCurrentUser";
+import TelegramBotLoginButton from "@/components/TelegramBotLoginButton";
 import TelegramLoginButton from "@/components/TelegramLoginButton";
 import { useTelegramBotUsername, useDemoMode } from "@/lib/useTelegramBotUsername";
 import { User, Coins, LogOut, ChevronDown, Wallet } from "lucide-react";
@@ -29,6 +30,7 @@ export default function AccountMenu({
   onNavigate?: () => void;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, loading, refresh } = useCurrentUser();
   const botUsername = useTelegramBotUsername();
   const demoMode = useDemoMode();
@@ -57,17 +59,18 @@ export default function AccountMenu({
   }
 
   if (!user) {
-    // Telegram-first sign-in. The official Telegram login widget is the
-    // button here; if Telegram login isn't configured yet (no bot token),
-    // fall back to the /login page, which explains the situation.
+    // Bot-primary sign-in: the blue Connect button opens the bot with a
+    // one-time token; the session completes after the customer presses Start.
+    // If the bot login isn't configured (webhook off) — or the customer is
+    // already on /login, where the full flow lives — a plain Sign in link
+    // routes to /login instead of opening a bot that won't answer.
     //
-    // In demo mode the widget would render as a BLANK iframe (the local
-    // domain isn't registered with BotFather), so show a plain Sign in link
-    // instead — /login has the demo sign-in box and the real widget.
+    // In demo mode the bot can't complete a real sign-in, so show the plain
+    // link — /login has the demo sign-in box.
     //
     // NB: the header bar is tight on phones (logo + nav), so the /login link
     // uses a short mobile label and grows to the full one from `sm` up.
-    if (demoMode || !botUsername) {
+    if (demoMode || !botUsername || pathname === "/login") {
       return (
         <div className={`flex flex-col items-end gap-1.5 ${className}`}>
           <Link
@@ -82,10 +85,12 @@ export default function AccountMenu({
     }
     return (
       <div className={`flex flex-col items-end gap-1.5 ${className}`}>
-        <TelegramLoginButton
-          botUsername={botUsername}
-          size={inline ? "medium" : "small"}
-          label="Sign in with Telegram"
+        <TelegramBotLoginButton
+          next={pathname || "/account"}
+          size-variant="header"
+          onConsumed={() => {
+            router.refresh();
+          }}
         />
       </div>
     );

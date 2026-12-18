@@ -61,8 +61,8 @@ export async function POST(req: NextRequest) {
   if (!msg || !text) return NextResponse.json({ ok: true });
 
   const command = normalizeCommand(text);
-  // Only the three implemented commands; anything else (plain chatter,
-  // stickers, photos) gets a 200 and is ignored.
+  // Only the implemented commands; anything else (plain chatter, stickers,
+  // photos) gets a 200 and is ignored.
   if (!["/start", "/help", "/myid", "/setup_topics"].includes(command)) {
     return NextResponse.json({ ok: true });
   }
@@ -73,6 +73,46 @@ export async function POST(req: NextRequest) {
     .catch(() => null);
 
   const isPrivate = msg.chat.type === "private";
+
+  // Bot-primary sign-in: "/start <token>" with a 32-char one-time login
+  // token (minted by /api/auth/telegram/bot-start when the customer pressed
+  // the site's Sign in button). Consume it, find-or-create the account, bind
+  // notifications — the waiting browser picks the session up on its next
+  // poll of /api/auth/telegram/bot-status. Tokens are 32 unambiguous
+  // alphanumerics, so a plain "/start" never matches; length-checked before
+  // the DB is touched.
+  const startPayload = text.replace(/^\/start(?:@\S+)?\s*:?/i, "").trim();
+  if (command === "/start" && isPrivate && msg.from?.id && startPayload.length >= 20) {
+    const { botLoginConsume } = await import("@/lib/telegramLoginTokens");
+    const outcome = await botLoginConsume(
+      startPayload,
+      String(msg.from.id),
+      msg.from.username || null
+    );
+
+    const token = settings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || "";
+    const replyText =
+      outcome.ok
+        ? `✅ Signed in!\n\nReturn to the site in your browser — you're already logged in.\n\nYou'll also get order updates here. Send /start anytime for the menu.`
+        : outcome.reason === "used"
+          ? "That sign-in link was already used. Go back to the site and press the sign-in button again for a fresh one."
+          : "That sign-in link has expired. Go back to the site and press the sign-in button again.";
+
+    try {
+      if (token) {
+        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: msg.chat.id, text: replyText, parse_mode: "HTML" }),
+          cache: "no-store",
+        });
+      }
+    } catch (err) {
+      console.warn("[telegram-webhook] bot-login reply failed:", err);
+    }
+    return NextResponse.json({ ok: true });
+  }
+
   if (command === "/start" && isPrivate && msg.from?.id) {
     const linked = await prisma.user.findUnique({ where: { telegramId: String(msg.from.id) }, select: { id: true } });
     if (linked) {

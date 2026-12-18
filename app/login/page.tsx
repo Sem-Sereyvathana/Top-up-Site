@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TelegramLoginButton from "@/components/TelegramLoginButton";
+import TelegramBotLoginButton from "@/components/TelegramBotLoginButton";
 import { useTelegramBotUsername, useDemoMode } from "@/lib/useTelegramBotUsername";
 import { User } from "lucide-react";
 
@@ -21,6 +23,9 @@ export default function LoginPage() {
   const error = searchParams.get("error");
   const botUsername = useTelegramBotUsername();
   const demoMode = useDemoMode();
+  // Bot login is primary; when it isn't configured (webhook off) the page
+  // falls back to the login widget.
+  const [showWidgetFallback, setShowWidgetFallback] = useState(false);
 
   return (
     <>
@@ -43,7 +48,32 @@ export default function LoginPage() {
           )}
 
           <div className="flex flex-col items-center gap-5">
-            {botUsername ? (
+            {botUsername && !showWidgetFallback ? (
+              <>
+                <TelegramBotLoginButton
+                  next={next}
+                  className="w-full sm:w-auto"
+                  onConsumed={() => {
+                    // Full reload so server components (header, account menu)
+                    // re-render with the new session.
+                    window.location.href = next.startsWith("/") ? next : "/account";
+                  }}
+                  onFallback={() => setShowWidgetFallback(true)}
+                />
+                <p className="text-xs text-fox-muted">
+                  Opens your Telegram app — press <span className="text-fox-text">Start</span> there
+                  and this page signs you in. Or{" "}
+                  <button
+                    type="button"
+                    onClick={() => setShowWidgetFallback(true)}
+                    className="text-fox-primary underline-offset-2 hover:underline"
+                  >
+                    use the Telegram widget
+                  </button>{" "}
+                  instead.
+                </p>
+              </>
+            ) : botUsername ? (
               <TelegramLoginButton botUsername={botUsername} next={next} size="large" />
             ) : (
               <p className="text-sm text-fox-muted">

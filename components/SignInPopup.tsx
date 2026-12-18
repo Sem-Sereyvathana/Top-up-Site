@@ -3,15 +3,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import Link from "next/link";
-import TelegramLoginButton from "./TelegramLoginButton";
+import TelegramBotLoginButton from "./TelegramBotLoginButton";
 import { useTelegramBotUsername } from "@/lib/useTelegramBotUsername";
 import { LOGIN_REQUIRED_EVENT, GUEST_CONTINUE_EVENT, GUEST_CANCEL_EVENT } from "@/lib/loginGate";
 
-// Telegram-only sign-in buttons. The Telegram widget is the only action
-// (shown when a bot token is configured); otherwise a link to /login.
+// Telegram-only sign-in buttons. Bot-primary: the blue Connect button opens
+// the bot with a one-time token and signs the customer in when they press
+// Start. When the bot login isn't configured (webhook off), a plain link to
+// /login (which has the widget fallback).
 function SignInNextButtons({ next }: { next: string }) {
   const botUsername = useTelegramBotUsername();
-  if (!botUsername) {
+  const [onLoginPage, setOnLoginPage] = useState(false);
+  if (!botUsername || onLoginPage) {
     return (
       <div className="flex flex-col items-end gap-2">
         <Link href="/login" className="btn-primary text-sm px-5 py-2.5">
@@ -22,7 +25,7 @@ function SignInNextButtons({ next }: { next: string }) {
   }
   return (
     <div className="flex flex-col items-end gap-2">
-      <TelegramLoginButton botUsername={botUsername} next={next} size="medium" />
+      <TelegramBotLoginButton next={next} variant="full" className="w-full" onFallback={() => setOnLoginPage(true)} />
     </div>
   );
 }

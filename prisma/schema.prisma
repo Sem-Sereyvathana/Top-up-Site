@@ -13,80 +13,80 @@ datasource db {
 }
 
 model Game {
-  id             String        @id @default(cuid())
-  slug           String        @unique
-  name           String
-  publisher      String?
-  description    String?
-  imageUrl       String
-  bannerUrl      String?
-  currencyName   String
-  uidLabel       String        @default("Player ID")
-  uidExample     String?
-  featured       Boolean       @default(false)
-  active         Boolean       @default(true)
-  sortOrder      Int           @default(0)
+  id                  String        @id @default(cuid())
+  slug                String        @unique
+  name                String
+  publisher           String?
+  description         String?
+  imageUrl            String
+  bannerUrl           String?
+  currencyName        String
+  uidLabel            String        @default("Player ID")
+  uidExample          String?
+  featured            Boolean       @default(false)
+  active              Boolean       @default(true)
+  sortOrder           Int           @default(0)
   // Manual top-up pause reminder. The timer never reopens the game.
   manualPaused        Boolean       @default(false)
   manualPauseReason   String?
   manualReopenAt      DateTime?
   manualReminderSent  Boolean       @default(false)
-  seoTitle       String?
-  seoDescription String?
+  seoTitle            String?
+  seoDescription      String?
   // "DIRECT" = admin can hand over a purchased Account for this game straight
   // away (no chat needed first); "MANUAL" = buyer is pointed to Telegram to
   // arrange handoff after paying. Only used by the Accounts marketplace —
   // Top-up / Products never read this field.
-  deliveryMode   String        @default("DIRECT")
+  deliveryMode        String        @default("DIRECT")
   // FazerCards category id for this game. When set, paid orders for this
   // game are topped up automatically through the supplier API.
-  supplierSlug   String?
+  supplierSlug        String?
   // When true, guests (no account) may buy this game's top-ups directly.
   // Only safe for supplier-backed instant delivery: the server still rejects
   // guest orders for gift cards, Robux Send / Quick Login and Telegram.
-  allowGuestCheckout Boolean     @default(false)
+  allowGuestCheckout  Boolean       @default(false)
   // Optional redemption tutorial shown only for gift-card games.
   giftcardTutorialUrl String?
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
-  GameAccount    GameAccount[]
-  GameItem       GameItem[]
-  orders         Order[]
-  products       Product[]
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  GameAccount         GameAccount[]
+  GameItem            GameItem[]
+  orders              Order[]
+  products            Product[]
 }
 
 model User {
-  id                 String              @id @default(cuid())
-  email              String?             @unique
-  phone              String?             @unique
-  passwordHash       String?
-  telegramId         String?             @unique
-  telegramUsername   String?
-  telegramChatId     String?
-  telegramNotifications Boolean @default(false)
-  telegramStartedAt  DateTime?
-  googleId           String?             @unique
-  avatarUrl          String?
-  name               String?
-  points             Int                 @default(0)
-  active             Boolean             @default(true)
+  id                    String              @id @default(cuid())
+  email                 String?             @unique
+  phone                 String?             @unique
+  passwordHash          String?
+  telegramId            String?             @unique
+  telegramUsername      String?
+  telegramChatId        String?
+  telegramNotifications Boolean             @default(false)
+  telegramStartedAt     DateTime?
+  googleId              String?             @unique
+  avatarUrl             String?
+  name                  String?
+  points                Int                 @default(0)
+  active                Boolean             @default(true)
   // Resellers see (and are charged) Product.resellerPriceUsd instead of the
   // normal price everywhere in the Top-up storefront. Promoted/demoted from
   // the admin Users page; every change is written to the audit log.
-  isReseller         Boolean             @default(false)
+  isReseller            Boolean             @default(false)
   // Wallet balance in INTEGER CENTS (never float — money math on floats
   // corrupts). Every change goes through WalletTransaction so the balance
   // always equals the ledger sum (see lib/wallet.ts).
-  walletCents        Int                 @default(0)
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
-  lastLoginAt        DateTime?
-  orders             Order[]
-  gameItemOrders     GameItemOrder[]
-  gameAccountOrders  GameAccountOrder[]
-  pointsLedger       PointsLedger[]
-  walletTransactions WalletTransaction[]
-  walletTopUps       WalletTopUp[]
+  walletCents           Int                 @default(0)
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  lastLoginAt           DateTime?
+  orders                Order[]
+  gameItemOrders        GameItemOrder[]
+  gameAccountOrders     GameAccountOrder[]
+  pointsLedger          PointsLedger[]
+  walletTransactions    WalletTransaction[]
+  walletTopUps          WalletTopUp[]
 }
 
 model PointsLedger {
@@ -170,17 +170,17 @@ model ReceiptLog {
 }
 
 model CustomerTelegramNotification {
-  id          String   @id @default(cuid())
-  dedupeKey   String   @unique
+  id          String    @id @default(cuid())
+  dedupeKey   String    @unique
   orderNumber String
   userId      String
   status      String
-  state       String   @default("PENDING")
-  attempts    Int      @default(0)
+  state       String    @default("PENDING")
+  attempts    Int       @default(0)
   lastError   String?
   sentAt      DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
   @@index([state, createdAt])
   @@index([userId, createdAt])
@@ -207,7 +207,7 @@ model Product {
   costUsd          Float?
   // Locked gross margin ratio for supplier price watching. Null means the
   // watcher initializes it from the current sale price and stored cost.
-  lockedMarginPct Float?
+  lockedMarginPct  Float?
   badge            String?
   imageUrl         String?
   active           Boolean     @default(true)
@@ -386,19 +386,19 @@ model Admin {
 }
 
 model Settings {
-  id                         Int      @id @default(1)
-  siteName                   String   @default("SharuStore")
-  logoUrl                    String?
-  exchangeRate               Float    @default(4100)
-  supportTelegram            String?  @default("@sharustore")
-  supportChannel             String?
-  supportEmail               String?
-  maintenanceMode            Boolean  @default(false)
-  maintenanceMessage         String?
-  announcement               String?
-  announcementTone           String?  @default("info")
-  telegramBotToken           String?
-  telegramChatId             String?
+  id                             Int      @id @default(1)
+  siteName                       String   @default("SharuStore")
+  logoUrl                        String?
+  exchangeRate                   Float    @default(4100)
+  supportTelegram                String?  @default("@sharustore")
+  supportChannel                 String?
+  supportEmail                   String?
+  maintenanceMode                Boolean  @default(false)
+  maintenanceMessage             String?
+  announcement                   String?
+  announcementTone               String?  @default("info")
+  telegramBotToken               String?
+  telegramChatId                 String?
   // Operator forum-topic routing. IDs are created and maintained by the bot setup command.
   telegramOrdersThreadId         Int?
   telegramReportsThreadId        Int?
@@ -406,35 +406,35 @@ model Settings {
   telegramDailyRevenueThreadId   Int?
   telegramMonthlyRevenueThreadId Int?
   telegramGeneralThreadId        Int?
-  updatedAt                  DateTime @updatedAt
-  minRedeemPoints            Int      @default(100)
-  pointsPerUsd               Float    @default(20)
-  pointsRedeemRate           Float    @default(100)
+  updatedAt                      DateTime @updatedAt
+  minRedeemPoints                Int      @default(100)
+  pointsPerUsd                   Float    @default(20)
+  pointsRedeemRate               Float    @default(100)
   // Public proof-channel receipts (feature: Telegram receipt webhook).
   // Uses the SAME bot token as operator notifications; only the destination
   // chat differs. Empty = receipts disabled.
-  receiptTelegramChatId      String?
+  receiptTelegramChatId          String?
   // "How to redeem your code" video shown in a popup from the gift-card
   // order page (Admin -> Settings). A direct video URL (mp4/webm) or an embed
   // URL; empty = the button falls back to a short written hint.
-  redeemVideoUrl             String?
+  redeemVideoUrl                 String?
   // Per-100-Robux rates the admin sets for Robux Send packages. Stored as
   // Settings-level defaults (normal + reseller + cost) that the Products
   // admin page can apply to every Robux Send package in one click; the
   // authoritative price remains per-Product (priceUsd / resellerPriceUsd /
   // costUsd).
-  robuxSendPer100Usd         Float?
-  robuxSendPer100ResellerUsd Float?
-  robuxSendPer100CostUsd     Float?
+  robuxSendPer100Usd             Float?
+  robuxSendPer100ResellerUsd     Float?
+  robuxSendPer100CostUsd         Float?
   // ── Reseller rate config (pricing page) ────────────────────────────────
   // Robux Send: reseller $/100R and my cost $/100R (0.01–2 / 0.01–5).
   // Quick Log-In: reseller multiplier on face value (0.01–2) and my cost in
   // CENTS per $1 of face value (5–200). Normal prices are NEVER derived
   // from these — they stay the per-package table set on the Products page.
-  resellerRobuxSendRate      Float?
-  costRobuxSendRate          Float?
-  resellerQuickLoginRate     Float?
-  costQuickLoginRate         Float?
+  resellerRobuxSendRate          Float?
+  costRobuxSendRate              Float?
+  resellerQuickLoginRate         Float?
+  costQuickLoginRate             Float?
 }
 
 // One row per admin "clear revenue" action. Orders are NEVER deleted — this
@@ -513,58 +513,58 @@ model BlockedIdentity {
 }
 
 model GameAccount {
-  id           String                 @id @default(dbgenerated("(gen_random_uuid())::text"))
-  gameId       String?
+  id            String                 @id @default(dbgenerated("(gen_random_uuid())::text"))
+  gameId        String?
   // Optional label from the admin's own list (GameAccountCategory) — lets
   // an account be grouped/labelled without needing a full entry on the
   // Top-up `Game` list. Independent of gameId; an account can set either,
   // both, or neither (falls back to "General").
-  categoryId   String?
-  title        String
-  rank         String?
-  description  String?
-  imageUrl     String?
-  priceUsd     Float
-  priceKhr     Float?
-  sold         Boolean                @default(false)
+  categoryId    String?
+  title         String
+  rank          String?
+  description   String?
+  imageUrl      String?
+  priceUsd      Float
+  priceKhr      Float?
+  sold          Boolean                @default(false)
   // Set only when an admin deletes an account that already has order
   // history (can't hard-delete without breaking past orders' FK — see
   // DELETE handler in app/api/admin/accounts/[id]/route.js). Archived
   // accounts are hidden from every admin list; their order-history rows
   // still work fine since those store their own title/price snapshot and
   // only need this row to keep existing, not to be visible anywhere.
-  archived     Boolean                @default(false)
+  archived      Boolean                @default(false)
   // "UNIQUE" = one-of-a-kind login handover; only ever one buyer, tracked by
   // the `sold` flag above (unchanged behaviour). "MULTI" = stackable stock —
   // buyers pick a quantity at checkout, tracked by the `stock` count below
   // instead of `sold`.
-  stockMode    String                 @default("UNIQUE")
+  stockMode     String                 @default("UNIQUE")
   // Remaining units available. Only meaningful when stockMode = "MULTI";
   // UNIQUE accounts ignore this and rely on `sold` instead.
-  stock        Int                    @default(1)
+  stock         Int                    @default(1)
   // Quantity held by unpaid marketplace orders. Available stock is stock - reservedStock.
-  reservedStock Int                   @default(0)
-  active       Boolean                @default(true)
-  sortOrder    Int                    @default(0)
+  reservedStock Int                    @default(0)
+  active        Boolean                @default(true)
+  sortOrder     Int                    @default(0)
   // "DIRECT" = admin can hand over this account's login straight away (no
   // chat needed first); "MANUAL" = buyer is pointed to Telegram to arrange
   // handoff after paying. Set per account (like GameItem.deliveryMode),
   // not read from the linked Game anymore — see backfill script in
   // prisma/scripts/backfill-account-deliverymode.ts for the one-off copy
   // from each account's previous Game.deliveryMode onto this column.
-  deliveryMode String                 @default("MANUAL")
+  deliveryMode  String                 @default("MANUAL")
   // What this account costs the operator (profit dashboard). Null = unknown.
-  costUsd      Float?
+  costUsd       Float?
   // Admin-only login handover (username/password/notes), set when this
   // account's deliveryMode = "DIRECT". Never returned by any public
   // API until the buyer's order is PAID/DELIVERED.
-  credentials  String?
-  createdAt    DateTime               @default(now()) @db.Timestamp(6)
-  updatedAt    DateTime               @default(now()) @db.Timestamp(6)
-  Game         Game?                  @relation(fields: [gameId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Category     GameAccountCategory?   @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  orderItems   GameAccountOrderItem[]
-  stockItems   GameAccountStockItem[]
+  credentials   String?
+  createdAt     DateTime               @default(now()) @db.Timestamp(6)
+  updatedAt     DateTime               @default(now()) @db.Timestamp(6)
+  Game          Game?                  @relation(fields: [gameId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Category      GameAccountCategory?   @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  orderItems    GameAccountOrderItem[]
+  stockItems    GameAccountStockItem[]
 
   @@index([gameId])
   @@index([categoryId])
@@ -614,40 +614,40 @@ model GameAccountCategory {
 }
 
 model GameItem {
-  id           String              @id @default(dbgenerated("(gen_random_uuid())::text"))
-  gameId       String?
-  categoryId   String?
-  name         String
-  description  String?
-  imageUrl     String?
-  priceUsd     Float
-  priceKhr     Float?
-  badge        String?
-  active       Boolean             @default(true)
+  id            String              @id @default(dbgenerated("(gen_random_uuid())::text"))
+  gameId        String?
+  categoryId    String?
+  name          String
+  description   String?
+  imageUrl      String?
+  priceUsd      Float
+  priceKhr      Float?
+  badge         String?
+  active        Boolean             @default(true)
   // Manually toggled by admin when this item is out of stock. Unlike
   // `active` (which fully removes the item from the storefront — used when
   // admin wants to pull a listing that isn't selling well), `soldOut` keeps
   // the card visible but greyed out with a "Sold Out" badge and disables
   // the Add-to-cart action. See app/game-items/page.tsx / ShopCartBrowser.
-  soldOut      Boolean             @default(false)
+  soldOut       Boolean             @default(false)
   // "LIMITED" reserves finite units during checkout; "UNLIMITED" skips stock checks.
-  stockMode    String              @default("UNLIMITED")
-  stock        Int                 @default(0)
-  reservedStock Int                @default(0)
-  sortOrder    Int                 @default(0)
+  stockMode     String              @default("UNLIMITED")
+  stock         Int                 @default(0)
+  reservedStock Int                 @default(0)
+  sortOrder     Int                 @default(0)
   // "DIRECT" = admin delivers this item straight into the buyer's game
   // account using the Username they typed at checkout; "MANUAL" = buyer is
   // pointed to Telegram to arrange face-to-face handoff after paying. Set
   // per item (not per category) since two items in the same category can
   // need different handling.
-  deliveryMode String              @default("DIRECT")
+  deliveryMode  String              @default("DIRECT")
   // What one unit costs the operator (profit dashboard). Null = unknown.
-  costUsd      Float?
-  createdAt    DateTime            @default(now()) @db.Timestamp(6)
-  updatedAt    DateTime            @default(now()) @db.Timestamp(6)
-  Game         Game?               @relation(fields: [gameId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Category     GameItemCategory?   @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  orderItems   GameItemOrderItem[]
+  costUsd       Float?
+  createdAt     DateTime            @default(now()) @db.Timestamp(6)
+  updatedAt     DateTime            @default(now()) @db.Timestamp(6)
+  Game          Game?               @relation(fields: [gameId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Category      GameItemCategory?   @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  orderItems    GameItemOrderItem[]
 
   @@index([gameId])
   @@index([categoryId])
@@ -685,8 +685,8 @@ model GameItemCategory {
 // can tell it apart from RT-/GI-/AC- numbers.
 // ─────────────────────────────────────────────────────────────────────────
 model PaymentGroup {
-  id               String   @id @default(cuid())
-  orderNumber      String   @unique
+  id               String    @id @default(cuid())
+  orderNumber      String    @unique
   amountUsd        Float
   amountKhr        Float?
   paymentMethod    String
@@ -694,10 +694,10 @@ model PaymentGroup {
   paymentUrl       String?
   qrString         String?
   paymentExpiresAt DateTime?
-  status           String   @default("PENDING")
+  status           String    @default("PENDING")
   userId           String?
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
   paidAt           DateTime?
 
   @@index([status])
@@ -760,16 +760,16 @@ model GameItemOrder {
 }
 
 model GameItemOrderItem {
-  id           String        @id @default(cuid())
-  orderId      String
-  gameItemId   String
-  name         String
-  quantity     Int           @default(1)
-  unitPriceUsd Float
-  reservedQuantity Int       @default(0)
-  createdAt    DateTime      @default(now())
-  order        GameItemOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  gameItem     GameItem      @relation(fields: [gameItemId], references: [id])
+  id               String        @id @default(cuid())
+  orderId          String
+  gameItemId       String
+  name             String
+  quantity         Int           @default(1)
+  unitPriceUsd     Float
+  reservedQuantity Int           @default(0)
+  createdAt        DateTime      @default(now())
+  order            GameItemOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  gameItem         GameItem      @relation(fields: [gameItemId], references: [id])
 
   @@index([orderId])
   @@index([gameItemId])
@@ -825,17 +825,17 @@ model GameAccountOrder {
 }
 
 model GameAccountOrderItem {
-  id            String                 @id @default(cuid())
-  orderId       String
-  gameAccountId String
-  title         String
-  quantity      Int                    @default(1)
-  unitPriceUsd  Float
-  reservedQuantity Int                 @default(0)
-  createdAt     DateTime               @default(now())
-  order         GameAccountOrder       @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  gameAccount   GameAccount            @relation(fields: [gameAccountId], references: [id])
-  stockItems    GameAccountStockItem[]
+  id               String                 @id @default(cuid())
+  orderId          String
+  gameAccountId    String
+  title            String
+  quantity         Int                    @default(1)
+  unitPriceUsd     Float
+  reservedQuantity Int                    @default(0)
+  createdAt        DateTime               @default(now())
+  order            GameAccountOrder       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  gameAccount      GameAccount            @relation(fields: [gameAccountId], references: [id])
+  stockItems       GameAccountStockItem[]
 
   @@index([orderId])
   @@index([gameAccountId])
@@ -876,4 +876,27 @@ model SignInPopup {
   bullets    String?
   closeLabel String   @default("Not now")
   updatedAt  DateTime @updatedAt
+}
+
+// One-time sign-in tokens for the "sign in via the Telegram bot" flow
+// (bot-primary login, lib/telegramLoginTokens.ts). The site hands the browser
+// a random token; the customer presses Start in the bot with ?start=<token>;
+// the webhook consumes it and binds the session to that Telegram account.
+// Single-use and short-lived: possessing the token alone signs nobody in —
+// the token's owner must also control the Telegram chat that redeems it.
+model TelegramLoginToken {
+  // The opaque token itself (32 random chars, URL-safe). Primary key —
+  // the webhook and the status poller both look it up by value.
+  token            String   @id
+  // Filled in when the bot consumes it — the Telegram user who pressed Start.
+  telegramId       String?
+  telegramUsername String?
+  // One use only: flips true in the same update that binds the user.
+  consumed         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  // Short life: a fresh token is minted on every button click; expired ones
+  // are worthless and swept opportunistically.
+  expiresAt        DateTime
+
+  @@index([expiresAt])
 }
