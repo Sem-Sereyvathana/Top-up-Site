@@ -1,0 +1,345 @@
+{
+ "robux-send": {
+  "slug": "robux-send",
+  "name": "Robux Send",
+  "publisher": "Roblox",
+  "currencyName": "Robux",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795432998/topupwebsite/1795432986841-72d0e8748631b82b.png",
+  "featured": false,
+  "sortOrder": 0,
+  "uidLabel": "Roblox Username",
+  "uidExample": "Builderman"
+ },
+ "robux-quick-login": {
+  "slug": "robux-quick-login",
+  "name": "Robux Quick Login",
+  "publisher": "Roblox",
+  "currencyName": "Robux",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795580464/topupwebsite/1795580449775-cab9db02c4bcd2e0.webp",
+  "featured": false,
+  "sortOrder": 1,
+  "uidLabel": "Roblox Username",
+  "uidExample": "Builderman"
+ },
+ "robux-giftcard": {
+  "slug": "robux-giftcard",
+  "name": "Robux Giftcard (CODE)",
+  "publisher": "Roblox",
+  "currencyName": "Robux",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795432824/topupwebsite/1795432812654-7608b7998a42c3f9.png",
+  "featured": false,
+  "uidLabel": "Roblox Username",
+  "uidExample": "Builderman",
+  "supplierSlug": "roblox_id"
+ },
+ "pubg-mobile-auto": {
+  "slug": "pubg-mobile-auto",
+  "name": "PUBG Mobile (Auto)",
+  "publisher": null,
+  "currencyName": "UC",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/v1793171116/sharustore/migrated/0e052bbe7a0b9d401d65.png",
+  "featured": true,
+  "sortOrder": 14
+ },
+ "honor-of-kings": {
+  "slug": "honor-of-kings",
+  "name": "Honor of Kings",
+  "publisher": "Honor",
+  "currencyName": "Tokens",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795426300/topupwebsite/1795426289091-c23d4acf227f24d6.jpg",
+  "featured": true
+ },
+ "zepeto": {
+  "slug": "zepeto",
+  "name": "Zepeto",
+  "publisher": null,
+  "currencyName": "ZEMS / Coins",
+  "imageUrl": "https://reseller.fazercards.com/api/v2/media/game-key-covers/3679e4a9-2438-4d4c-9446-c4166ba98fe8.png",
+  "featured": true
+ },
+ "telegram-premium": {
+  "slug": "telegram-premium",
+  "name": "Telegram Premium",
+  "publisher": "Moonton",
+  "currencyName": "Months",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795432368/topupwebsite/1795432357084-8da23b799b66821b.png",
+  "featured": true
+ },
+ "league-of-legends-kh": {
+  "slug": "league-of-legends-kh",
+  "name": "League of Legends (KH)",
+  "publisher": null,
+  "currencyName": "RP",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795425567/topupwebsite/1795425556034-5a1d022760baa1c4.jpg",
+  "featured": false,
+  "sortOrder": 10
+ },
+ "wild-rift-kh": {
+  "slug": "wild-rift-kh",
+  "name": "Wild Rift (KH)",
+  "publisher": "Riot Games",
+  "currencyName": "Wild Cores",
+  "imageUrl": "https://reseller.fazercards.com/api/v2/media/game-key-covers/59900c1d-77e0-4550-b010-8aca5185c7dd.webp",
+  "featured": false,
+  "sortOrder": 11
+ },
+ "stumble-guys": {
+  "slug": "stumble-guys",
+  "name": "Stumble Guys",
+  "publisher": "Scopely",
+  "currencyName": "Gems / Tokens",
+  "imageUrl": "https://reseller.fazercards.com/api/v2/media/game-key-covers/f1586cbd-72e8-4247-9cb6-f8dae36720c1.jpg",
+  "featured": false,
+  "sortOrder": 12
+ },
+ "minecraft-giftcard": {
+  "slug": "minecraft-giftcard",
+  "name": "Minecraft Giftcard",
+  "publisher": "Mojang Studios",
+  "currencyName": "Minecoins",
+  "imageUrl": "https://reseller.fazercards.com/api/v2/media/game-key-covers/238b8354-c290-4a68-9434-fe57c6423a17.jpg",
+  "featured": false
+ },
+ "mobile-legends": {
+  "slug": "mobile-legends",
+  "name": "Mobile Legends: Bang Bang",
+  "publisher": "Moonton",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://cdn.sharustore.com/games/mlbb.jpg",
+  "featured": true,
+  "_demoSeed": true
+ },
+ "free-fire": {
+  "slug": "free-fire",
+  "name": "Garena Free Fire",
+  "publisher": "Garena",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://cdn.sharustore.com/games/freefire.jpg",
+  "featured": true,
+  "sortOrder": 2,
+  "_demoSeed": true
+ },
+ "pubg-mobile": {
+  "slug": "pubg-mobile",
+  "name": "PUBG Mobile",
+  "publisher": "Tencent",
+  "currencyName": "UC",
+  "imageUrl": "https://cdn.sharustore.com/games/pubgm.jpg",
+  "featured": true,
+  "sortOrder": 14,
+  "_demoSeed": true
+ },
+ "genshin-impact": {
+  "slug": "genshin-impact",
+  "name": "Genshin Impact",
+  "publisher": "HoYoverse",
+  "currencyName": "Genesis Crystals",
+  "imageUrl": "https://cdn.sharustore.com/games/genshin.jpg",
+  "featured": true,
+  "sortOrder": 4,
+  "_demoSeed": true
+ },
+ "magic-chess-go-go-ru": {
+  "slug": "magic-chess-go-go-ru",
+  "name": "Magic Chess Go Go: RU",
+  "publisher": null,
+  "currencyName": "Diamonds",
+  "imageUrl": "",
+  "featured": false,
+  "sortOrder": 3
+ },
+ "honkai-star-rail": {
+  "slug": "honkai-star-rail",
+  "name": "Honkai: Star Rail",
+  "publisher": null,
+  "currencyName": "Oneiric Shards",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795425430/topupwebsite/1795425419055-02bbe67952f876cc.webp",
+  "featured": false,
+  "sortOrder": 5,
+  "_demoSeed": true
+ },
+ "call-of-duty-mobile": {
+  "slug": "call-of-duty-mobile",
+  "name": "Call of Duty: Mobile",
+  "publisher": "Activision",
+  "currencyName": "CP",
+  "imageUrl": "https://cdn.sharustore.com/games/codm.jpg",
+  "featured": false,
+  "sortOrder": 6,
+  "_demoSeed": true
+ },
+ "mobile-legends-kh": {
+  "slug": "mobile-legends-kh",
+  "name": "Mobile Legends (KH)",
+  "publisher": "Moonton",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795428983/topupwebsite/1795428971987-1c48b9cd052b8dc0.webp",
+  "featured": true,
+  "uidLabel": "User ID (Zone ID)",
+  "uidExample": "1234567 (2345)",
+  "supplierSlug": "mobile_legends_global"
+ },
+ "free-fire-kh": {
+  "slug": "free-fire-kh",
+  "name": "Free Fire (KH)",
+  "publisher": "Garena",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795430570/topupwebsite/1795430558526-1a396e7804bf26aa.webp",
+  "featured": true,
+  "uidLabel": "Player ID",
+  "uidExample": "1234567890",
+  "supplierSlug": "free_fire_my_sg"
+ },
+ "ea-fc-mobile-kh": {
+  "slug": "ea-fc-mobile-kh",
+  "name": "EA FC Mobile (KH)",
+  "publisher": "EA Sports",
+  "currencyName": "FC Points",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1793171112/sharustore/migrated/e043b75ad2161f1ffec0.jpg",
+  "featured": true,
+  "uidLabel": "Player ID",
+  "uidExample": "1234567890",
+  "supplierSlug": "eafc_mobile_kh"
+ },
+ "magic-chess-go-go-kh": {
+  "slug": "magic-chess-go-go-kh",
+  "name": "Magic Chess Go Go (KH)",
+  "publisher": "Moonton",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1793171102/sharustore/migrated/d1d9647245e555bb8ae8.webp",
+  "featured": true,
+  "uidLabel": "User ID",
+  "uidExample": "1234567",
+  "supplierSlug": "magic_chess_gogo_global"
+ },
+ "valorant-kh": {
+  "slug": "valorant-kh",
+  "name": "Valorant (KH)",
+  "publisher": "Riot Games",
+  "currencyName": "VP",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1793171100/sharustore/migrated/d7e37d585d8ccf949f7b.webp",
+  "featured": false,
+  "uidLabel": "Riot ID (Name#TAG)",
+  "uidExample": "PlayerName#TAG",
+  "supplierSlug": "valorant_kh"
+ },
+ "telegram-stars": {
+  "slug": "telegram-stars",
+  "name": "Telegram Stars",
+  "publisher": "Moonton",
+  "currencyName": "Stars",
+  "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Telegram_2019_Logo.svg",
+  "featured": true
+ },
+ "sausage-man": {
+  "slug": "sausage-man",
+  "name": "Sausage Man",
+  "publisher": null,
+  "currencyName": "Candies",
+  "imageUrl": "https://reseller.fazercards.com/api/v2/media/game-key-covers/a255fbf4-2b9c-42b8-b808-0fc7981250b6.png",
+  "featured": false,
+  "sortOrder": 13
+ },
+ "8-ball-pool": {
+  "slug": "8-ball-pool",
+  "name": "8 Ball Pool",
+  "publisher": null,
+  "currencyName": "Coins / Cash",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795425387/topupwebsite/1795425376148-83092af75d5df7f1.jpg",
+  "featured": false,
+  "sortOrder": 15
+ },
+ "growtopia": {
+  "slug": "growtopia",
+  "name": "Growtopia",
+  "publisher": null,
+  "currencyName": "Items",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795424819/topupwebsite/1795424807628-1df233a862110adc.jpg",
+  "featured": false,
+  "sortOrder": 16
+ },
+ "honkai-impact-3rd-kh": {
+  "slug": "honkai-impact-3rd-kh",
+  "name": "Honkai Impact 3rd (KH)",
+  "publisher": null,
+  "currencyName": "Crystals / B-Chips",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795425474/topupwebsite/1795425462216-9a504346c7a24be8.jpg",
+  "featured": false,
+  "sortOrder": 17
+ },
+ "mobile-legends-indonesia": {
+  "slug": "mobile-legends-indonesia",
+  "name": "Mobile Legends: Indonesia",
+  "publisher": "Moonton",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795429064/topupwebsite/1795429052211-a9959b998b6b7216.webp",
+  "featured": false,
+  "sortOrder": 17
+ },
+ "mobile-legends-philippines": {
+  "slug": "mobile-legends-philippines",
+  "name": "Mobile Legends: Philippines",
+  "publisher": "Moonton",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795429154/topupwebsite/1795429142705-070287f144a5a2e4.webp",
+  "featured": false
+ },
+ "free-fire-indonesia": {
+  "slug": "free-fire-indonesia",
+  "name": "Free Fire: Indonesia",
+  "publisher": "Garena",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/v1795432352/topupwebsite/1795432340360-1b4718460379cdcd.webp",
+  "featured": false
+ },
+ "free-fire-philippines": {
+  "slug": "free-fire-philippines",
+  "name": "Free Fire: Philippines",
+  "publisher": "Garena",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795431102/topupwebsite/1795431090456-5be4a13351d0b6a7.webp",
+  "featured": false
+ },
+ "free-fire-vietnam": {
+  "slug": "free-fire-vietnam",
+  "name": "Free Fire: Vietnam",
+  "publisher": "Garena",
+  "currencyName": "Diamonds",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795430972/topupwebsite/1795430961208-8e49d3a41f02135c.webp",
+  "featured": false
+ },
+ "blood-strike": {
+  "slug": "blood-strike",
+  "name": "Blood Strike",
+  "publisher": "Blood",
+  "currencyName": "Blood Coins",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795425651/topupwebsite/1795425639992-5170105beb4e36c2.jpg",
+  "featured": false
+ },
+ "delta-force": {
+  "slug": "delta-force",
+  "name": "Delta Force",
+  "publisher": "Delta",
+  "currencyName": "Delta Coins",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795426239/topupwebsite/1795426228397-1bfec75581d5d30d.webp",
+  "featured": false
+ },
+ "genshin-impact-global": {
+  "slug": "genshin-impact-global",
+  "name": "Genshin Impact (Asia / Khmer)",
+  "publisher": "Genshin",
+  "currencyName": "Genesis Crystals",
+  "imageUrl": "https://res.cloudinary.com/sharustore/image/upload/f_auto,q_auto,c_limit,w_2000/v1795426272/topupwebsite/1795426260551-f649058f92795d45.jpg",
+  "featured": false
+ },
+ "call-of-duty-mobile-in": {
+  "slug": "call-of-duty-mobile-in",
+  "name": "Call of Duty Mobile (IN)",
+  "publisher": "Activision",
+  "currencyName": "CP",
+  "uidLabel": "Player ID",
+  "uidExample": "1234567890",
+  "supplierSlug": null,
+  "featured": false
+ }
+}
