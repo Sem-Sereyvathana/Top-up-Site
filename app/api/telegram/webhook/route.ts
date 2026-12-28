@@ -91,19 +91,38 @@ export async function POST(req: NextRequest) {
     );
 
     const token = settings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || "";
+    const siteUrl = resolvePublicUrl(req.nextUrl.origin);
+    // Always give the customer a tap-to-return button instead of making them
+    // find the browser tab themselves. Success → the site root (the session
+    // is already set on the polling browser); failures → the login page for
+    // a fresh token.
+    const keyboard = {
+      inline_keyboard: [
+        [
+          outcome.ok
+            ? { text: "🛍 Open SharuStore", url: siteUrl }
+            : { text: "🔑 Try signing in again", url: `${siteUrl}/login` },
+        ],
+      ],
+    };
     const replyText =
       outcome.ok
-        ? `✅ Signed in!\n\nReturn to the site in your browser — you're already logged in.\n\nYou'll also get order updates here. Send /start anytime for the menu.`
+        ? `✅ Signed in!\n\nTap the button below to go back to the site — you're already logged in there.\n\nYou'll also get order updates here. Send /start anytime for the menu.`
         : outcome.reason === "used"
-          ? "That sign-in link was already used. Go back to the site and press the sign-in button again for a fresh one."
-          : "That sign-in link has expired. Go back to the site and press the sign-in button again.";
+          ? "That sign-in link was already used. Tap the button below and press the sign-in button again for a fresh one."
+          : "That sign-in link has expired. Tap the button below and press the sign-in button again.";
 
     try {
       if (token) {
         await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: msg.chat.id, text: replyText, parse_mode: "HTML" }),
+          body: JSON.stringify({
+            chat_id: msg.chat.id,
+            text: replyText,
+            parse_mode: "HTML",
+            reply_markup: keyboard,
+          }),
           cache: "no-store",
         });
       }

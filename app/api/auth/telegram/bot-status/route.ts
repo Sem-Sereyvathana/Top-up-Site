@@ -30,12 +30,45 @@ export async function GET(req: NextRequest) {
     case "not_found":
       return NextResponse.json({ state: "expired" });
     case "consumed": {
-      const user = await prisma.user.findUnique({ where: { telegramId: state.telegramId } });
-      if (!user || !user.active) {
+      // Sign-up-or-in: the bot-login flow must work for brand-new customers
+      // too (the DB wipe proved this — a consumed token with no user row
+      // meant a permanent 403). Mirror the widget callback's create logic.
+      let user = await prisma.user.findUnique({ where: { telegramId: state.telegramId } });
+      if (!user) {
+        user = await prisma.user.create({
+          data: {
+            telegramId: state.telegramId,
+            telegramUsername: null, // filled below from the token row if captured
+            name: state.telegramId, // placeholder until a real name is known
+            lastLoginAt: new Date(),
+            telegramNotifications: true,
+            telegramStartedAt: new Date(),
+          },
+        });
+      }
+      if (!user.active) {
         return NextResponse.json(
           { state: "error", error: "This Telegram account can't sign in." },
           { status: 403 }
         );
+      }
+      // Keep the username fresh — the webhook stored it on the token row.
+      const tokenRow = await prisma.telegramLoginToken.findFirst({
+        where: { telegramId: state.telegramId, consumed: true },
+        orderBy: { createdAt: "desc" },
+        select: { telegramUsername: true },
+      });
+      if (tokenRow?.telegramUsername && tokenRow.telegramUsername !== user.telegramUsername) {
+        user = await prisma.user.update({
+          where: { id: user.id },
+          data: {
+            telegramUsername: tokenRow.telegramUsername,
+            name: user.name && user.name !== state.telegramId ? user.name : tokenRow.telegramUsername,
+            lastLoginAt: new Date(),
+          },
+        });
+      } else if (!user.lastLoginAt || Date.now() - user.lastLoginAt.getTime() > 60_000) {
+        await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
       }
       const session = await createUserSession({
         userId: user.id,
