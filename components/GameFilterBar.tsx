@@ -16,20 +16,32 @@ interface GameForFilter {
   hasServer: boolean;
 }
 
-function categoryFor(game: GameForFilter): "MLBB" | "Free Fire" | "Valorant" | "Others" {
+// Regional families: games with multiple server/region variants get their own
+// named section; everything else lands in "Other Games". Order matters.
+function isMlbb(game: GameForFilter): boolean {
   const slug = game.slug.toLowerCase();
   const name = game.name.toLowerCase();
-  if (slug.startsWith("mobile-legends") || slug === "full-ticket" || name.includes("mobile legends")) return "MLBB";
-  if (slug.startsWith("free-fire") || name.includes("free fire")) return "Free Fire";
-  if (slug.startsWith("valorant") || name.includes("valorant")) return "Valorant";
-  return "Others";
+  return slug.startsWith("mobile-legends") || name.includes("mobile legends");
 }
 
-const CATEGORY_ORDER: Array<"MLBB" | "Free Fire" | "Valorant" | "Others"> = ["Others", "MLBB", "Free Fire", "Valorant"];
+function isFreeFire(game: GameForFilter): boolean {
+  const slug = game.slug.toLowerCase();
+  const name = game.name.toLowerCase();
+  return slug.startsWith("free-fire") || name.includes("free fire");
+}
 
 export default function GameFilterBar({ games }: { games: GameForFilter[] }) {
   const text = useLocalizedText();
-  const trending = games.filter((g) => g.featured).slice(0, 12);
+  const trending = games.filter((g) => g.featured).slice(0, 16);
+  const mlbb = games.filter((g) => !g.featured && isMlbb(g));
+  const freeFire = games.filter((g) => !g.featured && isFreeFire(g));
+  const others = games.filter((g) => !g.featured && !isMlbb(g) && !isFreeFire(g));
+
+  const sections = [
+    { key: "mlbb", title: "MLBB", kh: "MLBB", games: mlbb },
+    { key: "free-fire", title: "Free Fire", kh: "Free Fire", games: freeFire },
+    { key: "others", title: "Other Games", kh: "ហ្គេមផ្សេងៗ", games: others },
+  ].filter((s) => s.games.length > 0);
 
   return (
     <div>
@@ -43,7 +55,7 @@ export default function GameFilterBar({ games }: { games: GameForFilter[] }) {
             {trending.map((game, i) => (
               <div key={game.id} className="fade-up" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
                 <TrendingGameCard
-                  slug={game.slug}
+                  slug={game.slug === "telegram-premium" || game.slug === "telegram-stars" ? "telegram" : game.slug}
                   name={game.name}
                   imageUrl={game.imageUrl}
                   active={game.active}
@@ -56,41 +68,21 @@ export default function GameFilterBar({ games }: { games: GameForFilter[] }) {
       )}
 
       <div className="space-y-10">
-        {CATEGORY_ORDER.map((category) => {
-          const categoryGames = games.filter((game) => categoryFor(game) === category && !game.featured && (category === "MLBB" || !game.hasServer));
-          if (categoryGames.length === 0) return null;
-          return (
-            <section key={category}>
-              <div className="mb-3 flex items-center gap-2">
-                <span className="text-fox-primary" aria-hidden>🎮</span>
-                <h2 className="font-display text-base font-bold sm:text-lg">{text(category, category === "MLBB" ? "MLBB" : category === "Free Fire" ? "Free Fire" : category === "Valorant" ? "Valorant" : "ផ្សេងៗ")}</h2>
-              </div>
-              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-                {categoryGames.map((game, i) => (
-                  <div key={game.id} className="fade-up" style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
-                    <GameCard slug={game.slug} name={game.name} publisher={game.publisher} currencyName={game.currencyName} imageUrl={game.imageUrl} featured={game.featured} active={game.active} priority={i < 4} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          );
-        })}
-
-        {games.filter((game) => !game.featured && game.hasServer && categoryFor(game) !== "MLBB").length > 0 && (
-          <section>
+        {sections.map((section) => (
+          <section key={section.key}>
             <div className="mb-3 flex items-center gap-2">
-              <span className="text-fox-primary" aria-hidden>🌐</span>
-              <h2 className="font-display text-base font-bold sm:text-lg">{text("Games with Servers", "ហ្គេមដែលមាន Server")}</h2>
+              <span className="text-fox-primary" aria-hidden>🎮</span>
+              <h2 className="font-display text-base font-bold sm:text-lg">{text(section.title, section.kh)}</h2>
             </div>
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-              {games.filter((game) => !game.featured && game.hasServer && categoryFor(game) !== "MLBB").map((game, i) => (
+              {section.games.map((game, i) => (
                 <div key={game.id} className="fade-up" style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
                   <GameCard slug={game.slug} name={game.name} publisher={game.publisher} currencyName={game.currencyName} imageUrl={game.imageUrl} featured={game.featured} active={game.active} priority={i < 4} />
                 </div>
               ))}
             </div>
           </section>
-        )}
+        ))}
       </div>
 
       {games.length === 0 && (
