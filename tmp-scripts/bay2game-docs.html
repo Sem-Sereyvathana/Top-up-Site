@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bay2Game — API Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy:   { DEFAULT:'#1F2A5C', 900:'#141C40', 700:'#2B3874', 50:'#F3F5FA' },
+        orange: { DEFAULT:'#F47A1F', 600:'#DB6A12', 50:'#FFF3E9' },
+        coral:  { DEFAULT:'#E53935', 50:'#FFECEB' },
+      },
+      fontFamily: {
+        sans: ['Inter','-apple-system','BlinkMacSystemFont','Segoe UI','sans-serif'],
+        mono: ['JetBrains Mono','SFMono-Regular','Consolas','monospace'],
+      },
+    }
+  }
+}
+</script>
+<style>
+  pre::-webkit-scrollbar{height:6px}
+  pre::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+  .tok-key{color:#93c5fd}.tok-str{color:#6ee7b7}.tok-num{color:#fbbf24}.tok-bool{color:#f8a05a}.tok-punc{color:#94a3b8}
+</style>
+</head>
+
+<body class="bg-white font-sans text-[13.5px] text-navy antialiased">
+
+<!-- ================= NAV ================= -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8 xl:max-w-7xl">
+    <a href="https://bay2game.com" class="flex items-center">
+      <img src="https://cdn.camrapidsecure.com/uploads/20260917222144_b8f825c0124ba4e3.png"
+           alt="Bay2Game" class="h-7 w-auto sm:h-8"
+           onerror="this.outerHTML='<span class=\'text-lg font-extrabold text-navy\'>BAY<span class=\'text-orange\'>2</span>GAME</span>'" />
+    </a>
+
+    <nav class="hidden items-center gap-6 lg:flex">
+      <a href="https://bay2game.com/#services" class="text-sm font-medium text-slate-600 transition hover:text-navy">Services</a>
+      <a href="https://bay2game.com/#api" class="text-sm font-medium text-slate-600 transition hover:text-navy">API</a>
+      <a href="https://bay2game.com/#payments" class="text-sm font-medium text-slate-600 transition hover:text-navy">Payments</a>
+      <a href="/developer_docs" class="text-sm font-semibold text-orange transition hover:text-orange-600">Docs</a>
+      <a href="https://bay2game.com/#contact" class="text-sm font-medium text-slate-600 transition hover:text-navy">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="https://bay2game.com/partners/login.php"
+         class="hidden rounded-md px-3 py-1.5 text-sm font-semibold text-navy transition hover:bg-navy-50 sm:inline-flex">Login</a>
+      <a href="https://t.me/Bay2GameBot" target="_blank" rel="noopener"
+         class="inline-flex items-center rounded-md bg-orange px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-orange-600">Register</a>
+    </div>
+  </div>
+</header>
+
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="flex flex-col gap-6 py-6 lg:flex-row lg:gap-10 lg:py-10">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside id="sidebar" class="lg:sticky lg:top-[72px] lg:h-[calc(100vh-104px)] lg:w-60 lg:shrink-0 lg:self-start lg:overflow-y-auto xl:w-64">
+      <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Endpoints</p>
+      <nav id="endpointNav" class="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1 lg:gap-1"></nav>
+
+      <div class="mt-5 rounded-lg border border-slate-200 bg-navy-50 p-3">
+        <p class="text-xs font-bold">Need a key?</p>
+        <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Open <span class="font-semibold text-navy">@Bay2GameBot</span> and send <code class="rounded bg-white px-1 py-0.5 font-mono text-[10px]">/profile</code>.</p>
+        <a href="https://t.me/Bay2GameBot" target="_blank" rel="noopener"
+           class="mt-2.5 inline-flex w-full items-center justify-center rounded-md bg-navy px-3 py-2 text-xs font-semibold text-white transition hover:bg-navy-700">Open Telegram bot</a>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="min-w-0 flex-1 xl:max-w-5xl">
+
+      <!-- overview -->
+      <div id="intro">
+      <section id="overview" class="mb-8">
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Documentation</p>
+        <h1 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl lg:text-[28px]">Bay2Game API</h1>
+        <p class="mt-2 max-w-2xl text-[13px] leading-relaxed text-slate-600 lg:text-[14px]">
+          Integrate game top-ups into your own store or bot. One REST API covers 208+ games across all regions and servers, with wholesale pricing and instant delivery.
+        </p>
+
+        <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div class="flex items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5">
+            <img src="https://cdn.camrapidsecure.com/uploads/20260918045944_cc26ce83993f51fb.png" alt="" class="h-7 w-7 shrink-0 object-contain" loading="lazy">
+            <span class="text-[11.5px] font-semibold leading-tight">208+ Games</span>
+          </div>
+          <div class="flex items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5">
+            <img src="https://cdn.camrapidsecure.com/uploads/20260918050352_f53d3e6b7831836a.png" alt="" class="h-7 w-7 shrink-0 object-contain" loading="lazy">
+            <span class="text-[11.5px] font-semibold leading-tight">Wholesale Price</span>
+          </div>
+          <div class="flex items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5">
+            <img src="https://cdn.camrapidsecure.com/uploads/20260918051609_845f0a641d435024.png" alt="" class="h-7 w-7 shrink-0 object-contain" loading="lazy">
+            <span class="text-[11.5px] font-semibold leading-tight">Instant Delivery</span>
+          </div>
+          <div class="flex items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5">
+            <img src="https://cdn.camrapidsecure.com/uploads/20260918050804_18375789d874d8b4.png" alt="" class="h-7 w-7 shrink-0 object-contain" loading="lazy">
+            <span class="text-[11.5px] font-semibold leading-tight">Secure &amp; Trusted</span>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+          <div class="rounded-lg border border-slate-200 p-3.5">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Base URL</p>
+            <p class="mt-1 break-all font-mono text-[12px] font-semibold text-navy" id="baseUrlText"></p>
+          </div>
+          <div class="rounded-lg border border-orange/30 bg-orange-50 p-3.5">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-orange-600">Authentication</p>
+            <p class="mt-1 text-[11.5px] leading-relaxed text-slate-600">
+              Every endpoint takes an <code class="rounded bg-white px-1 py-0.5 font-mono text-[11px]">api_key</code>. Get yours from
+              <a href="https://t.me/Bay2GameBot" target="_blank" rel="noopener" class="font-semibold text-orange hover:text-orange-600">@Bay2GameBot</a>
+              with the <code class="rounded bg-white px-1 py-0.5 font-mono text-[11px]">/profile</code> command.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- workflow image -->
+      <section class="mb-8 overflow-hidden rounded-xl border border-slate-200 bg-navy-50">
+        <div class="grid items-center gap-4 p-4 sm:grid-cols-12 sm:p-5">
+          <div class="sm:col-span-5">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">How it works</p>
+            <h2 class="mt-1 text-base font-extrabold tracking-tight">Order flow</h2>
+            <p class="mt-1.5 text-[12px] leading-relaxed text-slate-600">
+              Your customer orders on your site, your backend calls the Bay2Game API, we fulfil instantly and push the status back to your callback URL.
+            </p>
+          </div>
+          <div class="sm:col-span-7">
+            <img src="https://cdn.camrapidsecure.com/uploads/20260918041845_837954262efdc989.png"
+                 alt="Bay2Game API order flow" class="mx-auto w-full max-w-md rounded-lg" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      </div><!-- /intro -->
+
+      <!-- endpoint detail -->
+      <section id="detail"></section>
+    </main>
+  </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-navy-900 text-slate-300">
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10 xl:max-w-7xl">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <img src="https://cdn.camrapidsecure.com/uploads/20260917222144_b8f825c0124ba4e3.png" alt="Bay2Game"
+             class="h-6 w-auto brightness-0 invert"
+             onerror="this.outerHTML='<span class=\'text-lg font-extrabold text-white\'>BAY<span class=\'text-orange\'>2</span>GAME</span>'" />
+        <p class="mt-2.5 max-w-sm text-[11px] leading-relaxed text-slate-400">
+          Wholesale game top-up platform for resellers and partners — 208+ games, instant API delivery, global payments.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="https://t.me/Bay2Game" target="_blank" rel="noopener" aria-label="Telegram"
+             class="grid h-8 w-8 place-items-center rounded-md bg-white/[0.07] ring-1 ring-white/10 transition hover:bg-white/15 hover:scale-105">
+            <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="" class="h-4 w-4" loading="lazy" />
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Facebook"
+             class="grid h-8 w-8 place-items-center rounded-md bg-white/[0.07] ring-1 ring-white/10 transition hover:bg-white/15 hover:scale-105">
+            <img src="https://cdn.simpleicons.org/facebook/0866FF" alt="" class="h-4 w-4" loading="lazy" />
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="TikTok"
+             class="grid h-8 w-8 place-items-center rounded-md bg-white/[0.07] ring-1 ring-white/10 transition hover:bg-white/15 hover:scale-105">
+            <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="" class="h-4 w-4" loading="lazy" />
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="YouTube"
+             class="grid h-8 w-8 place-items-center rounded-md bg-white/[0.07] ring-1 ring-white/10 transition hover:bg-white/15 hover:scale-105">
+            <img src="https://cdn.simpleicons.org/youtube/FF0033" alt="" class="h-4 w-4" loading="lazy" />
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="X"
+             class="grid h-8 w-8 place-items-center rounded-md bg-white/[0.07] ring-1 ring-white/10 transition hover:bg-white/15 hover:scale-105">
+            <img src="https://cdn.simpleicons.org/x/FFFFFF" alt="" class="h-[15px] w-[15px]" loading="lazy" />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <h4 class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Platform</h4>
+        <div class="mt-2.5 grid grid-cols-2 gap-x-5 gap-y-2 text-[12px]">
+          <a href="https://bay2game.com/#services" class="text-slate-400 transition hover:text-white">Services</a>
+          <a href="https://bay2game.com/#payments" class="text-slate-400 transition hover:text-white">Payments</a>
+          <a href="https://bay2game.com/#api" class="text-slate-400 transition hover:text-white">API</a>
+          <a href="/developer_docs" class="text-slate-400 transition hover:text-white">Docs</a>
+          <a href="https://bay2game.com/partners/login.php" target="_blank" rel="noopener" class="text-slate-400 transition hover:text-white">Partner login</a>
+          <a href="https://bay2game.com/#contact" class="text-slate-400 transition hover:text-white">Contact</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h4 class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Contact</h4>
+        <div class="mt-2.5 space-y-2 text-[12px]">
+          <a href="/cdn-cgi/l/email-protection#9dedfcefe9f3f8efddfffce4affafcf0f8b3fef2f0" class="flex items-center gap-2 text-slate-400 transition hover:text-white">
+            <svg class="shrink-0 text-slate-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+            <span class="__cf_email__" data-cfemail="7d0d1c0f0913180f3d1f1c044f1a1c1018531e1210">[email&#160;protected]</span>
+          </a>
+          <a href="tel:+855968705638" class="flex items-center gap-2 text-slate-400 transition hover:text-white">
+            <svg class="shrink-0 text-slate-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+            +855 96 870 5638
+          </a>
+          <p class="flex items-center gap-2 text-slate-400">
+            <svg class="shrink-0 text-slate-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Phnom Penh, Cambodia
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-4 text-[10.5px] text-slate-500 sm:flex-row">
+      <p>© 2026 Bay2Game. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="#" class="transition hover:text-white">Terms</a>
+        <a href="#" class="transition hover:text-white">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const API_BASE = "https://api.bay2game.com/api";
+
+const apiData = {
+  baseUrl: API_BASE,
+  points: [
+    {
+      id: 1,
+      title: "Get User Profile",
+      method: "GET",
+      description: "Retrieve user profile information including balance, total orders, and total spent. This endpoint returns detailed user statistics and current balance.",
+      endpoint: "/profile",
+      parameters: { api_key: "string (required) - Your merchant API key" },
+      example_request: { api_key: "YOUR_API_KEY" },
+      example_response_success: {
+        status: "SUCCESS",
+        user: { id: 1, telegram_id: 8821434690, username: "DemoUser", balance: 98.9, status: "active", role: "reseller", total_orders: 9, total_spent: 0.65, created_at: "2026-06-18 13:42:58", updated_at: "2026-06-20 10:30:15" }
+      },
+      example_response_failure: { status: "ERROR", message: "Invalid API key or user not active" },
+      key_rules: ["API key must be valid and active","Returns user balance and statistics","Use this to check available balance before placing orders"]
+    },
+    {
+      id: 2,
+      title: "Get All Categories",
+      method: "GET",
+      description: "Retrieve all available game categories. Each category contains game code, name, description, and image URL. Use the game_code from this endpoint to fetch products.",
+      endpoint: "/categories",
+      parameters: { api_key: "string (required) - Your merchant API key" },
+      example_request: { api_key: "YOUR_API_KEY" },
+      example_response_success: {
+        status: "SUCCESS", total: 5,
+        categories: [
+          { game_code: "mlbb_exclusive", name: "Mobile Legends Bang Bang", description: "Not available for Indonesia users, Indonesian users can use mlbb_global. Not available for SG/MY/PH/RU/VN", image_url: "https://bay2game.com/images/mlbb.png", type: "api_recharge", game_fields: ["userid","serverid"] },
+          { game_code: "freefire_sgmy", name: "Free Fire", description: "Available for SG/MY/PH/KH/EUROPE/BD", image_url: "https://bay2game.com/images/freefire.png", type: "api_recharge", game_fields: ["userid"] },
+          { game_code: "bloodstrike", name: "Blood Strike", description: "Available for all users", image_url: "https://bay2game.com/images/bloodstrike.png", type: "api_recharge", game_fields: ["userid"] },
+          { game_code: "pubg_mobile", name: "PUBG Mobile", description: "Available for all users", image_url: "https://bay2game.com/images/pubg.png", type: "api_recharge", game_fields: ["userid"] },
+          { game_code: "googleplay_gift", name: "Google Play Gift Card", description: "Gift card. userid must be the customer email, voucher code is returned in JSON and sent to that email", image_url: "https://bay2game.com/images/googleplay.png", type: "giftcard", game_fields: ["userid"] }
+        ]
+      },
+      example_response_failure: { status: "ERROR", message: "api_key is required" },
+      key_rules: ["Returns all active game categories","Use game_code for product fetching","Categories include image_url for display","type is api_recharge for game top-up or giftcard for gift card"]
+    },
+    {
+      id: 3,
+      title: "Get Products by Game",
+      method: "GET",
+      description: "Retrieve all available products for a specific game. Each product includes product_code, name, and sell_price. Use product_code from this endpoint to create orders.",
+      endpoint: "/products",
+      parameters: {
+        api_key: "string (required) - Your merchant API key",
+        game_code: "string (required) - Game code from categories endpoint (e.g., mlbb_exclusive, freefire_sgmy)"
+      },
+      example_request: { api_key: "YOUR_API_KEY", game_code: "mlbb_exclusive" },
+      example_response_success: {
+        status: "SUCCESS",
+        game: { game_code: "mlbb_exclusive", name: "Mobile Legends Bang Bang", description: "Mobile Legends Bang Bang top-up and diamonds", image_url: "https://bay2game.com/images/mlbb.png" },
+        products: [
+          { id: 1, product_code: "MLBB_100", name: "100 Diamonds", sell_price: 1.50, status: "active" },
+          { id: 2, product_code: "MLBB_500", name: "500 Diamonds", sell_price: 7.00, status: "active" }
+        ]
+      },
+      example_response_failure: { status: "ERROR", message: "Game not found" },
+      key_rules: ["game_code must be valid from categories","Products are filtered by game","Sell price is in USD","Only active products are returned"]
+    },
+    {
+      id: 4,
+      title: "Create Order (Game Top-up)",
+      method: "GET",
+      description: "Place a new game top-up order. This will deduct the product price from your balance and process the top-up immediately. Supports both GET and POST methods. Reference is now REQUIRED.",
+      endpoint: "/create_order",
+      parameters: {
+        api_key: "string (required) - Your merchant API key",
+        product_code: "string (required) - Product code from products endpoint",
+        game_user_id: "string (required) - Player ID (e.g., 262856740)",
+        reference: "string (required) - Unique reference ID for tracking (must be unique)",
+        game_zone_id: "string (optional) - Zone/Server ID (e.g., 3543)"
+      },
+      example_request: { api_key: "YOUR_API_KEY", product_code: "MLBB_500", game_user_id: "262856740", game_zone_id: "3543", reference: "ORDER-2026-001" },
+      example_response_success: {
+        status: "SUCCESS", message: "Successful Orders", reference: "ORDER-2026-001",
+        product_name: "500 Diamonds", game_name: "Mobile Legends Bang Bang",
+        game_user_id: "262856740", game_zone_id: "3543", amount: 7.00,
+        balance_before: 98.90, balance_after: 91.90,
+        created_at: "2026-06-20 10:35:42", completed_at: "2026-06-20 10:35:42"
+      },
+      example_response_failure: { status: "FAILED", message: "Insufficient balance. Required: 7.00, Available: 5.50", reference: "ORDER-2026-001" },
+      key_rules: ["Balance must be sufficient for the order","Reference is REQUIRED and must be unique","Zone ID is optional based on game","Top-up is processed instantly","Supports GET and POST methods"]
+    },
+    {
+      id: 5,
+      title: "Create Order (Gift Card)",
+      method: "GET",
+      description: "Place a new gift card / voucher order (category type giftcard). This will deduct the product price from your balance. Supports both GET and POST methods. Reference is REQUIRED.",
+      note: "Your voucher code is returned in the JSON response (voucher_code) and is also delivered to the customer email. Both codes are the same. For gift card / voucher products, game_user_id must be the customer email address.",
+      endpoint: "/create_order",
+      parameters: {
+        api_key: "string (required) - Your merchant API key",
+        product_code: "string (required) - Product code from products endpoint",
+        game_user_id: "string (required) - Customer email address (the voucher code is delivered to this email)",
+        reference: "string (required) - Unique reference ID for tracking (must be unique)"
+      },
+      example_request: { api_key: "YOUR_API_KEY", product_code: "GP_5", game_user_id: "customer@gmail.com", reference: "ORDER-2026-002" },
+      example_response_success: {
+        status: "SUCCESS", message: "Successful Orders", reference: "ORDER-2026-002",
+        product_name: "Google Play $5", game_name: "Google Play Gift Card",
+        game_user_id: "customer@gmail.com", game_zone_id: null, amount: 5.00,
+        balance_before: 91.90, balance_after: 86.90,
+        voucher_code: "XXXX-XXXX-XXXX",
+        created_at: "2026-06-20 10:40:10", completed_at: "2026-06-20 10:40:15"
+      },
+      example_response_failure: { status: "FAILED", message: "Insufficient balance. Required: 5.00, Available: 3.00", reference: "ORDER-2026-002" },
+      key_rules: ["Only for products whose category type is giftcard","game_user_id must be a valid customer email","voucher_code is in the JSON response and also sent to the email (same code)","Reference is REQUIRED and must be unique","Supports GET and POST methods"]
+    },
+    {
+      id: 6,
+      title: "Check Order Details",
+      method: "GET",
+      description: "Check the status and details of a specific order using the reference ID. Returns complete order information including product details, amount, and status.",
+      endpoint: "/check_order",
+      parameters: {
+        api_key: "string (required) - Your merchant API key",
+        reference: "string (required) - The unique reference ID used when creating the order"
+      },
+      example_request: { api_key: "YOUR_API_KEY", reference: "ORDER-2026-001" },
+      example_response_success: {
+        status: "SUCCESS",
+        order: { transaction_id: "ORDER-2026-001", product_name: "500 Diamonds", product_code: "MLBB_500", game_name: "Mobile Legends Bang Bang", game_code: "mlbb_exclusive", game_user_id: "262856740", game_zone_id: "3543", amount: 7.00, balance_before: 98.90, balance_after: 91.90, status: "success", created_at: "2026-06-20 10:35:42", completed_at: "2026-06-20 10:35:42" }
+      },
+      example_response_failure: { status: "ERROR", message: "Order not found or you don't have permission to view it" },
+      key_rules: ["Requires both api_key and reference","Returns complete order details","Status values: success, failed","Only returns orders belonging to the API key owner"]
+    },
+    {
+      id: 7,
+      title: "Final Integration",
+      method: "DONE",
+      final: true,
+      description: "You have completed the Bay2Game API integration."
+    }
+  ]
+};
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function highlightJSON(obj){
+  return esc(JSON.stringify(obj, null, 2))
+    .replace(/(&quot;[^&]*?&quot;)(\s*:)/g, '<span class="tok-key">$1</span>$2')
+    .replace(/:\s(&quot;[^&]*?&quot;)/g, ': <span class="tok-str">$1</span>')
+    .replace(/:\s(-?\d+\.?\d*)/g, ': <span class="tok-num">$1</span>')
+    .replace(/:\s(true|false|null)/g, ': <span class="tok-bool">$1</span>');
+}
+
+function curlCode(base, ep, data, method){
+  const url = base + ep;
+
+  if (method === 'GET'){
+    const qs = Object.entries(data)
+                 .map(([k,v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+                 .join('&');
+    return [
+      `curl -X GET "${url}?${qs}" \\`,
+      `  -H "Accept: application/json"`
+    ].join('\n');
+  }
+
+  const body = JSON.stringify(data, null, 2)
+                 .split('\n')
+                 .map((l, i) => i === 0 ? l : '      ' + l)
+                 .join('\n');
+  return [
+    `curl -X POST ${url} \\`,
+    `  -H "Content-Type: application/json" \\`,
+    `  -H "Accept: application/json" \\`,
+    `  -d '${body}'`
+  ].join('\n');
+}
+
+function pythonCode(base, ep, data, method){
+  const url = base + ep;
+  const params = Object.entries(data).map(([k,v]) => `    "${k}": "${v}"`).join(',\n');
+  if (method === 'GET'){
+    return `import requests\n\nres = requests.get(\n    "${url}",\n    params={\n${params.replace(/^ {4}/gm,'        ')}\n    },\n    timeout=20,\n)\n\nprint(res.json())`;
+  }
+  return `import requests\n\nres = requests.post(\n    "${url}",\n    json={\n${params.replace(/^ {4}/gm,'        ')}\n    },\n    timeout=20,\n)\n\nprint(res.json())`;
+}
+
+function phpCode(base, ep, data, method){
+  const url = base + ep;
+  const arr = Object.entries(data).map(([k,v]) => `    '${k}' => '${v}',`).join('\n');
+  const OPEN = '<' + '?php';
+  if (method === 'GET'){
+    return OPEN + `\n$params = [\n${arr}\n];\n\n$url = "${url}?" . http_build_query($params);\n$res = json_decode(file_get_contents($url), true);\n\nprint_r($res);`;
+  }
+  return OPEN + `\n$ch = curl_init("${url}");\ncurl_setopt_array($ch, [\n    CURLOPT_POST           => true,\n    CURLOPT_RETURNTRANSFER => true,\n    CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],\n    CURLOPT_POSTFIELDS     => json_encode([\n${arr.replace(/^ {4}/gm,'        ')}\n    ]),\n]);\n\n$res = json_decode(curl_exec($ch), true);\ncurl_close($ch);\nprint_r($res);`;
+}
+
+function nodeCode(base, ep, data, method){
+  const url = base + ep;
+  const obj = Object.entries(data).map(([k,v]) => `  ${k}: "${v}",`).join('\n');
+  if (method === 'GET'){
+    return `const params = new URLSearchParams({\n${obj}\n});\n\nconst res = await fetch(\`${url}?\${params}\`);\nconsole.log(await res.json());`;
+  }
+  return `const res = await fetch("${url}", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: JSON.stringify({\n${obj.replace(/^ {2}/gm,'    ')}\n  }),\n});\n\nconsole.log(await res.json());`;
+}
+
+function codePanel(id, label, code, active){
+  return `<pre data-code="${id}" class="${active ? '' : 'hidden '}whitespace-pre-wrap break-words p-4 font-mono text-[11.5px] leading-[1.7] text-slate-200 lg:max-h-[460px] lg:overflow-auto"><code>${esc(code)}</code></pre>`;
+}
+
+function paramRows(params){
+  return Object.entries(params).map(([name, desc]) => {
+    const req  = /required/i.test(desc);
+    const type = (desc.match(/^(\w+)/) || ['string'])[0];
+    const text = desc.replace(/^\w+\s*\([^)]*\)\s*-\s*/, '');
+    return `
+      <tr class="border-t border-slate-200">
+        <td class="whitespace-nowrap py-2 pr-4 align-top font-mono text-[11.5px] font-semibold text-navy">${esc(name)}</td>
+        <td class="whitespace-nowrap py-2 pr-4 align-top text-[11px] text-slate-500">${esc(type)}</td>
+        <td class="py-2 pr-4 align-top">
+          <span class="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold ${req ? 'bg-coral-50 text-coral' : 'bg-slate-100 text-slate-500'}">${req ? 'REQUIRED' : 'OPTIONAL'}</span>
+        </td>
+        <td class="py-2 align-top text-[11.5px] leading-relaxed text-slate-600">${esc(text)}</td>
+      </tr>`;
+  }).join('');
+}
+
+/* ---------------- render ---------------- */
+document.getElementById('baseUrlText').textContent = apiData.baseUrl;
+
+function renderNav(activeId){
+  document.getElementById('endpointNav').innerHTML = apiData.points.map((p, i) => `
+    <button onclick="showPoint(${p.id})"
+            class="group flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition ${p.id === activeId ? 'bg-navy-50 ring-1 ring-navy/10' : 'hover:bg-navy-50'}">
+      <span class="rounded px-1.5 py-0.5 font-mono text-[9.5px] font-bold ${p.method === 'GET' ? 'bg-navy text-white' : p.method === 'DONE' ? 'bg-emerald-600 text-white' : 'bg-orange text-white'}">${p.method}</span>
+      <span class="truncate text-[12px] font-medium ${p.id === activeId ? 'text-navy' : 'text-slate-600 group-hover:text-navy'}">${i + 1}. ${p.title}</span>
+    </button>`).join('');
+}
+
+function showPoint(id, skipScroll){
+  const idx = apiData.points.findIndex(x => x.id === id);
+  const p   = apiData.points[idx];
+  if (!p) return;
+
+  if (location.hash !== '#step-' + id) history.replaceState(null, '', '#step-' + id);
+  const prev = apiData.points[idx - 1];
+  const next = apiData.points[idx + 1];
+  const full = apiData.baseUrl + (p.endpoint || '');
+
+  const pager = `
+    <nav class="mt-5 flex flex-wrap items-center justify-between gap-3">
+      ${prev ? `<button onclick="showPoint(${prev.id})" class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 px-3 py-2 text-[12px] font-semibold text-navy transition hover:bg-navy-50">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  Previous</button>` : `<span></span>`}
+      <span class="text-[11px] font-medium text-slate-400">${idx + 1} / ${apiData.points.length}</span>
+      ${next ? `<button onclick="showPoint(${next.id})" class="inline-flex items-center gap-1.5 rounded-md bg-navy px-3 py-2 text-[12px] font-semibold text-white transition hover:bg-navy-700">
+                  Next
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>` : `<span></span>`}
+    </nav>`;
+
+  if (p.final){
+    document.getElementById('detail').innerHTML = `
+      <div class="rounded-xl border border-slate-200">
+
+        <!-- title -->
+        <div class="border-b border-slate-200 p-4 lg:p-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="rounded bg-emerald-600 px-2 py-1 font-mono text-[11px] font-bold text-white">DONE</span>
+            <h2 class="text-base font-extrabold tracking-tight">${idx + 1}. ${p.title}</h2>
+          </div>
+          <p class="mt-2 max-w-2xl text-[12.5px] leading-relaxed text-slate-600">
+            Congratulations — your integration is complete and you are ready to go live in production.
+            Fund your float balance, switch to your production API key and start selling. Orders are fulfilled
+            instantly and every status is pushed back to your callback URL.
+          </p>
+        </div>
+
+        <!-- go-live panel -->
+        <div class="border-b border-slate-200 p-4 lg:p-5">
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Go live</p>
+          <div class="mt-3 grid items-center gap-4 sm:grid-cols-12">
+            <div class="sm:col-span-5">
+              <ul class="grid gap-2">
+                ${['Production API key activated','Float balance funded','Callback URL verified','Start selling to your customers'].map(t => `
+                  <li class="flex items-start gap-2 rounded-md border border-slate-200 px-3 py-2 text-[11.5px] leading-relaxed text-slate-600">
+                    <svg class="mt-0.5 shrink-0 text-emerald-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    ${t}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sm:col-span-7">
+              <img src="https://cdn.camrapidsecure.com/uploads/20260918071431_0d684ad33440b685.png"
+                   alt="Integration complete" class="mx-auto w-full max-w-md rounded-lg" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- support -->
+        <div class="p-4 lg:p-5">
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Support</p>
+          <p class="mt-1 text-[12px] text-slate-600">Any problem with your integration — our team is one message away.</p>
+
+          <div class="mt-3 grid grid-cols-2 gap-2.5">
+            <a href="https://t.me/B2GameSupport" target="_blank" rel="noopener"
+               class="flex items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5 transition hover:border-navy">
+              <img src="https://cdn.camrapidsecure.com/uploads/20260918081123_ba2e186e54399751.png" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy">
+              <span class="truncate text-[12px] font-semibold">Telegram Support</span>
+            </a>
+            <a href="https://t.me/Bay2Game" target="_blank" rel="noopener"
+               class="flex items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5 transition hover:border-navy">
+              <img src="https://cdn.camrapidsecure.com/uploads/20260918081107_e833162194cedfc0.png" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy">
+              <span class="truncate text-[12px] font-semibold">Telegram Channel</span>
+            </a>
+            <a href="mailto:support@bay2game.com"
+               class="flex items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5 transition hover:border-navy">
+              <img src="https://cdn.camrapidsecure.com/uploads/20260918080512_7983a8af8008844c.png" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy">
+              <span class="truncate text-[12px] font-semibold">Email Support</span>
+            </a>
+            <a href="https://bay2game.com/partners/login.php" target="_blank" rel="noopener"
+               class="flex items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5 transition hover:border-navy">
+              <img src="https://cdn.camrapidsecure.com/uploads/20260918080218_b3273a6d0b3c464b.png" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy">
+              <span class="truncate text-[12px] font-semibold">Partner Dashboard</span>
+            </a>
+          </div>
+        </div>
+      </div>` + pager;
+
+    document.getElementById('intro').classList.add('hidden');
+    renderNav(id);
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  document.getElementById('detail').innerHTML = `
+    <div class="rounded-xl border border-slate-200">
+      <!-- title -->
+      <div class="border-b border-slate-200 p-4 lg:p-5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="rounded px-2 py-1 font-mono text-[11px] font-bold ${p.method === 'GET' ? 'bg-navy text-white' : p.method === 'DONE' ? 'bg-emerald-600 text-white' : 'bg-orange text-white'}">${p.method}</span>
+          <h2 class="text-base font-extrabold tracking-tight">${idx + 1}. ${p.title}</h2>
+        </div>
+        <p class="mt-2 max-w-2xl text-[12.5px] leading-relaxed text-slate-600">${esc(p.description)}</p>
+        ${p.note ? `<div class="mt-3 max-w-2xl rounded-lg border border-orange/30 bg-orange-50 px-3 py-2.5 text-[12px] leading-relaxed text-slate-700"><span class="font-bold text-orange-600">Note:</span> ${esc(p.note)}</div>` : ''}
+
+        <div class="mt-4 flex items-stretch overflow-hidden rounded-lg border border-slate-200">
+          <span class="hidden shrink-0 items-center bg-navy-50 px-3 text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:flex">Endpoint</span>
+          <code class="min-w-0 flex-1 break-all bg-white px-3 py-2 font-mono text-[11.5px]">${esc(full)}</code>
+          <button onclick="copyText(this, ${JSON.stringify(full)})"
+                  class="shrink-0 border-l border-slate-200 px-3 text-xs font-semibold text-slate-500 transition hover:bg-navy-50 hover:text-navy">Copy</button>
+        </div>
+      </div>
+
+      <!-- parameters -->
+      <div class="border-b border-slate-200 p-4 lg:p-5">
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Parameters</p>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full min-w-[480px] text-left">
+            <thead>
+              <tr class="text-[10.5px] font-bold uppercase tracking-wide text-slate-400">
+                <th class="pb-2 pr-4">Name</th><th class="pb-2 pr-4">Type</th><th class="pb-2 pr-4">Rule</th><th class="pb-2">Description</th>
+              </tr>
+            </thead>
+            <tbody>${paramRows(p.parameters)}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- code examples -->
+      <div class="border-b border-slate-200 p-4 lg:p-5">
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Code examples</p>
+        <div class="mt-3 overflow-hidden rounded-lg border border-navy-900 bg-navy-900">
+          <div class="flex items-center gap-1 overflow-x-auto border-b border-white/10 px-3 py-2">
+            ${['curl','python','php','node'].map((k,i) => `
+              <button data-codetab="${k}" onclick="switchCode('${k}')"
+                      class="rounded px-2.5 py-1 text-[11px] font-semibold transition ${i===0 ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'}">
+                ${({curl:'cURL',python:'Python',php:'PHP',node:'Node.js'})[k]}
+              </button>`).join('')}
+            <button onclick="copyActiveCode(this)"
+                    class="ml-auto shrink-0 rounded-md border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white">Copy</button>
+          </div>
+          ${codePanel('curl','cURL', curlCode(apiData.baseUrl, p.endpoint, p.example_request, p.method), true)}
+          ${codePanel('python','Python', pythonCode(apiData.baseUrl, p.endpoint, p.example_request, p.method), false)}
+          ${codePanel('php','PHP', phpCode(apiData.baseUrl, p.endpoint, p.example_request, p.method), false)}
+          ${codePanel('node','Node.js', nodeCode(apiData.baseUrl, p.endpoint, p.example_request, p.method), false)}
+        </div>
+      </div>
+
+      <!-- responses -->
+      <div class="border-b border-slate-200 p-4 lg:p-5">
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Example response</p>
+        <div class="mt-3 overflow-hidden rounded-lg border border-navy-900 bg-navy-900">
+          <div class="flex items-center gap-1 border-b border-white/10 px-3 py-2">
+            <button data-restab="ok" onclick="switchRes('ok')"
+                    class="flex items-center gap-1.5 rounded bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Success
+            </button>
+            <button data-restab="err" onclick="switchRes('err')"
+                    class="flex items-center gap-1.5 rounded px-2.5 py-1 text-[11px] font-semibold text-slate-400 transition hover:text-white">
+              <span class="h-1.5 w-1.5 rounded-full bg-coral"></span> Failed
+            </button>
+            <button onclick="copyActiveRes(this)"
+                    class="ml-auto rounded-md border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white">Copy</button>
+          </div>
+          <pre data-res="ok" class="overflow-auto p-4 font-mono text-[11.5px] leading-[1.7] text-slate-200 lg:max-h-[460px]"><code>${highlightJSON(p.example_response_success)}</code></pre>
+          <pre data-res="err" class="hidden overflow-auto p-4 font-mono text-[11.5px] leading-[1.7] text-slate-200 lg:max-h-[460px]"><code>${highlightJSON(p.example_response_failure)}</code></pre>
+        </div>
+      </div>
+
+      <!-- rules -->
+      <div class="p-4 lg:p-5">
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-orange">Key rules</p>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+          ${p.key_rules.map(r => `
+            <li class="flex items-start gap-2 rounded-md border border-slate-200 px-3 py-2 text-[11.5px] leading-relaxed text-slate-600">
+              <svg class="mt-0.5 shrink-0 text-orange" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              ${esc(r)}
+            </li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    `+ pager;
+
+  document.getElementById('intro').classList.toggle('hidden', id !== apiData.points[0].id);
+  renderNav(id);
+  if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------------- interactions ---------------- */
+function switchCode(k){
+  document.querySelectorAll('[data-codetab]').forEach(b => {
+    const on = b.dataset.codetab === k;
+    b.classList.toggle('bg-white/10', on);
+    b.classList.toggle('text-white', on);
+    b.classList.toggle('text-slate-400', !on);
+  });
+  document.querySelectorAll('[data-code]').forEach(p => p.classList.toggle('hidden', p.dataset.code !== k));
+}
+
+function switchRes(k){
+  document.querySelectorAll('[data-restab]').forEach(b => {
+    const on = b.dataset.restab === k;
+    b.classList.toggle('bg-white/10', on);
+    b.classList.toggle('text-white', on);
+    b.classList.toggle('text-slate-400', !on);
+  });
+  document.querySelectorAll('[data-res]').forEach(p => p.classList.toggle('hidden', p.dataset.res !== k));
+}
+
+async function copyText(btn, text){
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = 'Copied';
+  btn.classList.add('text-emerald-400');
+  setTimeout(() => { btn.textContent = old; btn.classList.remove('text-emerald-400'); }, 1600);
+}
+
+function copyActiveCode(btn){
+  const el = [...document.querySelectorAll('[data-code]')].find(p => !p.classList.contains('hidden'));
+  if (el) copyText(btn, el.innerText);
+}
+function copyActiveRes(btn){
+  const el = [...document.querySelectorAll('[data-res]')].find(p => !p.classList.contains('hidden'));
+  if (el) copyText(btn, el.innerText);
+}
+
+
+function bootFromHash(){
+  const m = (location.hash || '').match(/^#step-(\d+)$/);
+  const id = m ? parseInt(m[1], 10) : 1;
+  showPoint(apiData.points.some(p => p.id === id) ? id : 1, true);
+}
+bootFromHash();
+
+window.addEventListener('hashchange', () => {
+  const m = (location.hash || '').match(/^#step-(\d+)$/);
+  if (!m) return;
+  const id = parseInt(m[1], 10);
+  if (apiData.points.some(p => p.id === id)) showPoint(id, true);
+});
+</script>
+</body>
+</html>

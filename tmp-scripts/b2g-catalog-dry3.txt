@@ -1,0 +1,269 @@
+
+=== 8 Ball Pool -> 8_ball_pool: 12/13 matched, 0 loss-skipped ===
+  ✓ [name] Golden Spin ($0.84) <- 8_BALL_POOL_Golden_Spin $0.72 profit $0.12
+  ✓ [name] 5 Scratchers ($1.28) <- 8_BALL_POOL_5_Scratchers $1.10 profit $0.18
+  ✓ [name] 20 000 Coins ($1.70) <- 8_BALL_POOL_20_000_Coins $1.46 profit $0.24
+  ✓ [name] 20 Cash ($1.70) <- 8_BALL_POOL_20_Cash $1.46 profit $0.24
+  ✓ [name] 15 Scratchers ($4.12) <- 8_BALL_POOL_15_Scratchers $3.54 profit $0.58
+  ✓ [name] Pool Coda Bundle ($4.12) <- 8_BALL_POOL_Pool_Coda_Bundle $3.54 profit $0.58
+  ✓ [name] 50 Cash ($4.25) <- 8_BALL_POOL_50_Cash $3.65 profit $0.60
+  ✓ [name] 52 000 Coins ($4.25) <- 8_BALL_POOL_52_000_Coins $3.65 profit $0.60
+  ✓ [name] 110 Cash ($8.49) <- 8_BALL_POOL_110_Cash $3.95 profit $4.54
+  ✓ [name] 112 000 Coins ($8.49) <- 8_BALL_POOL_112_000_Coins $3.95 profit $4.54
+  ✓ [name] 256 000 Coins ($16.97) <- 8_BALL_POOL_256_000_Coins $7.89 profit $9.08
+  ✓ [name] 3  Golden Shots ($1.70) <- 8_BALL_POOL_3__Golden_Shots $1.46 profit $0.24
+  — unmatched (1): 250 Cash
+
+=== Blood Strike -> bloodstrike: 22/23 matched, 0 loss-skipped ===
+  ✓ [amount] 51 BC ($0.45) <- BLOODSTRIKE_51 $0.40 profit $0.05
+  ✓ [amount] 105 BC ($0.86) <- BLOODSTRIKE_105 $0.80 profit $0.06
+  ✓ [amount] 320 BC ($2.48) <- BLOODSTRIKE_320 $2.42 profit $0.06
+  ✓ [amount] 540 BC ($4.12) <- BLOODSTRIKE_540 $4.04 profit $0.08
+  ✓ [amount] 1100 BC ($8.23) <- BLOODSTRIKE_1100 $8.09 profit $0.14
+  ✓ [amount] 2260 BC ($16.34) <- BLOODSTRIKE_2260 $16.18 profit $0.16
+  ✓ [amount] 5800 BC ($40.72) <- BLOODSTRIKE_5800 $40.54 profit $0.18
+  ✓ [name] 0.99 DEAL ($0.88) <- BLOODSTRIKE_099deal $0.80 profit $0.08
+  ✓ [name] 0.49 DEAL ($0.45) <- BLOODSTRIKE_049deal $0.41 profit $0.04
+  ✓ [name] 1.99 DEAL ($1.77) <- BLOODSTRIKE_199deal $1.62 profit $0.15
+  ✓ [name] 2.99 DEAL ($2.67) <- BLOODSTRIKE_299deal $2.43 profit $0.24
+  ✓ [name] 4.99 DEAL ($4.46) <- BLOODSTRIKE_499deal $4.05 profit $0.41
+  ✓ [name] 6.99 DEAL ($6.19) <- BLOODSTRIKE_699deal $5.62 profit $0.57
+  ✓ [name] 5.99 DEAL ($5.29) <- BLOODSTRIKE_599deal $4.80 profit $0.49
+  ✓ [name] 7.99 DEAL ($7.09) <- BLOODSTRIKE_799deal $6.31 profit $0.78
+  ✓ [name] 8.99 DEAL ($8.05) <- BLOODSTRIKE_899deal $7.31 profit $0.74
+  ✓ [name] 9.99 DEAL ($8.95) <- BLOODSTRIKE_999deal $8.13 profit $0.82
+  ✓ [name] Level Up Pass ($1.77) <- BLSTRIKE-LEVEL $1.75 profit $0.02
+  ✓ [name] Strike Pass Elite ($3.48) <- BLSTRIKE-PASS-ELITE $3.40 profit $0.08
+  ✓ [name] Strike Pass Premium ($7.85) <- BLOODSTRIKE_Strike_Pass_Premium $7.31 profit $0.54
+  ✓ [name] 3.99 DEAL ($3.57) <- BLOODSTRIKE_399deal $3.24 profit $0.33
+  ✓ [name] Ultra Skin Lucky Chest ($0.45) <- BLOODSTRIKE_Ultra_Skin_Lucky_Chest $0.41 profit $0.04
+  — unmatched (1): Season Pass
+
+=== Delta Force -> deltaforce: 13/15 matched, 0 loss-skipped ===
+  ✓ [amount] 18 Delta Coins ($0.26) <- DELTAFORCE_18 $0.22 profit $0.04
+  ✓ [amount] 320 Delta Coins ($4.47) <- DELTAFORCE_320 $3.85 profit $0.62
+  ✓ [amount] 460 Delta Coins ($6.50) <- DELTAFORCE_460 $5.58 profit $0.92
+  ✓ [amount] 750 Delta Coins ($8.92) <- DELTAFORCE_750 $7.69 profit $1.23
+  ✓ [amount] 1480 Delta Coins ($17.84) <- DELTAFORCE_1480 $15.39 profit $2.45
+  ✓ [amount] 1980 Delta Coins ($22.30) <- DELTAFORCE_1980 $19.24 profit $3.06
+  ✓ [amount] 3950 Delta Coins ($44.60) <- DELTAFORCE_3950 $38.48 profit $6.12
+  ✓ [amount] 8100 Delta Coins ($89.19) <- DELTAFORCE_8100 $76.95 profit $12.24
+  ✓ [amount] 16200 Delta Coins ($180.50) <- DELTAFORCE_16200 $153.90 profit $26.60
+  ✓ [name] Season Pass Operations Special ($4.89) <- DELTAFORCE_Season_Pass_Operations_Special $4.17 profit $0.72
+  ✓ [name] Season Pass Warfare Special ($4.89) <- DELTAFORCE_Season_Pass_Warfare_Special $4.17 profit $0.72
+  ✓ [name] Season Pass Delta Force Deluxe ($6.77) <- DELTAFORCE_Season_Pass_Delta_Force_Deluxe $5.77 profit $1.00
+  ✓ [amount] 24300 Delta Coins ($270.74) <- DELTAFORCE_24300 $230.85 profit $39.89
+  — unmatched (2): 30 Delta Coins, 60 Delta Coins
+
+=== Free Fire (KH) -> freefire_kh | freefire_sgmy: 9/18 matched, 2 loss-skipped ===
+  ✓ [name] 100 Diamonds ($1.00) <- FFKH_100DM $0.87 profit $0.13
+  ✓ [amount] 520 Diamonds ($4.64) <- FREEFIRE_SGMY_520 $4.54 profit $0.10
+  ✓ [amount] 1060 Diamonds ($8.97) <- FREEFIRE_SGMY_1060 $8.89 profit $0.08
+  ✓ [amount] 2180 Diamonds ($18.45) <- FREEFIRE_SGMY_2180 $17.95 profit $0.50
+  ✓ [amount] 5600 Diamonds ($44.89) <- FREEFIRE_SGMY_5600 $44.63 profit $0.26
+  ✓ [amount] 11500 Diamonds ($94.77) <- FREEFIRE_SGMY_11500 $91.94 profit $2.83
+  ✓ [name] Weekly x2 ($3.18) <- UNGS_WEEKLYX2 $3.08 profit $0.10
+  ✓ [amount] Weekly x4 ($6.36) <- FREEFIRE_SGMY_Less_is_More_4 $4.46 profit $1.90
+  ✓ [amount] 310 Diamonds ($2.84) <- FREEFIRE_SGMY_310 $2.72 profit $0.12
+  ⚠ loss-skipped (2, stay on Fazer): 25 Diamonds ($0.60), Weekly Lite x4 ($4.46)
+  — unmatched (7): Weekly Lite Membership, Weekly Lite x2, Weekly Lite x5, Weekly Membership, Weekly x3, Weekly x5, Weekly Lite x3
+
+=== Free Fire: Indonesia -> freefire_id: 15/22 matched, 2 loss-skipped ===
+  ✓ [name] 5 Diamonds ($0.06) <- FFID-5 $0.04 profit $0.02
+  ✓ [name] 12 Diamonds ($0.12) <- FFID-12 $0.10 profit $0.02
+  ✓ [amount] Level Up Pass - Level 6 ($0.31) <- FREEFIRE_ID_Level_Up_Package___Level_6 $0.30 profit $0.01
+  ✓ [name] 50 Diamonds ($0.43) <- FFID-50 $0.37 profit $0.06
+  ✓ [name] 140 Diamonds ($1.12) <- FFID-140 $1.02 profit $0.10
+  ✓ [name] BP card ($2.61) <- FFID-BP-CARD $2.32 profit $0.29
+  ✓ [name] 355 Diamonds ($2.68) <- FFID-355 $2.55 profit $0.13
+  ✓ [name] 720 Diamonds ($5.37) <- FFID-720 $5.10 profit $0.27
+  ✓ [name] 1450 Diamonds ($10.74) <- FFID-1450 $10.23 profit $0.51
+  ✓ [name] 2180 Diamonds ($16.11) <- FFID-2180 $15.35 profit $0.76
+  ✓ [name] 3640 Diamonds ($26.85) <- FFID-3640 $25.58 profit $1.27
+  ✓ [name] 7290 Diamonds ($53.80) <- FFID-7290 $51.19 profit $2.61
+  ✓ [name] 36500 Diamonds ($295.42) <- FFID-36500 $255.93 profit $39.49
+  ✓ [amount] 73100 Diamonds ($590.83) <- FFID-73100 $511.86 profit $78.97
+  ✓ [name] 70 Diamonds ($0.54) <- FFID-70 $0.51 profit $0.03
+  ⚠ loss-skipped (2, stay on Fazer): Weekly Membership ($1.65), Monthly Membership ($4.95)
+  — unmatched (5): Level Up Pass - Level 20, Level Up Pass - Level 15, Level Up Pass - Level 25, Level Up Pass - Level 30, Level Up Pass - Level 10
+
+=== Free Fire: Philippines -> freefire_sgmy: 1/8 matched, 1 loss-skipped ===
+  ✓ [amount] 100 Diamonds ($1.09) <- FREEFIRE_SGMY_100 $0.88 profit $0.21
+  ⚠ loss-skipped (1, stay on Fazer): 20 Diamonds ($0.60)
+  — unmatched (6): 40 Diamonds, 205 Diamonds, 420 Diamonds, 650 Diamonds, 1100 Diamonds, 2250 Diamonds
+
+=== Free Fire: Vietnam -> freefire_vn: 10/10 matched, 0 loss-skipped ===
+  ✓ [amount] 25 Diamonds ($0.22) <- FREEFIRE_VN_25 $0.19 profit $0.03
+  ✓ [amount] 51 Diamonds ($0.45) <- FREEFIRE_VN_51 $0.38 profit $0.07
+  ✓ [name] Weekly Lite ($0.54) <- FREEFIRE_VN_Weekly_Lite $0.45 profit $0.09
+  ✓ [amount] 113 Diamonds ($0.85) <- FREEFIRE_VN_113 $0.75 profit $0.10
+  ✓ [amount] 283 Diamonds ($2.13) <- FREEFIRE_VN_283 $1.89 profit $0.24
+  ✓ [name] Weekly Membership ($2.23) <- FREEFIRE_VN_Weekly_Membership $1.89 profit $0.34
+  ✓ [amount] 566 Diamonds ($4.26) <- FREEFIRE_VN_566 $3.79 profit $0.47
+  ✓ [amount] 1132 Diamonds ($8.51) <- FREEFIRE_VN_1132 $7.58 profit $0.93
+  ✓ [name] Monthly Membership ($9.78) <- FREEFIRE_VN_Monthly_Membership $8.33 profit $1.45
+  ✓ [amount] 2830 Diamonds ($21.29) <- FREEFIRE_VN_2830 $18.94 profit $2.35
+
+=== Growtopia -> growtopia: 10/11 matched, 1 loss-skipped ===
+  ✓ [name] 1 - Year Subscription Token ($43.32) <- GTOPIA-LEVEL-1 $8.08 profit $35.24
+  ✓ [name] Bandages Value Pack ($2.69) <- GROWTOPIA_Bandages_Value_Pack $1.98 profit $0.71
+  ✓ [name] Dungeon Pass ($4.50) <- GROWTOPIA_Dungeon_Pass $3.54 profit $0.96
+  ✓ [name] Gem Abundance ($43.32) <- GTOPIA-8 $21.70 profit $21.62
+  ✓ [name] Gem Bounty ($27.35) <- GTOPIA-6 $8.08 profit $19.27
+  ✓ [name] Gem Fountain ($4.55) <- GTOPIA-3 $2.57 profit $1.98
+  ✓ [name] Road to Glory ($22.42) <- GROWTOPIA_Road_to_Glory $10.09 profit $12.33
+  ✓ [name] Royal Grow Pass ($8.72) <- GTOPIA-NONUM $4.04 profit $4.68
+  ✓ [name] Scrolls Value Pack ($2.69) <- GROWTOPIA_Scrolls_Value_Pack $1.98 profit $0.71
+  ✓ [name] It's Rainin' Gems ($9.27) <- GTOPIA-5 $4.33 profit $4.94
+  ⚠ loss-skipped (1, stay on Fazer): Chest O' Gems ($2.57)
+
+=== Honor of Kings -> hok: 16/16 matched, 0 loss-skipped ===
+  ✓ [name] Honor Point Value Pack ($0.36) <- HOK_Honor_Point_Value_Pack $0.25 profit $0.11
+  ✓ [name] Standard Purchase Rebate Pack ($0.36) <- HOK_Standard_Purchase_Rebate_Pack $0.25 profit $0.11
+  ✓ [amount] 80 Tokens ($0.97) <- HOK_80 $0.84 profit $0.13
+  ✓ [name] Weekly Card ($1.06) <- HOK_Weekly_Card $0.91 profit $0.15
+  ✓ [name] Premium Purchase Rebate Pack ($1.31) <- HOK_Premium_Purchase_Rebate_Pack $1.03 profit $0.28
+  ✓ [amount] 240 Tokens ($2.89) <- HOK_240 $2.54 profit $0.35
+  ✓ [name] Weekly Card Plus ($3.20) <- HOK_Weekly_Card_Plus $2.68 profit $0.52
+  ✓ [amount] 400 Tokens ($4.82) <- HOK_400 $4.22 profit $0.60
+  ✓ [amount] 560 Tokens ($6.75) <- HOK_560 $5.92 profit $0.83
+  ✓ [amount] 830 Tokens ($9.64) <- HOK_830 $8.46 profit $1.18
+  ✓ [amount] 1245 Tokens ($14.46) <- HOK_1245 $12.70 profit $1.76
+  ✓ [amount] 2508 Tokens ($28.92) <- HOK_2508 $25.39 profit $3.53
+  ✓ [amount] 4180 Tokens ($48.21) <- HOK_4180 $42.33 profit $5.88
+  ✓ [amount] 8360 Tokens ($96.42) <- HOK_8360 $84.66 profit $11.76
+  ✓ [amount] 16 Tokens ($0.20) <- HOK_16 $0.17 profit $0.03
+  ✓ [name] Double Token Lucky Bag ($0.36) <- HOK_Double_Token_Lucky_Bag $0.25 profit $0.11
+
+=== League of Legends (KH) -> league_of_legends_kh: 6/6 matched, 0 loss-skipped ===
+  ✓ [amount] 575 RP ($5.34) <- LEAGUE_OF_LEGENDS_KH_575 $4.63 profit $0.71
+  ✓ [amount] 1380 RP ($11.75) <- LEAGUE_OF_LEGENDS_KH_1380 $10.21 profit $1.54
+  ✓ [amount] 4500 RP ($37.40) <- LEAGUE_OF_LEGENDS_KH_4500 $32.51 profit $4.89
+  ✓ [amount] 13500 RP ($106.86) <- LEAGUE_OF_LEGENDS_KH_13500 $92.91 profit $13.95
+  ✓ [amount] 2800 RP ($23.51) <- LEAGUE_OF_LEGENDS_KH_2800 $20.43 profit $3.08
+  ✓ [amount] 6500 RP ($53.43) <- LEAGUE_OF_LEGENDS_KH_6500 $46.45 profit $6.98
+
+=== Magic Chess Go Go (KH) -> magic_chess_gogo: 16/30 matched, 0 loss-skipped ===
+  ✓ [amount] 257 Diamonds ($3.67) <- MAGIC_CHESS_GOGO_257 $3.26 profit $0.41
+  ✓ [name] Weekly Card ($1.90) <- MAGIC_CHESS_GOGO_Weekly_Card $1.74 profit $0.16
+  ✓ [amount] 275 Diamonds ($3.95) <- MAGIC_CHESS_GOGO_275 $3.49 profit $0.46
+  ✓ [amount] 86 Diamonds ($1.29) <- MAGIC_CHESS_GOGO_86 $1.09 profit $0.20
+  ✓ [amount] 172 Diamonds ($2.50) <- MAGIC_CHESS_GOGO_172 $2.19 profit $0.31
+  ✓ [amount] 516 Diamonds ($7.86) <- MAGIC_CHESS_GOGO_516 $6.54 profit $1.32
+  ✓ [amount] 344 Diamonds ($4.89) <- MAGIC_CHESS_GOGO_344 $4.36 profit $0.53
+  ✓ [amount] 565 Diamonds ($7.90) <- MAGIC_CHESS_GOGO_565 $6.97 profit $0.93
+  ✓ [amount] 706 Diamonds ($9.67) <- MAGIC_CHESS_GOGO_706 $8.71 profit $0.96
+  ✓ [amount] 1060 Diamonds ($15.36) <- MAGIC_CHESS_GOGO_1060 $13.26 profit $2.10
+  ✓ [amount] 1346 Diamonds ($18.89) <- MAGIC_CHESS_GOGO_1346 $16.34 profit $2.55
+  ✓ [amount] 1825 Diamonds ($24.70) <- MAGIC_CHESS_GOGO_1825 $21.80 profit $2.90
+  ✓ [amount] 3688 Diamonds ($49.91) <- MAGIC_CHESS_GOGO_3688 $43.59 profit $6.32
+  ✓ [amount] 9288 Diamonds ($121.03) <- MAGIC_CHESS_GOGO_9288 $109.00 profit $12.03
+  ✓ [amount] 2195 Diamonds ($30.52) <- MAGIC_CHESS_GOGO_2195 $26.15 profit $4.37
+  ✓ [amount] 5532 Diamonds ($72.61) <- MAGIC_CHESS_GOGO_5532 $65.40 profit $7.21
+  — unmatched (14): First Recharge 100 (50+50), 11 Diamonds, 12 Diamonds, 22 Diamonds, 28 Diamonds, 44 Diamonds, 59 Diamonds, First Recharge 300 (150+150), 568 Diamonds, First Recharge 500 (250+250), 875 Diamonds, First Recharge 1000 (500+500), 5 Diamonds, 408 Diamonds
+
+=== Mobile Legends (KH) -> mobilelegends_kh | mlbb: 3/43 matched, 23 loss-skipped ===
+  ✓ [amount] 55 Diamond ($0.85) <- MLBB_55 $0.80 profit $0.05
+  ✓ [amount] 165 Diamond ($2.46) <- MLBB_165 $2.40 profit $0.06
+  ✓ [amount] 514 Diamond ($8.19) <- MLBBGLOBAL-514 $7.87 profit $0.32
+  ⚠ loss-skipped (23, stay on Fazer): 86 Diamond ($1.33), 172 Diamond ($2.67), Weekly elite bundle ($1.00), Monthly epic bundle ($4.95), 257 Diamond ($4.00), 706 Diamond ($11.17), 963 Diamond ($14.68), 1584 Diamond ($22.20), 600 Diamond ($9.19), 1220 Diamond ($18.60), 1412 Diamond ($20.98), 2195 Diamond ($31.30), 2901 Diamond ($41.80), 4394 Diamond ($59.53), 5532 Diamond ($78.88), 6238 Diamond ($89.37), 7727 Diamond ($110.19), 9288 Diamond ($130.99), 11483 Diamond ($154.32), 878 Diamond ($13.28), 429 Diamond ($6.57), 343 Diamond ($4.91), 3688 Diamond ($52.63)
+  — unmatched (17): Weekly Pass X2, Weekly Pass X3, Weekly Pass X4, Weekly Pass X5, 500+500 Diamond, 636 Diamond, 361 Diamond, 312 Diamond, Weekly Pass X1, 1755 Diamond, 2538 Diamond, Twilight Pass, 50+50 Diamond, 150+150 Diamond, 250+250 Diamond, 1135 Diamond, 1049 Diamond
+
+=== Mobile Legends: Indonesia -> mlbb_global: 3/23 matched, 0 loss-skipped ===
+  ✓ [amount] 5 Diamonds ($0.10) <- MLBB_GLOBAL_5 $0.09 profit $0.01
+  ✓ [name] Weekly Elite Pack ($1.02) <- MLBB_GLOBAL_Weekly_Elite_Pack $0.90 profit $0.12
+  ✓ [name] Monthly Elite Pack ($5.05) <- MLBB_GLOBAL_Monthly_Elite_Pack $4.51 profit $0.54
+  — unmatched (20): 11 + 1 Diamonds, 17 + 2 Diamonds, 25 + 3 Diamonds, 53 + 6 Diamonds, 50 + 50 Diamonds (First Top-Up Bonus), 77 + 8 Diamonds, Weekly Pass, 154 + 16 Diamonds, 150 + 150 Diamonds (First Top-Up Bonus), 217 + 23 Diamonds, 250 + 250 Diamonds (First Top-Up Bonus), 367 + 41 Diamonds, 503 + 65 Diamonds, Twilight Pass, 500 + 500 Diamonds (First Top-Up Bonus), 774 + 101 Diamonds, 1708 + 302 Diamonds, 4003 + 827 Diamonds, 40 + 4 Diamonds, 256 + 40 Diamonds
+
+=== Mobile Legends: Philippines -> mlbb_ph: 1/17 matched, 0 loss-skipped ===
+  ✓ [name] Weekly Diamond Pass ($1.93) <- MLBB_PH_Weekly_Diamond_Pass $1.71 profit $0.22
+  — unmatched (16): 10 + 1 Diamonds, 20 + 2 Diamonds, 51 + 5 Diamonds, 50 + 5 Diamonds (First Top-Up Bonus), 102 + 10 Diamonds, 153 + 15 Diamonds, 203 + 20 Diamonds, 150 + 15 Diamonds (First Top-Up Bonus), 303 + 33 Diamonds, 250 + 25 Diamonds (First Top-Up Bonus), Twilight Pass, 504 + 66 Diamonds, 500 + 65 Diamonds (First Top-Up Bonus), 2015 + 383 Diamonds, 5035 + 1007 Diamonds, 1007 + 156 Diamonds
+
+=== PUBG Mobile -> pubgm: 6/6 matched, 0 loss-skipped ===
+  ✓ [amount] 60 UC ($0.99) <- PUBGM_60 $0.88 profit $0.11
+  ✓ [amount] 325 UC ($4.99) <- PUBGM_325 $4.50 profit $0.49
+  ✓ [amount] 660 UC ($9.99) <- PUBGM_660 $9.00 profit $0.99
+  ✓ [amount] 1800 UC ($24.99) <- PUBGM_1800 $22.50 profit $2.49
+  ✓ [amount] 3850 UC ($49.99) <- PUBGM_3850 $45.01 profit $4.98
+  ✓ [amount] 8100 UC ($99.99) <- PUBGM_8100 $90.02 profit $9.97
+
+=== PUBG Mobile (Auto) -> pubgm: 27/27 matched, 0 loss-skipped ===
+  ✓ [name] Upgradable Firearm Materials Pack ($3.03) <- PUBGM_Upgradable_Firearm_Materials_Pack $2.54 profit $0.49
+  ✓ [name] Weekly Mythic Emblem Value Pack ($3.04) <- PUBGM_Weekly_Mythic_Emblem_Value_Pack $2.50 profit $0.54
+  ✓ [name] Mythic Emblem Pack ($5.05) <- PUBGM_Mythic_Emblem_Pack $4.25 profit $0.80
+  ✓ [name] Prime (1 Month) ($1.01) <- PUBGM_Prime_1_Month $0.85 profit $0.16
+  ✓ [name] Weekly Deal Pack 1 ($1.01) <- PUBGM_Weekly_Deal_Pack_1 $0.83 profit $0.18
+  ✓ [name] Elite Pass LV1-50 ($6.10) <- PUBGM_Elite_Pass_LV1_50 $5.01 profit $1.09
+  ✓ [name] Prime Plus (1 Month) ($10.12) <- PUBGM_Prime_Plus_1_Month $8.49 profit $1.63
+  ✓ [name] Elite Pass LV1-100 ($12.30) <- PUBGM_Elite_Pass_LV1_100 $10.01 profit $2.29
+  ✓ [name] Elite Pass Plus LV1-100 ($29.85) <- PUBGM_Elite_Pass_Plus_LV1_100 $25.04 profit $4.81
+  ✓ [name] Weekly Deal Pack 2 ($3.04) <- PUBGM_Weekly_Deal_Pack_2 $2.50 profit $0.54
+  ✓ [name] Prime (6 Months) ($6.07) <- PUBGM_Prime_6_Months $5.08 profit $0.99
+  ✓ [name] Prime Plus (6 Months) ($59.80) <- PUBGM_Prime_Plus_6_Months $50.91 profit $8.89
+  ✓ [name] Prime (12 Months) ($12.14) <- PUBGM_Prime_12_Months $10.19 profit $1.95
+  ✓ [name] Prime Plus (12 Months) ($120.75) <- PUBGM_Prime_Plus_12_Months $101.82 profit $18.93
+  ✓ [name] 60 WOW Coins ($1.02) <- PUBGM_60_WOW_Coins $0.88 profit $0.14
+  ✓ [amount] 60 UC ($1.03) <- PUBGM_60 $0.88 profit $0.15
+  ✓ [amount] 325 UC ($5.17) <- PUBGM_325 $4.50 profit $0.67
+  ✓ [name] 325 WOW Coins ($5.29) <- PUBGM_325_WOW_Coins $4.57 profit $0.72
+  ✓ [amount] 660 UC ($10.34) <- PUBGM_660 $9.00 profit $1.34
+  ✓ [name] 660 WOW Coins ($10.57) <- PUBGM_660_WOW_Coins $9.13 profit $1.44
+  ✓ [amount] 1800 UC ($25.83) <- PUBGM_1800 $22.50 profit $3.33
+  ✓ [name] 1800 WOW Coins ($26.43) <- PUBGM_1800_WOW_Coins $22.83 profit $3.60
+  ✓ [amount] 3850 UC ($51.67) <- PUBGM_3850 $45.01 profit $6.66
+  ✓ [name] 3850 WOW Coins ($52.87) <- PUBGM_3850_WOW_Coins $45.68 profit $7.19
+  ✓ [amount] 8100 UC ($103.13) <- PUBGM_8100 $90.02 profit $13.11
+  ✓ [name] 8100 WOW Coins ($105.73) <- PUBGM_8100_WOW_Coins $91.36 profit $14.37
+  ✓ [name] First Purchase Pack ($1.01) <- PUBGM_First_Purchase_Pack $0.85 profit $0.16
+
+=== Sausage Man -> sausage_man: 8/8 matched, 0 loss-skipped ===
+  ✓ [amount] 61 Candies ($0.42) <- SAUSAGE_MAN_61 $0.37 profit $0.05
+  ✓ [amount] 186 Candies ($1.27) <- SAUSAGE_MAN_186 $1.11 profit $0.16
+  ✓ [amount] 318 Candies ($2.12) <- SAUSAGE_MAN_318 $1.84 profit $0.28
+  ✓ [amount] 686 Candies ($4.23) <- SAUSAGE_MAN_686 $3.68 profit $0.55
+  ✓ [amount] 1378 Candies ($8.05) <- SAUSAGE_MAN_1378 $6.99 profit $1.06
+  ✓ [amount] 2118 Candies ($12.28) <- SAUSAGE_MAN_2118 $10.67 profit $1.61
+  ✓ [amount] 3548 Candies ($21.17) <- SAUSAGE_MAN_3548 $18.39 profit $2.78
+  ✓ [amount] 7108 Candies ($42.36) <- SAUSAGE_MAN_7108 $36.78 profit $5.58
+
+=== Stumble Guys -> Stumble_Guys: 2/6 matched, 2 loss-skipped ===
+  ✓ [name] 800 Gems ($1.75) <- STUMBLE-GUYS-800-GEM $1.24 profit $0.51
+  ✓ [name] 1300 Tokens ($23.79) <- STUMBLE-GUYS-1300-TOKEN $22.30 profit $1.49
+  ⚠ loss-skipped (2, stay on Fazer): 250 Gems ($0.90), 120 Tokens ($2.86)
+  — unmatched (2): 1600 Gems + 75 Tokens, 5000 Gems + 275 Tokens
+
+=== Valorant (KH) -> valorant_kh: 6/6 matched, 0 loss-skipped ===
+  ✓ [amount] 475 VP ($4.95) <- VALORANT_KH_475 $4.64 profit $0.31
+  ✓ [amount] 1000 VP ($9.85) <- VALORANT_KH_1000 $9.30 profit $0.55
+  ✓ [amount] 2050 VP ($19.30) <- VALORANT_KH_2050 $18.61 profit $0.69
+  ✓ [amount] 3650 VP ($33.96) <- VALORANT_KH_3650 $32.58 profit $1.38
+  ✓ [amount] 5350 VP ($48.95) <- VALORANT_KH_5350 $46.54 profit $2.41
+  ✓ [amount] 11000 VP ($96.60) <- VALORANT_KH_11000 $93.10 profit $3.50
+
+=== Wild Rift (KH) -> wild_rift_kh: 6/6 matched, 0 loss-skipped ===
+  ✓ [amount] 425 Wild Cores ($5.34) <- WILD_RIFT_KH_425 $4.63 profit $0.71
+  ✓ [amount] 1000 Wild Cores ($11.75) <- WILD_RIFT_KH_1000 $10.21 profit $1.54
+  ✓ [amount] 1850 Wild Cores ($21.37) <- WILD_RIFT_KH_1850 $18.58 profit $2.79
+  ✓ [amount] 3275 Wild Cores ($37.40) <- WILD_RIFT_KH_3275 $32.51 profit $4.89
+  ✓ [amount] 10000 Wild Cores ($106.86) <- WILD_RIFT_KH_10000 $92.91 profit $13.95
+  ✓ [amount] 4800 Wild Cores ($53.43) <- WILD_RIFT_KH_4800 $46.45 profit $6.98
+
+=== Zepeto -> zepeto: 13/24 matched, 9 loss-skipped ===
+  ✓ [name] 4680 Coins ($0.84) <- ZEPETO-4680C-A91-AUTO $0.59 profit $0.25
+  ✓ [name] 29 ZEMS ($2.16) <- ZEPETO_29_ZEMS $2.10 profit $0.06
+  ✓ [name] 9700 Coins ($1.63) <- ZEPETO-9700C-A91-AUTO $1.17 profit $0.46
+  ✓ [name] 21000 Coins ($4.29) <- ZEPETO_21000_Coins $4.22 profit $0.07
+  ✓ [name] 60 ZEMS ($4.29) <- ZEPETO_60_ZEMS $4.22 profit $0.07
+  ✓ [name] Premium (1M) ($4.55) <- ZEPETO-PREMIUM-1M-A22-AUTO $3.21 profit $1.34
+  ✓ [name] 25200 Coins ($4.08) <- ZEPETO-25200C-A91-AUTO $3.79 profit $0.29
+  ✓ [name] 38900 Coins ($7.65) <- ZEPETO_38900_Coins $7.50 profit $0.15
+  ✓ [name] 125 ZEMS ($8.61) <- ZEPETO_125_ZEMS $8.45 profit $0.16
+  ✓ [name] 40700 Coins ($6.58) <- ZEPETO-40700C-A91-AUTO $6.11 profit $0.47
+  ✓ [name] 196 ZEMS ($12.91) <- ZEPETO_196_ZEMS $12.66 profit $0.25
+  ✓ [name] 110000 Coins ($17.28) <- ZEPETO-110000C-A91-AUTO $16.94 profit $0.34
+  ✓ [name] 234000 Coins ($43.07) <- ZEPETO_234000_Coins $42.23 profit $0.84
+  ⚠ loss-skipped (9, stay on Fazer): 7 ZEMS ($0.40), 28 ZEMS ($1.17), 58 ZEMS ($2.88), 62800 Coins ($12.68), 323 ZEMS ($13.27), 300000 Coins ($48.61), 1000 ZEMS ($39.64), 14 ZEMS ($0.77), 128 ZEMS ($6.00)
+  — unmatched (2): 10200 Coins, 770 ZEMS
+
+DRY RUN: 205 products matched, 40 loss-skipped, 93 unmatched, 21 games switched.
+Re-run with --apply to write.

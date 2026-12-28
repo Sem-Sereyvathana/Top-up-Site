@@ -9,6 +9,8 @@ import {
   isFazerConfigured, KEY_PREFIX, partsFor, fieldsFor, placeTopup, buyGiftcard, buyTelegram, getOrder,
   classifyError, type FzOrder, type FzPart,
 } from "./fazercards";
+import { dispatchToBay2Game } from "./b2gFulfillment";
+import { isBay2GameSupplier } from "./b2gFulfillment";
 
 // Called once an order's payment is confirmed (real KHPay webhook or the
 // local dev simulator).
@@ -107,7 +109,7 @@ export async function finalizeOrderAfterPayment(
   }
 
   // Simulation mode never spends real supplier balance. Deliberately not
-  // gated on isRobuxGame any more: whether FazerCards can deliver a package
+  // gated on isRobuxGame any more: whether a supplier can deliver a package
   // is decided by the offer link, and Robux Send / Quick Log-In simply have
   // no offer, so viaSupplier is false for them anyway.
   const viaSupplier =
@@ -119,7 +121,14 @@ export async function finalizeOrderAfterPayment(
       (order.items.length > 0 &&
         order.items.every((it) => !!it.product.supplierOfferId))) &&
     !isSimulationMode();
-  const supplierReady = viaSupplier && isFazerConfigured();
+  // Two supplier lanes: Bay2Game for standard top-ups, FazerCards for
+  // Telegram + gift cards. `supplierReady` means the order's lane is usable.
+  const bay2GameLane = isBay2GameSupplier(order.game.supplierSlug);
+  const supplierReady =
+    viaSupplier &&
+    (bay2GameLane
+      ? (await import("./bay2game")).isBay2GameConfigured()
+      : isFazerConfigured());
 
   // Gift cards must never be marked DELIVERED without a code: when they are
   // not bought automatically (simulation mode / no key) they stop at PAID.
@@ -149,7 +158,9 @@ export async function finalizeOrderAfterPayment(
       status: nextStatus,
       paidAt: order.paidAt ?? now,
       ...(viaSupplier && !supplierReady
-        ? { deliveryNote: "FAZER_API_KEY is not set — top up this order manually." }
+        ? { deliveryNote: bay2GameLane
+            ? "BAY2GAME_API_KEY is not set — top up this order manually."
+            : "FAZER_API_KEY is not set — top up this order manually." }
         : {}),
       ...(isGiftcard && !viaSupplier
         ? { deliveryNote: "Robux gift card: not bought automatically (simulation mode) — send the code manually." }
@@ -160,7 +171,11 @@ export async function finalizeOrderAfterPayment(
   if (claimed.count === 0) return null;
 
   if (supplierReady) {
-    await dispatchToFazer(order.id);
+    if (bay2GameLane) {
+      await dispatchToBay2Game(order.id);
+    } else {
+      await dispatchToFazer(order.id);
+    }
     const after = await prisma.order.findUnique({
       where: { id: order.id },
       select: { status: true },
@@ -226,11 +241,19 @@ async function snapshotSupplierCost(order: {
 
 // Called while a customer/admin is looking at an order that is still
 // PROCESSING (see GET /api/orders/[orderNumber]): re-sends the supplier order
-// (same idempotency key, so never a double purchase) or checks how it is
-// going. Never throws.
+// (same idempotency key / reference, so never a double purchase) or checks how
+// it is going. Never throws.
 export async function syncSupplierOrder(orderId: string) {
   try {
-    if (isFazerConfigured()) await dispatchToFazer(orderId);
+    const order = await prisma.order.findUnique({
+      where: { id: orderId },
+      select: { game: { select: { supplierSlug: true } } },
+    });
+    if (isBay2GameSupplier(order?.game.supplierSlug)) {
+      await dispatchToBay2Game(orderId);
+    } else if (isFazerConfigured()) {
+      await dispatchToFazer(orderId);
+    }
   } catch (err) {
     console.error("[supplier] sync failed", err);
   }
