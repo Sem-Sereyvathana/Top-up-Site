@@ -78,7 +78,21 @@ export async function runFazerWatch(): Promise<WatchSummary> {
       if (!isBay2GameConfigured()) continue;
       const offers = await b2gOffersFor(p.game.supplierSlug!);
       if (!offers) continue; // supplier unreachable: change nothing
-      const info = offers.get(p.supplierOfferId!);
+      // Combo spec ("CODE+CODE+2xCODE"): sum the parts. Unknown part → skip.
+      let info: { cost: number } | undefined;
+      if (p.supplierOfferId!.includes("+")) {
+        let sum = 0;
+        let ok = true;
+        for (const token of p.supplierOfferId!.split("+")) {
+          const m = /^\s*(?:(\d+)\s*x\s+)?([A-Za-z0-9_&'(): .-]+)\s*$/.exec(token);
+          const cost = m ? offers.get(m[2].trim())?.cost : undefined;
+          if (cost == null || cost <= 0) { ok = false; break; }
+          sum += cost * Number(m[1] || 1);
+        }
+        if (ok) info = { cost: sum };
+      } else {
+        info = offers.get(p.supplierOfferId!);
+      }
       if (!info || info.cost <= 0) continue; // unknown/bad cost: leave alone
       summary.checked++;
       if (p.stock === 0) {

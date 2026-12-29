@@ -150,7 +150,20 @@ export async function runKiragaWatch(): Promise<KiragaAlertSummary> {
     let cost: number | null = null;
     if (isBay2GameSupplier(p.game.supplierSlug) && isBay2GameConfigured()) {
       const map = await b2gCost(p.game.supplierSlug!);
-      cost = map?.get(p.supplierOfferId!)?.cost ?? null;
+      if (p.supplierOfferId!.includes("+")) {
+        // Combo spec ("CODE+CODE+2xCODE"): sum the parts.
+        let sum = 0;
+        let ok = true;
+        for (const token of p.supplierOfferId!.split("+")) {
+          const m = /^\s*(?:(\d+)\s*x\s+)?([A-Za-z0-9_&'(): .-]+)\s*$/.exec(token);
+          const part = m ? map?.get(m[2].trim())?.cost : undefined;
+          if (part == null || part <= 0) { ok = false; break; }
+          sum += part * Number(m[1] || 1);
+        }
+        cost = ok ? sum : null;
+      } else {
+        cost = map?.get(p.supplierOfferId!)?.cost ?? null;
+      }
     } else if (isFazerConfigured()) {
       const map = await fzCost(p.game.supplierSlug!);
       cost = map?.get(p.supplierOfferId!)?.cost ?? null;

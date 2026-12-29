@@ -39,7 +39,10 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const PAUSE_MS = 8000;
 const COOLDOWN_MS = 35000;
 
-const RE = /"title\\":\\"([^"]{1,70})\\",\\"icon\\":\\"[^"]*\\",\\"status\\":\\"public\\",\\"priority\\":\d+,\\"price\\":([0-9.]+)/g;
+// Parent offer cards only: they carry "walletQuote"; the nested stock records
+// inside "products":[...] do NOT render on the page and carry lower internal
+// prices. Matching title+walletQuote-position keeps only the sell price.
+const RE = /"title\\":\\"([^"]{1,70})\\",\\"icon\\":\\"[^"]*\\",\\"status\\":\\"public\\",\\"priority\\":\d+,\\"price\\":([0-9.]+),\\"regularPrice\\":[0-9.]+,\\"salePrice\\":[0-9.]+,\\"walletQuote\\"/g;
 
 async function fetchOffers(slug: string): Promise<Array<{ label: string; price: number }>> {
   const attempt = async () => {

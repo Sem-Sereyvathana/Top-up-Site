@@ -1,0 +1,692 @@
+{
+  "generatedAt": "2026-12-29T16:44:18.683Z",
+  "games": {
+    "growtopia": [
+      {
+        "name": "1 - Year Subscription Token",
+        "price": 41.19,
+        "inStock": false
+      },
+      {
+        "name": "Bandages Value Pack",
+        "price": 2.55,
+        "inStock": false
+      },
+      {
+        "name": "Chest O' Gems",
+        "price": 1.66,
+        "inStock": false
+      },
+      {
+        "name": "Dungeon Pass",
+        "price": 4.27,
+        "inStock": false
+      },
+      {
+        "name": "Gem Abundance",
+        "price": 41.19,
+        "inStock": false
+      },
+      {
+        "name": "Gem Bounty",
+        "price": 26.03,
+        "inStock": false
+      },
+      {
+        "name": "Gem Fountain",
+        "price": 4.33,
+        "inStock": false
+      },
+      {
+        "name": "It's Rainin' Gems",
+        "price": 8.8,
+        "inStock": false
+      },
+      {
+        "name": "Road to Glory",
+        "price": 21.32,
+        "inStock": false
+      },
+      {
+        "name": "Royal Grow Pass",
+        "price": 8.29,
+        "inStock": false
+      },
+      {
+        "name": "Scrolls Value Pack",
+        "price": 2.55,
+        "inStock": false
+      }
+    ],
+    "8-ball-pool": [
+      {
+        "name": "Golden Spin",
+        "price": 0.8,
+        "inStock": false
+      },
+      {
+        "name": "5 Scratchers",
+        "price": 1.22,
+        "inStock": false
+      },
+      {
+        "name": "20 000 Coins",
+        "price": 1.62,
+        "inStock": false
+      },
+      {
+        "name": "20 Cash",
+        "price": 1.62,
+        "inStock": false
+      },
+      {
+        "name": "3  Golden Shots",
+        "price": 1.62,
+        "inStock": false
+      },
+      {
+        "name": "15 Scratchers",
+        "price": 3.93,
+        "inStock": false
+      },
+      {
+        "name": "Pool Coda Bundle",
+        "price": 3.93,
+        "inStock": false
+      },
+      {
+        "name": "50 Cash",
+        "price": 4.05,
+        "inStock": false
+      },
+      {
+        "name": "52 000 Coins",
+        "price": 4.05,
+        "inStock": false
+      },
+      {
+        "name": "110 Cash",
+        "price": 8.09,
+        "inStock": false
+      },
+      {
+        "name": "112 000 Coins",
+        "price": 8.09,
+        "inStock": false
+      },
+      {
+        "name": "250 Cash",
+        "price": 16.17,
+        "inStock": false
+      },
+      {
+        "name": "256 000 Coins",
+        "price": 16.17,
+        "inStock": false
+      }
+    ],
+    "league-of-legends-kh": [
+      {
+        "name": "575 RP",
+        "price": 4.99,
+        "inStock": false
+      },
+      {
+        "name": "1380 RP",
+        "price": 10.99,
+        "inStock": false
+      },
+      {
+        "name": "2800 RP",
+        "price": 21.97,
+        "inStock": false
+      },
+      {
+        "name": "4500 RP",
+        "price": 34.96,
+        "inStock": false
+      },
+      {
+        "name": "6500 RP",
+        "price": 49.94,
+        "inStock": false
+      },
+      {
+        "name": "13500 RP",
+        "price": 99.89,
+        "inStock": false
+      }
+    ],
+    "wild-rift-kh": [
+      {
+        "name": "425 Wild Cores",
+        "price": 4.99,
+        "inStock": false
+      },
+      {
+        "name": "1000 Wild Cores",
+        "price": 10.99,
+        "inStock": false
+      },
+      {
+        "name": "1850 Wild Cores",
+        "price": 19.97,
+        "inStock": false
+      },
+      {
+        "name": "3275 Wild Cores",
+        "price": 34.96,
+        "inStock": false
+      },
+      {
+        "name": "4800 Wild Cores",
+        "price": 49.94,
+        "inStock": false
+      },
+      {
+        "name": "10000 Wild Cores",
+        "price": 99.89,
+        "inStock": false
+      }
+    ],
+    "free-fire-vietnam": [
+      {
+        "name": "Level Up Pass",
+        "price": 0.21,
+        "inStock": false
+      },
+      {
+        "name": "51 Diamonds",
+        "price": 0.42,
+        "inStock": false
+      },
+      {
+        "name": "Evo Access 3D",
+        "price": 0.59,
+        "inStock": false
+      },
+      {
+        "name": "113 Diamonds",
+        "price": 0.78,
+        "inStock": false
+      },
+      {
+        "name": "Evo Access 7D",
+        "price": 0.88,
+        "inStock": false
+      },
+      {
+        "name": "283 Diamonds",
+        "price": 1.97,
+        "inStock": false
+      },
+      {
+        "name": "Booyah Pass",
+        "price": 2.32,
+        "inStock": false
+      },
+      {
+        "name": "Evo Access 30D",
+        "price": 2.4,
+        "inStock": false
+      },
+      {
+        "name": "566 Diamonds",
+        "price": 3.95,
+        "inStock": false
+      },
+      {
+        "name": "1132 Diamonds",
+        "price": 7.88,
+        "inStock": false
+      },
+      {
+        "name": "2830 Diamonds",
+        "price": 19.72,
+        "inStock": false
+      }
+    ],
+    "honkai-impact-3rd-kh": [
+      {
+        "name": "65 B-Chips",
+        "price": 1.16,
+        "inStock": false
+      },
+      {
+        "name": "65 Crystals",
+        "price": 1.16,
+        "inStock": false
+      },
+      {
+        "name": "330 B-Chips",
+        "price": 5.85,
+        "inStock": false
+      },
+      {
+        "name": "330 Crystals",
+        "price": 5.85,
+        "inStock": false
+      },
+      {
+        "name": "Monthly-Card",
+        "price": 5.85,
+        "inStock": false
+      },
+      {
+        "name": "660 Crystals",
+        "price": 11.72,
+        "inStock": false
+      },
+      {
+        "name": "990 B-Chips",
+        "price": 18.12,
+        "inStock": false
+      },
+      {
+        "name": "1320 B-Chips",
+        "price": 23.45,
+        "inStock": false
+      },
+      {
+        "name": "1320 Crystals",
+        "price": 23.45,
+        "inStock": false
+      },
+      {
+        "name": "1980 B-Chips",
+        "price": 35.19,
+        "inStock": false
+      },
+      {
+        "name": "3300 B-Chips",
+        "price": 58.65,
+        "inStock": false
+      },
+      {
+        "name": "3300 Crystals",
+        "price": 58.65,
+        "inStock": false
+      },
+      {
+        "name": "6600 B-Chips",
+        "price": 117.31,
+        "inStock": false
+      },
+      {
+        "name": "6600 Crystals",
+        "price": 117.31,
+        "inStock": false
+      }
+    ],
+    "eafc-mobile-kh": [
+      {
+        "name": "40 FC Points",
+        "price": 0.41,
+        "inStock": false
+      },
+      {
+        "name": "100 FC Points",
+        "price": 1.03,
+        "inStock": false
+      },
+      {
+        "name": "520 FC Points",
+        "price": 5.2,
+        "inStock": false
+      },
+      {
+        "name": "1070 FC Points",
+        "price": 10.41,
+        "inStock": false
+      },
+      {
+        "name": "2200 FC Points",
+        "price": 20.81,
+        "inStock": false
+      },
+      {
+        "name": "5750 FC Points",
+        "price": 52.04,
+        "inStock": false
+      },
+      {
+        "name": "12000 FC Points",
+        "price": 104.09,
+        "inStock": false
+      },
+      {
+        "name": "39 Silver",
+        "price": 0.41,
+        "inStock": false
+      },
+      {
+        "name": "99 Silver",
+        "price": 1.03,
+        "inStock": false
+      },
+      {
+        "name": "499 Silver",
+        "price": 5.2,
+        "inStock": false
+      },
+      {
+        "name": "999 Silver",
+        "price": 10.41,
+        "inStock": false
+      },
+      {
+        "name": "1999 Silver",
+        "price": 20.81,
+        "inStock": false
+      },
+      {
+        "name": "4999 Silver",
+        "price": 52.04,
+        "inStock": false
+      },
+      {
+        "name": "9999 Silver",
+        "price": 104.09,
+        "inStock": false
+      }
+    ],
+    "sausage-man": [
+      {
+        "name": "61 Candies",
+        "price": 0.46,
+        "inStock": false
+      },
+      {
+        "name": "186 Candies",
+        "price": 1.37,
+        "inStock": false
+      },
+      {
+        "name": "318 Candies",
+        "price": 2.28,
+        "inStock": false
+      },
+      {
+        "name": "686 Candies",
+        "price": 4.55,
+        "inStock": false
+      },
+      {
+        "name": "1378 Candies",
+        "price": 8.67,
+        "inStock": false
+      },
+      {
+        "name": "2118 Candies",
+        "price": 13.21,
+        "inStock": false
+      },
+      {
+        "name": "3548 Candies",
+        "price": 22.79,
+        "inStock": false
+      },
+      {
+        "name": "7108 Candies",
+        "price": 45.59,
+        "inStock": false
+      }
+    ],
+    "stumble-guys": [
+      {
+        "name": "250 Gems",
+        "price": 0.83,
+        "inStock": false
+      },
+      {
+        "name": "800 Gems",
+        "price": 1.81,
+        "inStock": false
+      },
+      {
+        "name": "120 Tokens",
+        "price": 2.9,
+        "inStock": false
+      },
+      {
+        "name": "1600 Gems + 75 Tokens",
+        "price": 3.09,
+        "inStock": false
+      },
+      {
+        "name": "5000 Gems + 275 Tokens",
+        "price": 7.69,
+        "inStock": false
+      },
+      {
+        "name": "1300 Tokens",
+        "price": 24.24,
+        "inStock": false
+      }
+    ],
+    "mobile-legends-adventure": [
+      {
+        "name": "1499 M-CASH",
+        "price": 14.52,
+        "inStock": false
+      },
+      {
+        "name": "1999 M-CASH",
+        "price": 18.87,
+        "inStock": false
+      },
+      {
+        "name": "2999 M-CASH",
+        "price": 29.02,
+        "inStock": false
+      },
+      {
+        "name": "4999 M-CASH",
+        "price": 45,
+        "inStock": false
+      },
+      {
+        "name": "9999 M-CASH",
+        "price": 90,
+        "inStock": false
+      },
+      {
+        "name": "10999 M-CASH",
+        "price": 98.33,
+        "inStock": false
+      },
+      {
+        "name": "32999 M-CASH",
+        "price": 297.56,
+        "inStock": false
+      },
+      {
+        "name": "65999 M-CASH",
+        "price": 595.11,
+        "inStock": false
+      }
+    ],
+    "magic-chess-go-go-kh": [
+      {
+        "name": "5 Diamonds",
+        "price": 0.1,
+        "inStock": false
+      },
+      {
+        "name": "11 Diamonds",
+        "price": 0.2,
+        "inStock": false
+      },
+      {
+        "name": "12 Diamonds",
+        "price": 0.31,
+        "inStock": false
+      },
+      {
+        "name": "22 Diamonds",
+        "price": 0.36,
+        "inStock": false
+      },
+      {
+        "name": "19 Diamonds",
+        "price": 0.43,
+        "inStock": false
+      },
+      {
+        "name": "28 Diamonds",
+        "price": 0.6,
+        "inStock": false
+      },
+      {
+        "name": "44 Diamonds",
+        "price": 0.76,
+        "inStock": false
+      },
+      {
+        "name": "56 Diamonds",
+        "price": 0.79,
+        "inStock": false
+      },
+      {
+        "name": "59 Diamonds",
+        "price": 1.07,
+        "inStock": false
+      },
+      {
+        "name": "85 Diamonds",
+        "price": 1.56,
+        "inStock": false
+      },
+      {
+        "name": "112 Diamonds",
+        "price": 1.58,
+        "inStock": false
+      },
+      {
+        "name": "170 Diamonds",
+        "price": 2.98,
+        "inStock": false
+      },
+      {
+        "name": "223 Diamonds",
+        "price": 3.15,
+        "inStock": false
+      },
+      {
+        "name": "240 Diamonds",
+        "price": 4.25,
+        "inStock": false
+      },
+      {
+        "name": "296 Diamonds",
+        "price": 5.2,
+        "inStock": false
+      },
+      {
+        "name": "336 Diamonds",
+        "price": 4.73,
+        "inStock": false
+      },
+      {
+        "name": "344 Diamonds",
+        "price": 5.12,
+        "inStock": false
+      },
+      {
+        "name": "408 Diamonds",
+        "price": 7,
+        "inStock": false
+      },
+      {
+        "name": "570 Diamonds",
+        "price": 7.88,
+        "inStock": false
+      },
+      {
+        "name": "568 Diamonds",
+        "price": 9.54,
+        "inStock": false
+      },
+      {
+        "name": "875 Diamonds",
+        "price": 14.8,
+        "inStock": false
+      },
+      {
+        "name": "1163 Diamonds",
+        "price": 15.75,
+        "inStock": false
+      },
+      {
+        "name": "1346 Diamonds",
+        "price": 18.9,
+        "inStock": false
+      },
+      {
+        "name": "1825 Diamonds",
+        "price": 24.82,
+        "inStock": false
+      },
+      {
+        "name": "2010 Diamonds",
+        "price": 33.38,
+        "inStock": false
+      },
+      {
+        "name": "2398 Diamonds",
+        "price": 31.51,
+        "inStock": false
+      },
+      {
+        "name": "4830 Diamonds",
+        "price": 77.26,
+        "inStock": false
+      },
+      {
+        "name": "6042 Diamonds",
+        "price": 78.77,
+        "inStock": false
+      },
+      {
+        "name": "Battle for Discounts",
+        "price": 0.84,
+        "inStock": false
+      },
+      {
+        "name": "First Recharge 100 (50 + 50 Bonus)",
+        "price": 0.94,
+        "inStock": false
+      },
+      {
+        "name": "First Recharge 1000 (500 + 500 Bonus)",
+        "price": 9.51,
+        "inStock": false
+      },
+      {
+        "name": "First Recharge 300 (150 + 150 Bonus)",
+        "price": 2.57,
+        "inStock": false
+      },
+      {
+        "name": "First Recharge 500 (250 + 250 Bonus)",
+        "price": 4.28,
+        "inStock": false
+      },
+      {
+        "name": "Lancelot's Limited-Time Gift",
+        "price": 0.9,
+        "inStock": false
+      },
+      {
+        "name": "Lukas's Battle Bounty",
+        "price": 0.84,
+        "inStock": false
+      },
+      {
+        "name": "Weekly Card",
+        "price": 1.95,
+        "inStock": false
+      }
+    ]
+  }
+}

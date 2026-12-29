@@ -77,13 +77,25 @@ export async function runB2gParts(
   const lines = b2gPackLinesFor(order, productsById);
   // Expand lines into individual purchases (each pack x quantity = one
   // create_order call with its own reference).
+  // A supplierOfferId may be a combo spec ("CODE+CODE+2xCODE") — expand it
+  // into its constituent codes, mirroring lib/fazercards.ts parseOffers().
   const parts: { productCode: string; refIndex: number }[] = [];
   for (const line of lines) {
     if (!line.supplierOfferId) {
       return { state: "failed", refs: [], reason: "One of the selected packages has no supplier offer.", delivered: 0, total: 0 };
     }
-    for (let q = 0; q < line.quantity; q++) {
-      parts.push({ productCode: line.supplierOfferId, refIndex: parts.length });
+    const codes: string[] = [];
+    for (const token of line.supplierOfferId.split("+")) {
+      const m = /^\s*(?:(\d+)\s*x\s+)?([A-Za-z0-9_&'(): .-]+)\s*$/.exec(token);
+      if (!m) {
+        return { state: "failed", refs: [], reason: `Bad combo offer spec "${line.supplierOfferId}".`, delivered: 0, total: 0 };
+      }
+      for (let i = 0; i < Number(m[1] || 1); i++) codes.push(m[2].trim());
+    }
+    for (const code of codes) {
+      for (let q = 0; q < line.quantity; q++) {
+        parts.push({ productCode: code, refIndex: parts.length });
+      }
     }
   }
 
