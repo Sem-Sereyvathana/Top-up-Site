@@ -5,7 +5,7 @@ import TopUpForm from "@/components/TopUpForm";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Zap } from "lucide-react";
-import { isQuickLoginGame, usesRobuxStock, isFirstTopUpOffer, isManualTopupGame } from "@/lib/utils";
+import { isQuickLoginGame, usesRobuxStock, isFirstTopUpProduct, isManualTopupGame } from "@/lib/utils";
 import { getCurrentUser } from "@/lib/userAuth";
 import { buyerIsReseller } from "@/lib/reseller";
 import { getResellerRates } from "@/lib/resellerRates";
@@ -150,7 +150,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
             // first recharge, so selecting one confirms with the buyer first.
             // Detected from the supplier offer id (ML: *_first_top_up_bonus,
             // Magic Chess: first_recharge_*), NOT from the display name.
-            isFirstTopUp: isFirstTopUpOffer(p.supplierOfferId),
+            isFirstTopUp: isFirstTopUpProduct(p.supplierOfferId, p.name),
             supplierOfferId: p.supplierOfferId,
             // Reseller price when the viewer is a reseller and the product
             // qualifies (Robux Send / Quick Log-In with a rate set); rate-

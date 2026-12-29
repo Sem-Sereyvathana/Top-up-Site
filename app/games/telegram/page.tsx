@@ -21,7 +21,7 @@ function formProducts(game: any, isReseller: boolean, rates: any, category: stri
     name: p.name,
     amount: p.amount,
     bonus: p.bonus,
-    isFirstTopUp: isFirstTopUpOffer(p.supplierOfferId),
+    isFirstTopUp: isFirstTopUpProduct(p.supplierOfferId, p.name),
     priceUsd: unitPriceForBuyerWithRates(p, isReseller, game, rates ?? {
       resellerRobuxSendRate: null,
       costRobuxSendRate: null,

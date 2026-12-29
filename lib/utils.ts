@@ -147,3 +147,10 @@ export function isFirstTopUpOffer(supplierOfferId: string | null | undefined): b
   if (/^\d+\s*x\s+/.test(s)) return false;      // quantity spec
   return s.includes("first_top_up_bonus") || s.includes("first_recharge");
 }
+
+// A package NAME can also mark the FR product when the supplier lane has no
+// dedicated FR code (e.g. MLBB's 55-diamond pack doubles as the first top-up
+// on Bay2Game). The operator opts in by putting "first top-up" in the name.
+export function isFirstTopUpProduct(supplierOfferId: string | null | undefined, name: string | null | undefined): boolean {
+  return isFirstTopUpOffer(supplierOfferId) || /first[\s_-]*(top[\s_-]*up|recharge)/i.test(name ?? "");
+}

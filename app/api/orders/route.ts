@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 import { randomBytes } from "crypto";
-import { generateOrderNumber, isValidUid, isValidRiotId, isRobuxGame, isGiftcardGame, usesRobuxStock, normalizeTelegramUsername, isValidTelegramUsername, isFirstTopUpOffer, isManualTopupGame } from "@/lib/utils";
+import { generateOrderNumber, isValidUid, isValidRiotId, isRobuxGame, isGiftcardGame, usesRobuxStock, normalizeTelegramUsername, isValidTelegramUsername, isFirstTopUpProduct, isManualTopupGame } from "@/lib/utils";
 import { initiatePayment } from "@/lib/payment";
 import { getCurrentUser, clearUserSessionCookie } from "@/lib/userAuth";
 import { getPointsSettings } from "@/lib/loyalty";
@@ -270,7 +270,7 @@ export async function POST(req: NextRequest) {
         if (p.stock !== null && p.stock < it.quantity) {
           return NextResponse.json({ error: `"${p.name}" is sold out`, code: "SOLD_OUT", productName: p.name }, { status: 409 });
         }
-        if (isFirstTopUpOffer(p.supplierOfferId) && it.quantity !== 1) {
+        if (isFirstTopUpProduct(p.supplierOfferId, p.name) && it.quantity !== 1) {
           return NextResponse.json({ error: "First Top-Up Bonus packages can only be purchased once per account." }, { status: 400 });
         }
         lineItems.push({ product: p, quantity: it.quantity });
