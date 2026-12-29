@@ -7,20 +7,33 @@ export function packageUnits(product: { amount: number; bonus: number }) {
   return Math.max(0, product.amount) + Math.max(0, product.bonus);
 }
 
-export function packageFamily(product: { name: string; supplierOfferId?: string | null }): string | null {
-  const text = `${product.name} ${product.supplierOfferId || ""}`.toLowerCase();
-  if (/diamonds?/.test(text)) return "diamonds";
-  if (/\buc\b|_uc\b/.test(text)) return "uc";
-  if (/wow[_ ]coins?/.test(text)) return "wow-coins";
-  if (/delta[_ ]coins?/.test(text)) return "delta-coins";
-  if (/\bbc\b|blood[_ ]coins?/.test(text)) return "blood-coins";
-  if (/cash/.test(text)) return "cash";
-  if (/coins?/.test(text)) return "coins";
-  if (/oneiric/.test(text)) return "oneiric";
-  return null;
+// The currency "family" of a package is derived from its own name, not from a
+// hardcoded currency list. The old regex whitelist (diamonds/uc/cash/coins/…)
+// silently skipped games whose currency it didn't know — ZEMS, VP, Wild
+// Cores, Genesis Crystals, Telegram Stars, Candies, Minecoins, B-Chips, CP…
+// — so those games were never dominance-checked at all.
+//
+// Rule: strip every number, thousands separator, "+" combo ("300 + 30"), "x"
+// multiplier ("Weekly x2" is SPECIAL anyway) and whitespace. What remains is
+// the currency word(s): "125 ZEMS" → "zems", "325 UC" → "uc", "8000 + 3200
+// CP" → "cp", "10,000 Robux" → "robux". Two packages are comparable only when
+// their remaining text is IDENTICAL — this keeps different currencies inside
+// one game (EA FC "Silver" vs "FC Points", 8 Ball Pool "Coins" vs "Cash"
+// vs "Scratchers", PUBG "UC" vs "WOW Coins") safe from each other while
+// making every known and future currency comparable against itself.
+// The supplier offer id is deliberately NOT part of the family: it only ever
+// added noise (different offer-id formats made identical currencies
+// mismatch), and gift cards are excluded by the ":" check in comparable().
+export function packageFamily(product: { name: string }): string | null {
+  const stripped = product.name
+    .toLowerCase()
+    .replace(/\+|,|\bx\b|\d+\.?\d*/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return stripped === "" ? null : stripped;
 }
 
-function comparable(product: { name: string; amount: number; bonus: number; supplierOfferId?: string | null }) {
+export function comparable(product: { name: string; amount: number; bonus: number; supplierOfferId?: string | null }) {
   return packageUnits(product) > 0 && !SPECIAL.test(`${product.name} ${product.supplierOfferId || ""}`) && !product.supplierOfferId?.includes(":") && packageFamily(product) !== null;
 }
 

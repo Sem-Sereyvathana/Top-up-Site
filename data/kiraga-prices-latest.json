@@ -1,0 +1,1819 @@
+{
+  "generatedAt": "2026-12-29T06:18:13.635Z",
+  "games": {
+    "mobile-legends-kh": [
+      {
+        "label": "Weekly elite bundle",
+        "price": 0.85
+      },
+      {
+        "label": "mobilelegends BR Weekly Elite Bundle",
+        "price": 0.96
+      },
+      {
+        "label": "Monthly epic bundle",
+        "price": 4.19
+      },
+      {
+        "label": "mobilelegends BR Monthly Epic Bundle",
+        "price": 4.74
+      },
+      {
+        "label": "Weekly Pass X1",
+        "price": 1.68
+      },
+      {
+        "label": "Mobile Legends BR - Passe Semanal de Diamante",
+        "price": 1.84
+      },
+      {
+        "label": "14 Diamond",
+        "price": 0.29
+      },
+      {
+        "label": "14",
+        "price": 0.27
+      },
+      {
+        "label": "Weekly Pass X2",
+        "price": 3.36
+      },
+      {
+        "label": "Weekly Pass X3",
+        "price": 5.04
+      },
+      {
+        "label": "Weekly Pass X4",
+        "price": 6.72
+      },
+      {
+        "label": "Weekly Pass X5",
+        "price": 8.4
+      },
+      {
+        "label": "50 +50 Diamond",
+        "price": 0.85
+      },
+      {
+        "label": "mobilelegends BR 55 Diamond",
+        "price": 0.94
+      },
+      {
+        "label": "150+150 Diamond",
+        "price": 2.49
+      },
+      {
+        "label": "mobilelegends BR 165 Diamond",
+        "price": 2.82
+      },
+      {
+        "label": "250+250 Diamond",
+        "price": 4.09
+      },
+      {
+        "label": "mobilelegends BR 275 Diamond",
+        "price": 4.54
+      },
+      {
+        "label": "500+500 Diamonds",
+        "price": 8.29
+      },
+      {
+        "label": "mobilelegends BR 565 Diamond",
+        "price": 9.3
+      },
+      {
+        "label": "55 Diamond",
+        "price": 0.85
+      },
+      {
+        "label": "86 Diamond",
+        "price": 1.29
+      },
+      {
+        "label": "mobilelegends BR 78\\&8 Diamond",
+        "price": 1.48
+      },
+      {
+        "label": "172 Diamond",
+        "price": 2.55
+      },
+      {
+        "label": "mobilelegends BR 156\\&16 Diamond",
+        "price": 2.94
+      },
+      {
+        "label": "110 Diamond",
+        "price": 1.85
+      },
+      {
+        "label": "165 Diamond",
+        "price": 2.45
+      },
+      {
+        "label": "257 Diamond",
+        "price": 3.89
+      },
+      {
+        "label": "mobilelegends BR 234\\&23 Diamond",
+        "price": 4.3
+      },
+      {
+        "label": "275 Diamond",
+        "price": 4.19
+      },
+      {
+        "label": "312 Diamond",
+        "price": 4.75
+      },
+      {
+        "label": "706 Diamond",
+        "price": 10.3
+      },
+      {
+        "label": "mobilelegends BR 625\\&81 Diamond",
+        "price": 11.58
+      },
+      {
+        "label": "600 Diamond",
+        "price": 8.95
+      },
+      {
+        "label": "792 Diamond",
+        "price": 11.35
+      },
+      {
+        "label": "343 Diamond",
+        "price": 5.3
+      },
+      {
+        "label": "878 DIamond",
+        "price": 12.99
+      },
+      {
+        "label": "361 Diamond",
+        "price": 5.49
+      },
+      {
+        "label": "1755 Diamond",
+        "price": 25.49
+      },
+      {
+        "label": "429 Diamond",
+        "price": 6.39
+      },
+      {
+        "label": "2538 Diamond",
+        "price": 36
+      },
+      {
+        "label": "mobilelegends BR 1860\\&335 Diamond",
+        "price": 35.03
+      },
+      {
+        "label": "514 Diamond",
+        "price": 7.7
+      },
+      {
+        "label": "7727 Diamond",
+        "price": 115
+      },
+      {
+        "label": "mobilelegends BR 4649\\&883 Diamond",
+        "price": 88.13
+      },
+      {
+        "label": "11483 Diamond",
+        "price": 161
+      },
+      {
+        "label": "mobilelegends BR 7740\\&1548 Diamond",
+        "price": 146.45
+      },
+      {
+        "label": "565 Diamond",
+        "price": 8.29
+      },
+      {
+        "label": "636 Diamond",
+        "price": 9.35
+      },
+      {
+        "label": "Twilight Pass",
+        "price": 8.5
+      },
+      {
+        "label": "mobilelegends BR Passagem do crepúsculo",
+        "price": 9.9
+      },
+      {
+        "label": "963 Diamond",
+        "price": 13.98
+      },
+      {
+        "label": "1049 DIamond",
+        "price": 15.45
+      },
+      {
+        "label": "1135 Diamond",
+        "price": 16.49
+      },
+      {
+        "label": "1220 Diamond",
+        "price": 18.49
+      },
+      {
+        "label": "1412 Diamond",
+        "price": 20.5
+      },
+      {
+        "label": "1584 Diamond",
+        "price": 23
+      },
+      {
+        "label": "2195 Diamond",
+        "price": 32
+      },
+      {
+        "label": "2901 Diamond",
+        "price": 42
+      },
+      {
+        "label": "3688 Diamond",
+        "price": 51.49
+      },
+      {
+        "label": "mobilelegends BR 3099\\&589 Diamond",
+        "price": 58.42
+      },
+      {
+        "label": "4394 Diamond",
+        "price": 63
+      },
+      {
+        "label": "5532 Diamond",
+        "price": 75.99
+      },
+      {
+        "label": "6238 Diamond",
+        "price": 87
+      },
+      {
+        "label": "9288 Diamond",
+        "price": 130
+      }
+    ],
+    "mobile-legends-indonesia": [
+      {
+        "label": "Weekly Pass x1",
+        "price": 1.9
+      },
+      {
+        "label": "Weekly Diamond Pass",
+        "price": 1.73
+      },
+      {
+        "label": "Weekly Pass x2",
+        "price": 3.8
+      },
+      {
+        "label": "Weekly Pass x3",
+        "price": 5.7
+      },
+      {
+        "label": "Twilight Pass",
+        "price": 9.5
+      },
+      {
+        "label": "Twilight",
+        "price": 8.97
+      },
+      {
+        "label": "19 Diamonds",
+        "price": 0.4
+      },
+      {
+        "label": "19",
+        "price": 0.33
+      },
+      {
+        "label": "44 Diamonds",
+        "price": 0.92
+      },
+      {
+        "label": "44",
+        "price": 0.7
+      },
+      {
+        "label": "59 Diamonds",
+        "price": 1.05
+      },
+      {
+        "label": "59",
+        "price": 0.94
+      },
+      {
+        "label": "85 Diamonds",
+        "price": 1.47
+      },
+      {
+        "label": "85",
+        "price": 1.35
+      },
+      {
+        "label": "240 Diamonds",
+        "price": 4.27
+      },
+      {
+        "label": "240",
+        "price": 3.78
+      },
+      {
+        "label": "408 Diamonds",
+        "price": 7.1
+      },
+      {
+        "label": "408",
+        "price": 6.36
+      },
+      {
+        "label": "568 Diamonds",
+        "price": 9.8
+      },
+      {
+        "label": "568",
+        "price": 8.93
+      },
+      {
+        "label": "875 Diamonds",
+        "price": 14.79
+      },
+      {
+        "label": "875",
+        "price": 13.63
+      },
+      {
+        "label": "1278 Diamonds",
+        "price": 21.03
+      },
+      {
+        "label": "1278",
+        "price": 19.49
+      },
+      {
+        "label": "2578 Diamonds",
+        "price": 41.1
+      },
+      {
+        "label": "2578",
+        "price": 38.02
+      },
+      {
+        "label": "4830 Diamonds",
+        "price": 76.6
+      },
+      {
+        "label": "4830",
+        "price": 71.13
+      }
+    ],
+    "mobile-legends-singapore": [
+      {
+        "label": "Weekly Pass x1",
+        "price": 2
+      },
+      {
+        "label": "Weekly Diamond Pass",
+        "price": 1.98
+      },
+      {
+        "label": "Weekly Pass x2",
+        "price": 4
+      },
+      {
+        "label": "Weekly Pass x3",
+        "price": 6
+      },
+      {
+        "label": "14 Diamond",
+        "price": 0.39
+      },
+      {
+        "label": "14",
+        "price": 0.22
+      },
+      {
+        "label": "42 Diamond",
+        "price": 0.85
+      },
+      {
+        "label": "42",
+        "price": 0.69
+      },
+      {
+        "label": "70 Diamond",
+        "price": 1.32
+      },
+      {
+        "label": "70",
+        "price": 1.14
+      },
+      {
+        "label": "140 Diamond",
+        "price": 2.49
+      },
+      {
+        "label": "140",
+        "price": 2.33
+      },
+      {
+        "label": "355 Diamond",
+        "price": 6.08
+      },
+      {
+        "label": "355",
+        "price": 5.77
+      },
+      {
+        "label": "502 Diamond",
+        "price": 8.29
+      },
+      {
+        "label": "502",
+        "price": 7.97
+      },
+      {
+        "label": "1470 Diamond",
+        "price": 23.25
+      },
+      {
+        "label": "1470",
+        "price": 22.26
+      },
+      {
+        "label": "7502 Diamond",
+        "price": 115.7
+      },
+      {
+        "label": "7502",
+        "price": 110.37
+      }
+    ],
+    "mobile-legends-philippines": [
+      {
+        "label": "11 Diamonds",
+        "price": 0.25
+      },
+      {
+        "label": "11",
+        "price": 0.17
+      },
+      {
+        "label": "22 Diamonds",
+        "price": 0.47
+      },
+      {
+        "label": "22",
+        "price": 0.35
+      },
+      {
+        "label": "56 Diamonds",
+        "price": 1
+      },
+      {
+        "label": "56",
+        "price": 0.86
+      },
+      {
+        "label": "112 Diamond",
+        "price": 1.95
+      },
+      {
+        "label": "112",
+        "price": 1.72
+      },
+      {
+        "label": "223 Diamond",
+        "price": 3.68
+      },
+      {
+        "label": "223",
+        "price": 3.45
+      },
+      {
+        "label": "336 Diamond",
+        "price": 5.47
+      },
+      {
+        "label": "336",
+        "price": 5.17
+      },
+      {
+        "label": "570 Diamond",
+        "price": 9.14
+      },
+      {
+        "label": "570",
+        "price": 8.62
+      },
+      {
+        "label": "1163 Diamond",
+        "price": 18.1
+      },
+      {
+        "label": "1163",
+        "price": 17.25
+      },
+      {
+        "label": "2398 Diamond",
+        "price": 35.97
+      },
+      {
+        "label": "2398",
+        "price": 34.49
+      },
+      {
+        "label": "6042 Diamond",
+        "price": 89.95
+      },
+      {
+        "label": "6042",
+        "price": 86.23
+      },
+      {
+        "label": "Weekly Pass x1",
+        "price": 1.94
+      },
+      {
+        "label": "Weekly Diamond Pass",
+        "price": 1.81
+      },
+      {
+        "label": "Weekly Pass x2",
+        "price": 3.88
+      },
+      {
+        "label": "Weekly Pass x3",
+        "price": 5.82
+      },
+      {
+        "label": "Twilight Pass",
+        "price": 9.15
+      },
+      {
+        "label": "Twilight",
+        "price": 8.59
+      }
+    ],
+    "free-fire-kh": [
+      {
+        "label": "1100 Diamonds Special",
+        "price": 7.55
+      },
+      {
+        "label": "1100 Diamonds",
+        "price": 7.45
+      },
+      {
+        "label": "3in 1 VIP",
+        "price": 9.53
+      },
+      {
+        "label": "Weekly Lite",
+        "price": 0.29
+      },
+      {
+        "label": "Weekly Membership",
+        "price": 1.54
+      },
+      {
+        "label": "Monthly Membership",
+        "price": 7.45
+      },
+      {
+        "label": "Weekly Membership",
+        "price": 1.59
+      },
+      {
+        "label": "Monthly Membership",
+        "price": 7.59
+      },
+      {
+        "label": "Monthly Membership",
+        "price": 7.49
+      },
+      {
+        "label": "Weekly Lite Membership",
+        "price": 0.35
+      },
+      {
+        "label": "Weekly Lite Membership",
+        "price": 0.33
+      },
+      {
+        "label": "Weekly x2",
+        "price": 3.18
+      },
+      {
+        "label": "Weekly x3",
+        "price": 4.77
+      },
+      {
+        "label": "Weekly x4",
+        "price": 6.36
+      },
+      {
+        "label": "Weekly x5",
+        "price": 7.95
+      },
+      {
+        "label": "Monthly x2",
+        "price": 15.18
+      },
+      {
+        "label": "Monthly x3",
+        "price": 22.77
+      },
+      {
+        "label": "Monthly x4",
+        "price": 30.36
+      },
+      {
+        "label": "Monthly x5",
+        "price": 37.95
+      },
+      {
+        "label": "Weekly Lite x2",
+        "price": 0.7
+      },
+      {
+        "label": "Weekly Lite x3",
+        "price": 1.05
+      },
+      {
+        "label": "Weekly Lite x4",
+        "price": 1.4
+      },
+      {
+        "label": "Weekly Lite x5",
+        "price": 1.75
+      },
+      {
+        "label": "25 Diamonds",
+        "price": 0.3
+      },
+      {
+        "label": "25 Diamonds",
+        "price": 0.24
+      },
+      {
+        "label": "100 Diamonds",
+        "price": 0.99
+      },
+      {
+        "label": "100 Diamonds",
+        "price": 0.88
+      },
+      {
+        "label": "310 Diamonds",
+        "price": 2.85
+      },
+      {
+        "label": "310 Diamonds",
+        "price": 2.67
+      },
+      {
+        "label": "520 Diamonds",
+        "price": 4.65
+      },
+      {
+        "label": "520 Diamonds",
+        "price": 4.47
+      },
+      {
+        "label": "1,060 Diamonds",
+        "price": 8.99
+      },
+      {
+        "label": "1060 Diamonds",
+        "price": 8.8
+      },
+      {
+        "label": "2,180 Diamonds",
+        "price": 18.49
+      },
+      {
+        "label": "2180 Diamonds",
+        "price": 17.77
+      },
+      {
+        "label": "5,600 Diamonds",
+        "price": 44.99
+      },
+      {
+        "label": "5600 Diamonds",
+        "price": 43.98
+      },
+      {
+        "label": "11,500 Diamonds",
+        "price": 94.99
+      },
+      {
+        "label": "11500 Diamonds",
+        "price": 90.6
+      },
+      {
+        "label": "Monthly x3 Copy",
+        "price": 22.47
+      },
+      {
+        "label": "Weekly x2 Copy",
+        "price": 3.18
+      }
+    ],
+    "free-fire-indonesia": [
+      {
+        "label": "50 Diamonds",
+        "price": 0.48
+      },
+      {
+        "label": "50",
+        "price": 0.42
+      },
+      {
+        "label": "355 Diamonds",
+        "price": 2.75
+      },
+      {
+        "label": "355",
+        "price": 2.61
+      },
+      {
+        "label": "720 Diamonds",
+        "price": 5.5
+      },
+      {
+        "label": "720",
+        "price": 5.24
+      },
+      {
+        "label": "1450 Diamonds",
+        "price": 10.69
+      },
+      {
+        "label": "1450",
+        "price": 10.48
+      },
+      {
+        "label": "2180 Diamonds",
+        "price": 16.89
+      },
+      {
+        "label": "2180",
+        "price": 15.71
+      },
+      {
+        "label": "3640 Diamonds",
+        "price": 27.46
+      },
+      {
+        "label": "3640",
+        "price": 26.18
+      },
+      {
+        "label": "7290 Diamonds",
+        "price": 55.05
+      },
+      {
+        "label": "7290",
+        "price": 50.87
+      }
+    ],
+    "honor-of-kings": [
+      {
+        "label": "16 Token",
+        "price": 0.32
+      },
+      {
+        "label": "16",
+        "price": 0.17
+      },
+      {
+        "label": "80 Token",
+        "price": 1
+      },
+      {
+        "label": "80",
+        "price": 0.85
+      },
+      {
+        "label": "240 Token",
+        "price": 2.71
+      },
+      {
+        "label": "240",
+        "price": 2.56
+      },
+      {
+        "label": "400 Token",
+        "price": 4.47
+      },
+      {
+        "label": "400",
+        "price": 4.26
+      },
+      {
+        "label": "560 Token",
+        "price": 6.19
+      },
+      {
+        "label": "560",
+        "price": 5.98
+      },
+      {
+        "label": "830 Token",
+        "price": 8.96
+      },
+      {
+        "label": "830",
+        "price": 8.55
+      },
+      {
+        "label": "1245 Token",
+        "price": 13.23
+      },
+      {
+        "label": "1245",
+        "price": 12.82
+      },
+      {
+        "label": "2508 Token",
+        "price": 26.08
+      },
+      {
+        "label": "2508",
+        "price": 25.64
+      },
+      {
+        "label": "4180 Token",
+        "price": 43.65
+      },
+      {
+        "label": "4180",
+        "price": 42.75
+      },
+      {
+        "label": "8360 Token",
+        "price": 87.88
+      },
+      {
+        "label": "8360",
+        "price": 85.5
+      },
+      {
+        "label": "Weekly card",
+        "price": 1.1
+      },
+      {
+        "label": "Weekly Card",
+        "price": 0.93
+      },
+      {
+        "label": "Weekly card plus",
+        "price": 2.95
+      },
+      {
+        "label": "Weekly Card Plus",
+        "price": 2.71
+      },
+      {
+        "label": "Honor point value pack",
+        "price": 0.35
+      },
+      {
+        "label": "Honor Point Value Pack",
+        "price": 0.27
+      },
+      {
+        "label": "Standard purchase rebate pack",
+        "price": 0.35
+      },
+      {
+        "label": "Standard Purchase Rebate Pack",
+        "price": 0.27
+      },
+      {
+        "label": "Double Taken lucky Bag",
+        "price": 0.35
+      },
+      {
+        "label": "Double Token Lucky Bag",
+        "price": 0.27
+      },
+      {
+        "label": "Premium purchase rebate pack",
+        "price": 1.23
+      },
+      {
+        "label": "Premium Purchase Rebate Pack",
+        "price": 1.07
+      }
+    ],
+    "valorant-kh": [
+      {
+        "label": "475 VP",
+        "price": 4.95
+      },
+      {
+        "label": "475 Points",
+        "price": 4.7
+      },
+      {
+        "label": "1000 VP",
+        "price": 9.85
+      },
+      {
+        "label": "1000 Points",
+        "price": 9.41
+      },
+      {
+        "label": "2050 VP",
+        "price": 19.3
+      },
+      {
+        "label": "2050 Points",
+        "price": 18.81
+      },
+      {
+        "label": "3650 VP",
+        "price": 33.95
+      },
+      {
+        "label": "3650 Points",
+        "price": 32.94
+      },
+      {
+        "label": "5350 VP",
+        "price": 48.95
+      },
+      {
+        "label": "5350 Points",
+        "price": 47.06
+      },
+      {
+        "label": "11000 VP",
+        "price": 96.6
+      },
+      {
+        "label": "11000 Points",
+        "price": 94.13
+      }
+    ],
+    "zepeto": [
+      {
+        "label": "Premium 1M",
+        "price": 4.25
+      },
+      {
+        "label": "Premium (1M)",
+        "price": 3.96
+      },
+      {
+        "label": "7 ZEM",
+        "price": 0.59
+      },
+      {
+        "label": "7 ZEMS",
+        "price": 0.47
+      },
+      {
+        "label": "14 ZEM",
+        "price": 1.1
+      },
+      {
+        "label": "14 ZEMS",
+        "price": 0.94
+      },
+      {
+        "label": "29 ZEM",
+        "price": 2.05
+      },
+      {
+        "label": "29 ZEMS",
+        "price": 1.88
+      },
+      {
+        "label": "60 ZEM",
+        "price": 4.95
+      },
+      {
+        "label": "60 ZEMS",
+        "price": 3.73
+      },
+      {
+        "label": "125 ZEM",
+        "price": 8.19
+      },
+      {
+        "label": "125 ZEMS",
+        "price": 7.49
+      },
+      {
+        "label": "196 ZEM",
+        "price": 12.95
+      },
+      {
+        "label": "196 ZEMS",
+        "price": 11.23
+      },
+      {
+        "label": "770 ZEM",
+        "price": 45.2
+      },
+      {
+        "label": "770 ZEMS",
+        "price": 41.61
+      },
+      {
+        "label": "4680 Coin",
+        "price": 1.05
+      },
+      {
+        "label": "4680 Coins",
+        "price": 0.94
+      },
+      {
+        "label": "10200 Coin",
+        "price": 2.05
+      },
+      {
+        "label": "10200 Coins",
+        "price": 1.88
+      },
+      {
+        "label": "21000 Coin",
+        "price": 3.9
+      },
+      {
+        "label": "21000 Coins",
+        "price": 3.73
+      },
+      {
+        "label": "38900 Coin",
+        "price": 6.95
+      },
+      {
+        "label": "38900 Coins",
+        "price": 6.65
+      },
+      {
+        "label": "62800 Coin",
+        "price": 11.29
+      },
+      {
+        "label": "62800 Coins",
+        "price": 10.62
+      },
+      {
+        "label": "234000 Coin",
+        "price": 39.5
+      },
+      {
+        "label": "234000 Coins",
+        "price": 37.45
+      }
+    ],
+    "pubg-mobile-auto": [
+      {
+        "label": "60 UC",
+        "price": 1
+      },
+      {
+        "label": "60",
+        "price": 0.91
+      },
+      {
+        "label": "325 UC",
+        "price": 4.7
+      },
+      {
+        "label": "325",
+        "price": 4.57
+      },
+      {
+        "label": "660 UC",
+        "price": 9.4
+      },
+      {
+        "label": "660 UC",
+        "price": 9
+      },
+      {
+        "label": "985 UC",
+        "price": 13.9
+      },
+      {
+        "label": "985",
+        "price": 13.5
+      },
+      {
+        "label": "1320 UC",
+        "price": 18.4
+      },
+      {
+        "label": "1320",
+        "price": 18
+      },
+      {
+        "label": "1800 UC",
+        "price": 23.05
+      },
+      {
+        "label": "1800 UC",
+        "price": 22.48
+      },
+      {
+        "label": "3850 UC",
+        "price": 47
+      },
+      {
+        "label": "3850 UC",
+        "price": 44.7
+      },
+      {
+        "label": "8100 UC",
+        "price": 92.65
+      },
+      {
+        "label": "8100 UC",
+        "price": 91.77
+      },
+      {
+        "label": "Prime 1month",
+        "price": 0.87
+      },
+      {
+        "label": "Prime (1 Month)",
+        "price": 0.88
+      },
+      {
+        "label": "Prime Plus 1month",
+        "price": 9.2
+      },
+      {
+        "label": "Prime Plus (1 Month)",
+        "price": 8.8
+      },
+      {
+        "label": "Elite pass lv1-100",
+        "price": 11.09
+      },
+      {
+        "label": "Elite Pass LV1-100",
+        "price": 10.69
+      },
+      {
+        "label": "Upgrade Firearms material pack",
+        "price": 2.79
+      },
+      {
+        "label": "Upgradable Firearm Materials Pack",
+        "price": 2.58
+      },
+      {
+        "label": "Weekly Deal pack 1",
+        "price": 1
+      },
+      {
+        "label": "Weekly Deal Pack 1",
+        "price": 0.86
+      },
+      {
+        "label": "First purchase pack",
+        "price": 1
+      },
+      {
+        "label": "First Purchase Pack",
+        "price": 0.88
+      },
+      {
+        "label": "60 wow coin",
+        "price": 1
+      },
+      {
+        "label": "60 WOW Coins",
+        "price": 0.9
+      },
+      {
+        "label": "325 wow coin",
+        "price": 4.7
+      },
+      {
+        "label": "325 WOW Coins",
+        "price": 4.59
+      },
+      {
+        "label": "660 wow coin",
+        "price": 9.4
+      },
+      {
+        "label": "660 WOW Coins",
+        "price": 9.18
+      },
+      {
+        "label": "1800 wow coin",
+        "price": 23.3
+      },
+      {
+        "label": "1800 WOW Coins",
+        "price": 22.95
+      },
+      {
+        "label": "8100 wow coin",
+        "price": 95.1
+      },
+      {
+        "label": "8100 WOW Coins",
+        "price": 91.79
+      }
+    ],
+    "delta-force": [
+      {
+        "label": "18 Coin",
+        "price": 0.29
+      },
+      {
+        "label": "18",
+        "price": 0.24
+      },
+      {
+        "label": "30 Coin",
+        "price": 0.45
+      },
+      {
+        "label": "30",
+        "price": 0.39
+      },
+      {
+        "label": "60 Coin",
+        "price": 0.85
+      },
+      {
+        "label": "60",
+        "price": 0.79
+      },
+      {
+        "label": "320 Coin",
+        "price": 4.15
+      },
+      {
+        "label": "320",
+        "price": 3.92
+      },
+      {
+        "label": "460 Coin",
+        "price": 5.85
+      },
+      {
+        "label": "460",
+        "price": 5.68
+      },
+      {
+        "label": "750 Coin",
+        "price": 8.05
+      },
+      {
+        "label": "750",
+        "price": 7.84
+      },
+      {
+        "label": "1480 Coin",
+        "price": 16.1
+      },
+      {
+        "label": "1480",
+        "price": 15.69
+      },
+      {
+        "label": "1980 Coin",
+        "price": 20.1
+      },
+      {
+        "label": "1980",
+        "price": 19.62
+      },
+      {
+        "label": "3950 Coin",
+        "price": 42.1
+      },
+      {
+        "label": "3950",
+        "price": 39.22
+      },
+      {
+        "label": "8100 Coin",
+        "price": 81.5
+      },
+      {
+        "label": "8100",
+        "price": 78.44
+      },
+      {
+        "label": "Weekly card",
+        "price": 0.85
+      },
+      {
+        "label": "Weekly card",
+        "price": 0.79
+      },
+      {
+        "label": "Monthly cart",
+        "price": 8.2
+      },
+      {
+        "label": "Monthly card",
+        "price": 7.84
+      },
+      {
+        "label": "Pass Upgrade Level 10",
+        "price": 10.96
+      },
+      {
+        "label": "Pass Upgrade Level 10",
+        "price": 10.46
+      },
+      {
+        "label": "Pass Upgrade Level 20",
+        "price": 22
+      },
+      {
+        "label": "Pass Upgrade Level 20",
+        "price": 20.92
+      },
+      {
+        "label": "Pass Upgrade Level 30",
+        "price": 31.95
+      },
+      {
+        "label": "Pass Upgrade Level 30",
+        "price": 31.31
+      },
+      {
+        "label": "Pass Upgrade Level 40",
+        "price": 42.1
+      },
+      {
+        "label": "Pass Upgrade Level 40",
+        "price": 41.5
+      },
+      {
+        "label": "Pass Upgrade Level 60",
+        "price": 63
+      },
+      {
+        "label": "Pass Upgrade Level 60",
+        "price": 61.9
+      },
+      {
+        "label": "Pass Upgrade Level 80",
+        "price": 83
+      },
+      {
+        "label": "Pass Upgrade Level 80",
+        "price": 81.94
+      },
+      {
+        "label": "Season Pass Operations Special",
+        "price": 4.84
+      },
+      {
+        "label": "Season Pass Operations Special",
+        "price": 4.24
+      },
+      {
+        "label": "Season Pass Delta Force Deluxe",
+        "price": 7
+      },
+      {
+        "label": "Season Pass Delta Force Deluxe",
+        "price": 5.89
+      },
+      {
+        "label": "Season Pass Warfare Special",
+        "price": 4.84
+      },
+      {
+        "label": "Season Pass Warfare Special",
+        "price": 4.24
+      }
+    ],
+    "blood-strike": [
+      {
+        "label": "51 Gold",
+        "price": 0.56
+      },
+      {
+        "label": "51 BC",
+        "price": 0.41
+      },
+      {
+        "label": "105 Gold",
+        "price": 0.78
+      },
+      {
+        "label": "105 BC",
+        "price": 0.76
+      },
+      {
+        "label": "320 Gold",
+        "price": 2.35
+      },
+      {
+        "label": "320 BC",
+        "price": 2.18
+      },
+      {
+        "label": "540 Gold",
+        "price": 3.68
+      },
+      {
+        "label": "540 BC",
+        "price": 3.6
+      },
+      {
+        "label": "1100 Gold",
+        "price": 7.5
+      },
+      {
+        "label": "1100 BC",
+        "price": 7.19
+      },
+      {
+        "label": "2260 Gold",
+        "price": 15.5
+      },
+      {
+        "label": "2260 BC",
+        "price": 14.27
+      },
+      {
+        "label": "5800 Gold",
+        "price": 38
+      },
+      {
+        "label": "5800 BC",
+        "price": 35.51
+      },
+      {
+        "label": "Ultra skin Lucky chest",
+        "price": 0.57
+      },
+      {
+        "label": "Ultra Skin Lucky Chest",
+        "price": 0.4
+      },
+      {
+        "label": "Level up pass",
+        "price": 1.75
+      },
+      {
+        "label": "Level Up Pass",
+        "price": 1.59
+      },
+      {
+        "label": "Strike pass elite",
+        "price": 3.35
+      },
+      {
+        "label": "Strike Pass Elite",
+        "price": 3.07
+      },
+      {
+        "label": "Strike pass premium",
+        "price": 7.19
+      },
+      {
+        "label": "Strike Pass Premium",
+        "price": 6.91
+      },
+      {
+        "label": "Lucky Bag Week",
+        "price": 0.95
+      },
+      {
+        "label": "Lucky Bag Week",
+        "price": 0.79
+      },
+      {
+        "label": "Featured lucha strike stash voucher",
+        "price": 0.95
+      },
+      {
+        "label": "Featured Lucha Strike Stash Voucher",
+        "price": 0.79
+      },
+      {
+        "label": "Flourish Eternal Valor",
+        "price": 1.75
+      },
+      {
+        "label": "Flourish Eternal Valor Pre-order is Now Open",
+        "price": 1.58
+      },
+      {
+        "label": "Lucha Strike upgrade point chest",
+        "price": 1.75
+      },
+      {
+        "label": "Lucha Strike Upgrade Point Chest",
+        "price": 1.58
+      },
+      {
+        "label": "Dark Matter lucky bag",
+        "price": 1.75
+      },
+      {
+        "label": "Dark Matter Lucky Bag Pre-order",
+        "price": 1.58
+      },
+      {
+        "label": "099deal",
+        "price": 0.95
+      },
+      {
+        "label": "099deal",
+        "price": 0.79
+      },
+      {
+        "label": "299deal",
+        "price": 2.49
+      },
+      {
+        "label": "299deal",
+        "price": 2.37
+      },
+      {
+        "label": "399deal",
+        "price": 3.32
+      },
+      {
+        "label": "399deal",
+        "price": 3.16
+      }
+    ],
+    "honkai-star-rail-global": [
+      {
+        "label": "Express",
+        "price": 5.5
+      },
+      {
+        "label": "Express",
+        "price": 5.35
+      },
+      {
+        "label": "60 Oneiric",
+        "price": 1.15
+      },
+      {
+        "label": "60",
+        "price": 1.07
+      },
+      {
+        "label": "330 Oneiric",
+        "price": 5.5
+      },
+      {
+        "label": "330",
+        "price": 5.35
+      },
+      {
+        "label": "1090 Oneiric",
+        "price": 17.5
+      },
+      {
+        "label": "1090",
+        "price": 16.05
+      },
+      {
+        "label": "2240 Oneiric",
+        "price": 34.1
+      },
+      {
+        "label": "2240",
+        "price": 32.1
+      },
+      {
+        "label": "3880 Oneiric",
+        "price": 55.5
+      },
+      {
+        "label": "3880",
+        "price": 53.5
+      },
+      {
+        "label": "8080 Oneiric",
+        "price": 110
+      },
+      {
+        "label": "8080",
+        "price": 107
+      }
+    ],
+    "genshin-impact-global": [
+      {
+        "label": "Blessing",
+        "price": 5.5
+      },
+      {
+        "label": "Blessing",
+        "price": 5.35
+      },
+      {
+        "label": "60 Crystal",
+        "price": 1.1
+      },
+      {
+        "label": "60",
+        "price": 1
+      },
+      {
+        "label": "300 Crystal",
+        "price": 5.5
+      },
+      {
+        "label": "330",
+        "price": 5.35
+      },
+      {
+        "label": "1090 Crystal",
+        "price": 17
+      },
+      {
+        "label": "1090",
+        "price": 16.05
+      },
+      {
+        "label": "2240 Crystal",
+        "price": 34.5
+      },
+      {
+        "label": "2240",
+        "price": 32.1
+      },
+      {
+        "label": "3880 Crystal",
+        "price": 55.9
+      },
+      {
+        "label": "3880",
+        "price": 53.5
+      },
+      {
+        "label": "8080 Crystal",
+        "price": 110
+      },
+      {
+        "label": "8080",
+        "price": 107
+      }
+    ],
+    "magic-chess-go-go-kh": [
+      {
+        "label": "Weekly card",
+        "price": 1.9
+      },
+      {
+        "label": "Weekly Card",
+        "price": 1.78
+      },
+      {
+        "label": "86 Diamonds",
+        "price": 1.29
+      },
+      {
+        "label": "86 Diaminds",
+        "price": 1.28
+      },
+      {
+        "label": "172 Diamonds",
+        "price": 2.65
+      },
+      {
+        "label": "172 Diamonds",
+        "price": 2.55
+      },
+      {
+        "label": "257 Diamonds",
+        "price": 3.89
+      },
+      {
+        "label": "257 Diamonds",
+        "price": 3.82
+      },
+      {
+        "label": "344 Diamonds",
+        "price": 5.2
+      },
+      {
+        "label": "344 Diamonds",
+        "price": 5.1
+      },
+      {
+        "label": "516 Diamonds",
+        "price": 7.85
+      },
+      {
+        "label": "516 Diamonds",
+        "price": 7.65
+      },
+      {
+        "label": "706 Diamonds",
+        "price": 10.5
+      },
+      {
+        "label": "706 Diamonds",
+        "price": 10.2
+      },
+      {
+        "label": "1346 Diamonds",
+        "price": 19.3
+      },
+      {
+        "label": "1346 Diamonds",
+        "price": 19.12
+      },
+      {
+        "label": "1825 Diamonds",
+        "price": 26
+      },
+      {
+        "label": "1825 Diamonds",
+        "price": 25.5
+      },
+      {
+        "label": "2195 Diamonds",
+        "price": 31.2
+      },
+      {
+        "label": "2195 Diamonds",
+        "price": 30.6
+      },
+      {
+        "label": "3688 Diamonds",
+        "price": 52
+      },
+      {
+        "label": "3688 Diamonds",
+        "price": 51
+      },
+      {
+        "label": "5532 Diamonds",
+        "price": 77
+      },
+      {
+        "label": "5532 Diamonds",
+        "price": 76.5
+      },
+      {
+        "label": "9288 Diamonds",
+        "price": 129
+      },
+      {
+        "label": "9288 Diamonds",
+        "price": 127.5
+      },
+      {
+        "label": "50+50 diamond",
+        "price": 0.85
+      },
+      {
+        "label": "50 + 50 Diamonds",
+        "price": 0.82
+      },
+      {
+        "label": "150+150 diamond",
+        "price": 2.55
+      },
+      {
+        "label": "150 + 150 Diamonds",
+        "price": 2.45
+      },
+      {
+        "label": "250+250 diamond",
+        "price": 4.14
+      },
+      {
+        "label": "250 + 250 Diamonds",
+        "price": 4.08
+      },
+      {
+        "label": "500+500 diamond",
+        "price": 8.3
+      },
+      {
+        "label": "500 + 500 Diamonds",
+        "price": 8.16
+      }
+    ]
+  }
+}
