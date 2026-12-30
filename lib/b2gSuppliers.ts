@@ -5,6 +5,7 @@ export const BAY2GAME_CODES = new Set([
   "8_ball_pool",
   "bloodstrike",
   "deltaforce",
+  "freefire_bonus",
   "freefire_id",
   "freefire_kh",
   "freefire_sgmy",
