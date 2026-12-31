@@ -31,7 +31,15 @@ export function packageDisplayLabel(product: {
 }, currencyName: string): string {
   if (isNonCurrencyPackage(product)) return product.name;
   const amount = Math.max(0, product.amount) + Math.max(0, product.bonus ?? 0);
-  return amount > 0 ? `${amount.toLocaleString()} ${currencyName}` : product.name;
+  if (amount <= 0) return product.name;
+  // Games mixing two real currencies carry a merged currencyName ("Coins /
+  // Cash", "Crystals / B-Chips"). The product's own name knows which half it
+  // delivers, so prefer that currency word over the merged shell label.
+  const words = product.name.match(/\b(Coins?|Cash|Crystals?|B-Chips|ZEMS|Wild Cores?|VP|UC|RP|Gems?|Tokens?|Candies?|Minecoins?|Diamonds?|Genesis Crystals?|Oneiric Shards?|Delta Coins?|BC)\b/g);
+  if (words && words.length > 0 && /\//.test(currencyName)) {
+    return `${amount.toLocaleString()} ${words[words.length - 1]}`;
+  }
+  return `${amount.toLocaleString()} ${currencyName}`;
 }
 
 /**

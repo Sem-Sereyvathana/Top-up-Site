@@ -122,6 +122,21 @@ function amountLabel(product: Product, currency: string): string {
     if (product.category === "Stars") return `${totalAmount(product).toLocaleString()} Stars`;
     return "";
   }
+  // Games whose catalog mixes two real currencies (8 Ball Pool Cash vs Coins,
+  // Honkai Crystals vs B-Chips, Zepeto ZEMS vs Coins) store a merged
+  // currencyName ("Coins / Cash"). A product's own name always knows which
+  // half it delivers, so prefer the product's currency word over the shell.
+  const nameCurrencies = product.name.match(/\b(Coins?|Cash|Crystals?|B-Chips|ZEMS|Wild Cores?|VP|UC|RP|Gems?|Tokens?|Candies?|Minecoins?|Diamonds?|Genesis Crystals?|Oneiric Shards?|Delta Coins?|BC)\b/g);
+  if (nameCurrencies && nameCurrencies.length > 0) {
+    // use the LAST currency word in the name (the deliverable one)
+    const word = nameCurrencies[nameCurrencies.length - 1];
+    const unit = /\//.test(currency) ? word : currency;
+    if (isFirstTopUpPack(product)) {
+      return `${base.toLocaleString()} + ${base.toLocaleString()} ${unit}`;
+    }
+    const total = totalAmount(product);
+    return total > 0 ? `${total.toLocaleString()} ${unit}` : "";
+  }
   if (isFirstTopUpPack(product)) {
     return `${base.toLocaleString()} + ${base.toLocaleString()} ${currency}`;
   }
