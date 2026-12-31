@@ -20,6 +20,7 @@ export const BAY2GAME_CODES = new Set([
   "pubgm",
   "sausage_man",
   "Stumble_Guys",
+  "telegram",
   "valorant_kh",
   "wild_rift_kh",
   "zepeto",

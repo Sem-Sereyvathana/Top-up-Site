@@ -1,491 +1,491 @@
 {
-  "generatedAt": "2026-12-30T13:34:33.414Z",
+  "generatedAt": "2026-12-31T07:51:22.653Z",
   "games": {
     "mlbb": [
       {
         "code": "MLBB_55",
         "name": "55",
-        "price": 0.8
+        "price": 0.79
       },
       {
         "code": "MLBB_86",
         "name": "86",
-        "price": 1.25
+        "price": 1.24
       },
       {
         "code": "MLBB_165",
         "name": "165",
-        "price": 2.39
+        "price": 2.36
       },
       {
         "code": "MLBB_172",
         "name": "172",
-        "price": 2.49
+        "price": 2.46
       },
       {
         "code": "MLBB_257",
         "name": "257",
-        "price": 3.63
+        "price": 3.61
       },
       {
         "code": "MLBB_275",
         "name": "275",
-        "price": 3.83
+        "price": 3.8
       },
       {
         "code": "MLBB_343",
         "name": "343",
-        "price": 4.88
+        "price": 4.85
       },
       {
         "code": "MLBB_344",
         "name": "344",
-        "price": 4.97
+        "price": 4.94
       },
       {
         "code": "MLBB_429",
         "name": "429",
-        "price": 6.12
+        "price": 6.07
       },
       {
         "code": "MLBB_430",
         "name": "430",
-        "price": 6.22
+        "price": 6.18
       },
       {
         "code": "MLBB_514",
         "name": "514",
-        "price": 7.27
+        "price": 7.22
       },
       {
         "code": "MLBB_516",
         "name": "516",
-        "price": 7.45
+        "price": 7.4
       },
       {
         "code": "MLBB_565",
         "name": "565",
-        "price": 7.87
+        "price": 7.81
       },
       {
         "code": "MLBB_600",
         "name": "600",
-        "price": 8.52
+        "price": 8.46
       },
       {
         "code": "MLBB_602",
         "name": "602",
-        "price": 8.71
+        "price": 8.65
       },
       {
         "code": "MLBB_706",
         "name": "706",
-        "price": 9.8
+        "price": 9.74
       },
       {
         "code": "MLBB_792",
         "name": "792",
-        "price": 11.05
+        "price": 10.97
       },
       {
         "code": "MLBB_878",
         "name": "878",
-        "price": 12.29
+        "price": 12.2
       },
       {
         "code": "MLBB_963",
         "name": "963",
-        "price": 13.43
+        "price": 13.34
       },
       {
         "code": "MLBB_964",
         "name": "964",
-        "price": 13.54
+        "price": 13.44
       },
       {
         "code": "MLBB_1050",
         "name": "1050",
-        "price": 14.77
+        "price": 14.66
       },
       {
         "code": "MLBB_1060",
         "name": "1060",
-        "price": 14.88
+        "price": 14.77
       },
       {
         "code": "MLBB_1136",
         "name": "1136",
-        "price": 16.02
+        "price": 15.91
       },
       {
         "code": "MLBB_1222",
         "name": "1222",
-        "price": 17.26
+        "price": 17.14
       },
       {
         "code": "MLBB_1308",
         "name": "1308",
-        "price": 18.51
+        "price": 18.37
       },
       {
         "code": "MLBB_1412",
         "name": "1412",
-        "price": 19.61
+        "price": 19.45
       },
       {
         "code": "MLBB_1498",
         "name": "1498",
-        "price": 20.86
+        "price": 20.7
       },
       {
         "code": "MLBB_1584",
         "name": "1584",
-        "price": 22.09
+        "price": 21.92
       },
       {
         "code": "MLBB_1670",
         "name": "1670",
-        "price": 23.34
+        "price": 23.16
       },
       {
         "code": "MLBB_1756",
         "name": "1756",
-        "price": 24.57
+        "price": 24.39
       },
       {
         "code": "MLBB_1842",
         "name": "1842",
-        "price": 25.82
+        "price": 25.64
       },
       {
         "code": "MLBB_1928",
         "name": "1928",
-        "price": 27.06
+        "price": 26.86
       },
       {
         "code": "MLBB_2195",
         "name": "2195",
-        "price": 29.63
+        "price": 29.42
       },
       {
         "code": "MLBB_2281",
         "name": "2281",
-        "price": 30.88
+        "price": 30.66
       },
       {
         "code": "MLBB_2367",
         "name": "2367",
-        "price": 32.12
+        "price": 31.89
       },
       {
         "code": "MLBB_2453",
         "name": "2453",
-        "price": 33.37
+        "price": 33.13
       },
       {
         "code": "MLBB_2539",
         "name": "2539",
-        "price": 34.6
+        "price": 34.35
       },
       {
         "code": "MLBB_2625",
         "name": "2625",
-        "price": 35.85
+        "price": 35.59
       },
       {
         "code": "MLBB_2711",
         "name": "2711",
-        "price": 37.09
+        "price": 36.82
       },
       {
         "code": "MLBB_2797",
         "name": "2797",
-        "price": 38.35
+        "price": 38.07
       },
       {
         "code": "MLBB_2901",
         "name": "2901",
-        "price": 39.44
+        "price": 39.14
       },
       {
         "code": "MLBB_2987",
         "name": "2987",
-        "price": 40.69
+        "price": 40.38
       },
       {
         "code": "MLBB_3073",
         "name": "3073",
-        "price": 41.92
+        "price": 41.62
       },
       {
         "code": "MLBB_3159",
         "name": "3159",
-        "price": 43.17
+        "price": 42.86
       },
       {
         "code": "MLBB_3245",
         "name": "3245",
-        "price": 44.4
+        "price": 44.08
       },
       {
         "code": "MLBB_3331",
         "name": "3331",
-        "price": 45.65
+        "price": 45.33
       },
       {
         "code": "MLBB_3417",
         "name": "3417",
-        "price": 46.89
+        "price": 46.55
       },
       {
         "code": "MLBB_3503",
         "name": "3503",
-        "price": 48.14
+        "price": 47.79
       },
       {
         "code": "MLBB_3688",
         "name": "3688",
-        "price": 49.44
+        "price": 49.08
       },
       {
         "code": "MLBB_3774",
         "name": "3774",
-        "price": 50.69
+        "price": 50.31
       },
       {
         "code": "MLBB_3860",
         "name": "3860",
-        "price": 51.92
+        "price": 51.54
       },
       {
         "code": "MLBB_3946",
         "name": "3946",
-        "price": 53.17
+        "price": 52.78
       },
       {
         "code": "MLBB_4032",
         "name": "4032",
-        "price": 54.41
+        "price": 54
       },
       {
         "code": "MLBB_4118",
         "name": "4118",
-        "price": 55.66
+        "price": 55.25
       },
       {
         "code": "MLBB_4204",
         "name": "4204",
-        "price": 56.89
+        "price": 56.48
       },
       {
         "code": "MLBB_4290",
         "name": "4290",
-        "price": 58.15
+        "price": 57.71
       },
       {
         "code": "MLBB_4394",
         "name": "4394",
-        "price": 59.23
+        "price": 58.79
       },
       {
         "code": "MLBB_4480",
         "name": "4480",
-        "price": 60.5
+        "price": 60.04
       },
       {
         "code": "MLBB_4566",
         "name": "4566",
-        "price": 61.72
+        "price": 61.27
       },
       {
         "code": "MLBB_4652",
         "name": "4652",
-        "price": 62.97
+        "price": 62.5
       },
       {
         "code": "MLBB_4738",
         "name": "4738",
-        "price": 64.21
+        "price": 63.73
       },
       {
         "code": "MLBB_4824",
         "name": "4824",
-        "price": 65.46
+        "price": 64.97
       },
       {
         "code": "MLBB_4910",
         "name": "4910",
-        "price": 66.7
+        "price": 66.19
       },
       {
         "code": "MLBB_4996",
         "name": "4996",
-        "price": 67.95
+        "price": 67.44
       },
       {
         "code": "MLBB_5100",
         "name": "5100",
-        "price": 69.03
+        "price": 68.53
       },
       {
         "code": "MLBB_5186",
         "name": "5186",
-        "price": 70.28
+        "price": 69.77
       },
       {
         "code": "MLBB_5272",
         "name": "5272",
-        "price": 71.52
+        "price": 70.99
       },
       {
         "code": "MLBB_5358",
         "name": "5358",
-        "price": 72.78
+        "price": 72.24
       },
       {
         "code": "MLBB_5444",
         "name": "5444",
-        "price": 74
+        "price": 73.46
       },
       {
         "code": "MLBB_5532",
         "name": "5532",
-        "price": 74.57
+        "price": 74.03
       },
       {
         "code": "MLBB_5618",
         "name": "5618",
-        "price": 75.82
+        "price": 75.27
       },
       {
         "code": "MLBB_5704",
         "name": "5704",
-        "price": 77.06
+        "price": 76.49
       },
       {
         "code": "MLBB_5790",
         "name": "5790",
-        "price": 78.31
+        "price": 77.74
       },
       {
         "code": "MLBB_5876",
         "name": "5876",
-        "price": 79.54
+        "price": 78.96
       },
       {
         "code": "MLBB_5962",
         "name": "5962",
-        "price": 80.8
+        "price": 80.2
       },
       {
         "code": "MLBB_6048",
         "name": "6048",
-        "price": 82.02
+        "price": 81.42
       },
       {
         "code": "MLBB_6134",
         "name": "6134",
-        "price": 83.27
+        "price": 82.67
       },
       {
         "code": "MLBB_6238",
         "name": "6238",
-        "price": 84.37
+        "price": 83.75
       },
       {
         "code": "MLBB_6754",
         "name": "6754",
-        "price": 91.83
+        "price": 91.15
       },
       {
         "code": "MLBB_6944",
         "name": "6944",
-        "price": 94.18
+        "price": 93.48
       },
       {
         "code": "MLBB_7727",
         "name": "7727",
-        "price": 104.2
+        "price": 103.43
       },
       {
         "code": "MLBB_8433",
         "name": "8433",
-        "price": 114
+        "price": 113.17
       },
       {
         "code": "MLBB_9288",
         "name": "9288",
-        "price": 123.91
+        "price": 123
       },
       {
         "code": "MLBB_9994",
         "name": "9994",
-        "price": 133.71
+        "price": 132.73
       },
       {
         "code": "MLBB_10080",
         "name": "10080",
-        "price": 134.96
+        "price": 133.97
       },
       {
         "code": "MLBB_10700",
         "name": "10700",
-        "price": 143.51
+        "price": 142.46
       },
       {
         "code": "MLBB_11483",
         "name": "11483",
-        "price": 153.54
+        "price": 152.42
       },
       {
         "code": "MLBB_12189",
         "name": "12189",
-        "price": 163.34
+        "price": 162.14
       },
       {
         "code": "MLBB_12976",
         "name": "12976",
-        "price": 173.35
+        "price": 172.07
       },
       {
         "code": "MLBB_13682",
         "name": "13682",
-        "price": 183.15
+        "price": 181.8
       },
       {
         "code": "MLBB_14820",
         "name": "14820",
-        "price": 198.48
+        "price": 197.03
       },
       {
         "code": "MLBB_15526",
         "name": "15526",
-        "price": 208.29
+        "price": 206.75
       },
       {
         "code": "MLBB_18576",
         "name": "18576",
-        "price": 247.82
+        "price": 246.01
       },
       {
         "code": "MLBB_19282",
         "name": "19282",
-        "price": 257.63
+        "price": 255.73
       },
       {
         "code": "MLBB_19626",
         "name": "19626",
-        "price": 262.59
+        "price": 260.67
       },
       {
         "code": "MLBB_Monthly_Elite_Pack",
         "name": "Monthly Elite Pack",
-        "price": 3.99
+        "price": 3.96
       },
       {
         "code": "MLBB_Twilight",
         "name": "Twilight",
-        "price": 8.2
+        "price": 8.14
       },
       {
         "code": "MLBB_Weekly",
@@ -532,7 +532,7 @@
       {
         "code": "MLBB_PH_55",
         "name": "55",
-        "price": 0.81
+        "price": 0.82
       },
       {
         "code": "MLBB_PH_56",
@@ -557,17 +557,17 @@
       {
         "code": "MLBB_PH_165",
         "name": "165",
-        "price": 2.41
+        "price": 2.42
       },
       {
         "code": "MLBB_PH_223",
         "name": "223",
-        "price": 3.26
+        "price": 3.27
       },
       {
         "code": "MLBB_PH_275",
         "name": "275",
-        "price": 4.01
+        "price": 4.02
       },
       {
         "code": "MLBB_PH_336",
@@ -577,12 +577,12 @@
       {
         "code": "MLBB_PH_565",
         "name": "565",
-        "price": 8.12
+        "price": 8.13
       },
       {
         "code": "MLBB_PH_570",
         "name": "570",
-        "price": 8.15
+        "price": 8.16
       },
       {
         "code": "MLBB_PH_738",
@@ -597,7 +597,7 @@
       {
         "code": "MLBB_PH_1163",
         "name": "1163",
-        "price": 16.3
+        "price": 16.33
       },
       {
         "code": "MLBB_PH_1499",
@@ -612,7 +612,7 @@
       {
         "code": "MLBB_PH_2398",
         "name": "2398",
-        "price": 32.6
+        "price": 32.65
       },
       {
         "code": "MLBB_PH_2968",
@@ -627,7 +627,7 @@
       {
         "code": "MLBB_PH_6042",
         "name": "6042",
-        "price": 81.52
+        "price": 81.63
       },
       {
         "code": "MLBB_PH_9603",
@@ -652,12 +652,12 @@
       {
         "code": "MLBB_PH_Monthly_Elite_Pack",
         "name": "Monthly Elite Pack",
-        "price": 4.01
+        "price": 4.02
       },
       {
         "code": "MLBB_PH_Twilight",
         "name": "Twilight",
-        "price": 8.12
+        "price": 8.13
       },
       {
         "code": "MLBB_PH_Weekly_Diamond_Pass",
@@ -667,7 +667,7 @@
       {
         "code": "MLBB_PH_Weekly_Elite_Pack",
         "name": "Weekly Elite Pack",
-        "price": 0.81
+        "price": 0.82
       }
     ],
     "mlbb_sgmy": [
@@ -709,7 +709,7 @@
       {
         "code": "MLBB_SGMY_165",
         "name": "165",
-        "price": 2.62
+        "price": 2.61
       },
       {
         "code": "MLBB_SGMY_207",
@@ -719,17 +719,17 @@
       {
         "code": "MLBB_SGMY_249",
         "name": "249",
-        "price": 3.96
+        "price": 3.95
       },
       {
         "code": "MLBB_SGMY_275",
         "name": "275",
-        "price": 4.36
+        "price": 4.34
       },
       {
         "code": "MLBB_SGMY_355",
         "name": "355",
-        "price": 5.61
+        "price": 5.59
       },
       {
         "code": "MLBB_SGMY_502",
@@ -739,17 +739,17 @@
       {
         "code": "MLBB_SGMY_565",
         "name": "565",
-        "price": 8.86
+        "price": 8.85
       },
       {
         "code": "MLBB_SGMY_739",
         "name": "739",
-        "price": 11.34
+        "price": 11.35
       },
       {
         "code": "MLBB_SGMY_961",
         "name": "961",
-        "price": 14.86
+        "price": 14.85
       },
       {
         "code": "MLBB_SGMY_1192",
@@ -759,7 +759,7 @@
       {
         "code": "MLBB_SGMY_1470",
         "name": "1470",
-        "price": 21.86
+        "price": 21.87
       },
       {
         "code": "MLBB_SGMY_2066",
@@ -789,7 +789,7 @@
       {
         "code": "MLBB_SGMY_9620",
         "name": "9620",
-        "price": 139.96
+        "price": 139.97
       },
       {
         "code": "MLBB_SGMY_12024",
@@ -799,12 +799,12 @@
       {
         "code": "MLBB_SGMY_14430",
         "name": "14430",
-        "price": 209.95
+        "price": 209.94
       },
       {
         "code": "MLBB_SGMY_19240",
         "name": "19240",
-        "price": 279.94
+        "price": 279.93
       },
       {
         "code": "MLBB_SGMY_24050",
@@ -819,7 +819,7 @@
       {
         "code": "MLBB_SGMY_Monthly_Elite_Pack",
         "name": "Monthly Elite Pack",
-        "price": 4.36
+        "price": 4.34
       },
       {
         "code": "MLBB_SGMY_Weekly_Diamond_Pass",
@@ -1107,7 +1107,7 @@
       {
         "code": "VALORANT_KH_475",
         "name": "475",
-        "price": 4.65
+        "price": 4.64
       },
       {
         "code": "VALORANT_KH_1000",
@@ -1184,7 +1184,7 @@
       {
         "code": "HOK_8360",
         "name": "8360",
-        "price": 84.67
+        "price": 84.66
       },
       {
         "code": "HOK_Double_Token_Lucky_Bag",
@@ -1220,6 +1220,88 @@
         "code": "HOK_Infernal_Shadow_Zilong",
         "name": "Infernal Shadow Zilong",
         "price": 0.46
+      }
+    ],
+    "telegram": [
+      {
+        "code": "TELEGRAM_50_Stars",
+        "name": "50 Stars",
+        "price": 0.76
+      },
+      {
+        "code": "TELEGRAM_75_Stars",
+        "name": "75 Stars",
+        "price": 1.17
+      },
+      {
+        "code": "TELEGRAM_100_Stars",
+        "name": "100 Stars",
+        "price": 1.53
+      },
+      {
+        "code": "TELEGRAM_150_Stars",
+        "name": "150 Stars",
+        "price": 2.29
+      },
+      {
+        "code": "TELEGRAM_250_Stars",
+        "name": "250 Stars",
+        "price": 3.82
+      },
+      {
+        "code": "TELEGRAM_350_Stars",
+        "name": "350 Stars",
+        "price": 5.34
+      },
+      {
+        "code": "TELEGRAM_500_Stars",
+        "name": "500 Stars",
+        "price": 7.65
+      },
+      {
+        "code": "TELEGRAM_750_Stars",
+        "name": "750 Stars",
+        "price": 11.46
+      },
+      {
+        "code": "TELEGRAM_1000_Stars",
+        "name": "1000 Stars",
+        "price": 15.28
+      },
+      {
+        "code": "TELEGRAM_1500_Stars",
+        "name": "1500 Stars",
+        "price": 22.93
+      },
+      {
+        "code": "TELEGRAM_2500_Stars",
+        "name": "2500 Stars",
+        "price": 38.21
+      },
+      {
+        "code": "TELEGRAM_5000_Stars",
+        "name": "5000 Stars",
+        "price": 76.42
+      },
+      {
+        "code": "TELEGRAM_10000_Stars",
+        "name": "10000 Stars",
+        "price": 152.82
+      },
+      {
+        "code": "TELEGRAM_Premium_12_Months",
+        "name": "Premium 12 Months",
+        "price": 29.54
+      },
+      {
+        "code": "TELEGRAM_Premium_3_Months",
+        "name": "Premium 3 Months",
+        "price": 12.22
+      },
+      {
+        "code": "TELEGRAM_Premium_6_Months",
+        "name": "Premium 6 Months",
+        "price": 16.29
       }
     ]
   }

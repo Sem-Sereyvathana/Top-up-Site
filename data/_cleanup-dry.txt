@@ -1,0 +1,109 @@
+﻿=== DRY RUN (add --apply) ===
+[game-off] genshin-impact already off/not found
+[game-off] Minecraft Giftcard
+[rename-game] "Free Fire: Philippines" -> "Free Fire PH"
+
+-- MLBB Indonesia (mlbb_global) --
+  [del] 17 + 2 Diamonds [17_2_diamonds] active=false
+  [del] 25 + 3 Diamonds [25_3_diamonds] active=false
+  [del] 53 + 6 Diamonds [53_6_diamonds] active=false
+  [del] 11 + 1 Diamonds [11_1_diamonds] active=false
+  [del] 50 + 50 Diamonds (First Top-Up Bonus) [50_50_diamonds_first_top_up_bonus] active=false
+  [del] 77 + 8 Diamonds [77_8_diamonds] active=false
+  [del] Weekly Pass [weekly_pass] active=false
+  [del] 154 + 16 Diamonds [154_16_diamonds] active=false
+  [del] 150 + 150 Diamonds (First Top-Up Bonus) [150_150_diamonds_first_top_up_bonus] active=false
+  [del] 217 + 23 Diamonds [217_23_diamonds] active=false
+  [del] 367 + 41 Diamonds [367_41_diamonds] active=false
+  [del] 503 + 65 Diamonds [503_65_diamonds] active=false
+  [del] Twilight Pass [twilight_pass] active=false
+  [del] 500 + 500 Diamonds (First Top-Up Bonus) [500_500_diamonds_first_top_up_bonus] active=false
+  [del] 774 + 101 Diamonds [774_101_diamonds] active=false
+  [del] 1708 + 302 Diamonds [1708_302_diamonds] active=false
+  [del] 4003 + 827 Diamonds [4003_827_diamonds] active=false
+  [del] 250 + 250 Diamonds (First Top-Up Bonus) [250_250_diamonds_first_top_up_bonus] active=false
+  [del] 40 + 4 Diamonds [40_4_diamonds] active=false
+  [del] 256 + 40 Diamonds [256_40_diamonds] active=false
+  [del] Weekly Elite Pack [MLBB_GLOBAL_Weekly_Elite_Pack] active=true
+  [del] Monthly Elite Pack [MLBB_GLOBAL_Monthly_Elite_Pack] active=true
+  [del] 5 Diamonds [MLBB_GLOBAL_5] active=true
+  [new] 5 Diamonds | MLBB_GLOBAL_5 | cost 0.09 | price 0.09
+  [new] 12 Diamonds | MLBB_GLOBAL_12 | cost 0.21 | price 0.22
+  [new] 19 Diamonds | MLBB_GLOBAL_19 | cost 0.33 | price 0.35
+  [new] 28 Diamonds | MLBB_GLOBAL_28 | cost 0.49 | price 0.52
+  [new] 44 Diamonds | MLBB_GLOBAL_44 | cost 0.72 | price 0.76
+  [new] 59 Diamonds | MLBB_GLOBAL_59 | cost 0.96 | price 1.01
+  [new] 85 Diamonds | MLBB_GLOBAL_85 | cost 1.39 | price 1.47
+  [new] 170 Diamonds | MLBB_GLOBAL_170 | cost 2.78 | price 2.86
+  [new] 240 Diamonds | MLBB_GLOBAL_240 | cost 3.94 | price 4.06
+  [new] 296 Diamonds | MLBB_GLOBAL_296 | cost 4.84 | price 4.99
+  [new] 408 Diamonds | MLBB_GLOBAL_408 | cost 6.66 | price 6.86
+  [new] 568 Diamonds | MLBB_GLOBAL_568 | cost 9.08 | price 9.35
+  [new] 875 Diamonds | MLBB_GLOBAL_875 | cost 13.94 | price 14.22
+  [new] 2010 Diamonds | MLBB_GLOBAL_2010 | cost 30.28 | price 30.89
+  [new] 4830 Diamonds | MLBB_GLOBAL_4830 | cost 72.66 | price 73.75
+  [new] Weekly Pass | MLBB_GLOBAL_Weekly | cost 1.76 | price 1.86
+  [new] Weekly Elite Pack | MLBB_GLOBAL_Weekly_Elite_Pack | cost 0.9 | price 0.95
+  [new] Monthly Elite Pack | MLBB_GLOBAL_Monthly_Elite_Pack | cost 4.51 | price 4.65
+  [new] Twilight Pass | MLBB_GLOBAL_Twilight | cost 9.05 | price 9.32
+  [new] 50 + 50 Diamonds (First Top-Up Bonus) | MLBB_GLOBAL_55 | cost 0.9 | price 0.95
+  [new] 150 + 150 Diamonds (First Top-Up Bonus) | MLBB_GLOBAL_165 | cost 2.7 | price 2.78
+  [new] 250 + 250 Diamonds (First Top-Up Bonus) | MLBB_GLOBAL_275 | cost 4.51 | price 4.65
+  [new] 500 + 500 Diamonds (First Top-Up Bonus) | MLBB_GLOBAL_565 | cost 9.05 | price 9.32
+  -> 23 packages
+
+-- MLBB Philippines (mlbb_ph) --
+  [del] 20 + 2 Diamonds [20_2_diamonds] active=false
+  [del] 51 + 5 Diamonds [51_5_diamonds] active=false
+  [del] 50 + 5 Diamonds (First Top-Up Bonus) [50_5_diamonds_first_top_up_bonus] active=false
+  [del] 102 + 10 Diamonds [102_10_diamonds] active=false
+  [del] 153 + 15 Diamonds [153_15_diamonds] active=false
+  [del] 10 + 1 Diamonds [10_1_diamonds] active=false
+  [del] 203 + 20 Diamonds [203_20_diamonds] active=false
+  [del] 150 + 15 Diamonds (First Top-Up Bonus) [150_15_diamonds_first_top_up_bonus] active=false
+  [del] 303 + 33 Diamonds [303_33_diamonds] active=false
+  [del] 250 + 25 Diamonds (First Top-Up Bonus) [250_25_diamonds_first_top_up_bonus] active=false
+  [del] 504 + 66 Diamonds [504_66_diamonds] active=false
+  [del] 500 + 65 Diamonds (First Top-Up Bonus) [500_65_diamonds_first_top_up_bonus] active=false
+  [del] 2015 + 383 Diamonds [2015_383_diamonds] active=false
+  [del] 5035 + 1007 Diamonds [5035_1007_diamonds] active=false
+  [del] 1007 + 156 Diamonds [1007_156_diamonds] active=false
+  [del] Weekly Diamond Pass [MLBB_PH_Weekly_Diamond_Pass] active=true
+  [del] Twilight Pass [MLBB_PH_Twilight] active=true
+  [new] 5 Diamonds | MLBB_PH_5 | cost 0.08 | price 0.08
+  [new] 11 Diamonds | MLBB_PH_11 | cost 0.16 | price 0.17
+  [new] 16 Diamonds | MLBB_PH_16 | cost 0.25 | price 0.26
+  [new] 22 Diamonds | MLBB_PH_22 | cost 0.32 | price 0.34
+  [new] 33 Diamonds | MLBB_PH_33 | cost 0.52 | price 0.55
+  [new] 55 Diamonds | MLBB_PH_55 | cost 0.82 | price 0.87
+  [new] 56 Diamonds | MLBB_PH_56 | cost 0.82 | price 0.87
+  [new] 78 Diamonds | MLBB_PH_78 | cost 1.2 | price 1.27
+  [new] 112 Diamonds | MLBB_PH_112 | cost 1.63 | price 1.72
+  [new] 145 Diamonds | MLBB_PH_145 | cost 2.21 | price 2.28
+  [new] 165 Diamonds | MLBB_PH_165 | cost 2.42 | price 2.49
+  [new] 223 Diamonds | MLBB_PH_223 | cost 3.27 | price 3.37
+  [new] 275 Diamonds | MLBB_PH_275 | cost 4.02 | price 4.14
+  [new] 336 Diamonds | MLBB_PH_336 | cost 4.89 | price 5.04
+  [new] 565 Diamonds | MLBB_PH_565 | cost 8.13 | price 8.37
+  [new] 570 Diamonds | MLBB_PH_570 | cost 8.16 | price 8.4
+  [new] 738 Diamonds | MLBB_PH_738 | cost 11.08 | price 11.3
+  [new] 962 Diamonds | MLBB_PH_962 | cost 14.48 | price 14.77
+  [new] 1163 Diamonds | MLBB_PH_1163 | cost 16.33 | price 16.66
+  [new] 1499 Diamonds | MLBB_PH_1499 | cost 22.16 | price 22.6
+  [new] 1956 Diamonds | MLBB_PH_1956 | cost 28.99 | price 29.57
+  [new] 2398 Diamonds | MLBB_PH_2398 | cost 32.65 | price 33.3
+  [new] 2968 Diamonds | MLBB_PH_2968 | cost 42.62 | price 43.47
+  [new] 3897 Diamonds | MLBB_PH_3897 | cost 56.27 | price 57.11
+  [new] 6042 Diamonds | MLBB_PH_6042 | cost 81.65 | price 82.87
+  [new] 9603 Diamonds | MLBB_PH_9603 | cost 136.4 | price 138.45
+  [new] Weekly Diamond Pass | MLBB_PH_Weekly_Diamond_Pass | cost 1.71 | price 1.8
+  [new] Weekly Elite Pack | MLBB_PH_Weekly_Elite_Pack | cost 0.82 | price 0.87
+  [new] Monthly Elite Pack | MLBB_PH_Monthly_Elite_Pack | cost 4.02 | price 4.14
+  [new] Twilight Pass | MLBB_PH_Twilight | cost 8.13 | price 8.37
+  [new] 50 + 5 Diamonds (First Top-Up Bonus) | MLBB_PH_56 | cost 0.82 | price 0.87
+  [new] 150 + 15 Diamonds (First Top-Up Bonus) | MLBB_PH_165 | cost 2.42 | price 2.49
+  [new] 250 + 25 Diamonds (First Top-Up Bonus) | MLBB_PH_275 | cost 4.02 | price 4.14
+  [new] 500 + 65 Diamonds (First Top-Up Bonus) | MLBB_PH_570 | cost 8.16 | price 8.4
+  -> 34 packages
+
+DRY RUN complete
